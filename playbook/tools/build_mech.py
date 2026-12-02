@@ -469,7 +469,7 @@ h2=hashlib.md5(body.encode()).hexdigest()[:8]
 stem='%s_rev%d_%s'%(MECH,REV,h2)
 if os.environ.get('NOPUSH'):
     blk=open('/tmp/mw3/patch_%s.lua'%MECH).read()
-    loader=open('/tmp/mw3/thor/loader.lua').read().replace('@@CODEBASE@@',RAW+MECH+'/code/')
+    loader=open('/tmp/mw3/thor/loader.lua').read().replace('@@CODEBASE@@',RAW+MECH+'/code/').replace('@@LISTURL@@',RAW+'blacklist.txt')
     chip=head+blk+loader
     open('/tmp/mw3/%s_rev%d_chip.lua'%(MECH,REV),'w').write(chip)
     print('nopush',len(chip))
@@ -482,7 +482,7 @@ cd=REPO+'/mw3/%s/code/'%MECH
 os.makedirs(cd,exist_ok=True)
 open(cd+stem+'.lua','w',newline='\n').write(body)
 open(cd+'latest.txt','w',newline='\n').write(stem+'\n')
-loader=open('/tmp/mw3/thor/loader.lua').read().replace('@@CODEBASE@@',RAW+MECH+'/code/')
+loader=open('/tmp/mw3/thor/loader.lua').read().replace('@@CODEBASE@@',RAW+MECH+'/code/').replace('@@LISTURL@@',RAW+'blacklist.txt')
 chip=head+loader
 open('/tmp/mw3/%s_rev%d_chip.lua'%(MECH,REV),'w').write(chip)
 print(len(chip),len(body),stem,fn)

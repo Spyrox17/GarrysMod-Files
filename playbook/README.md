@@ -27,3 +27,6 @@ Lua mock harnesses for logic checks. They need mocks added for `hasPermission` a
 The newest delivered chip (head, patch block, loader) and the patch block file.
 
 Delivered bodies, meshes and textures live in `mw3/` next to this folder.
+
+## Access list (blacklist)
+`mw3/blacklist.txt` holds hashes of blocked players (SteamID, STEAM_0, STEAM_1 and 64-bit forms), server IPs and server hostnames. The loader in `templates/loader.lua` downloads it before anything else and stops if the chip's owner or server matches. Add entries with `python3 tools/blacklist.py add <steamid|steamid64|ip|hostname>` and push the file. Entries are hashes, so the file does not name anyone.

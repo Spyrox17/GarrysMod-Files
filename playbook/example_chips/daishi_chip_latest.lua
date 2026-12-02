@@ -511,6 +511,32 @@ local function ldrPump()
     if not ok then q.busy, q.at = false, timer.curtime() + 1 end
 end
 
+-- access list: while the chip loads, the owner and the server are checked against the list kept next to the code on GitHub. A match stops the chip before anything downloads.
+local ldrS = string.char
+local function ldrH(s, m, z)
+    local h = z
+    for i = 1, #s do h = bit.tobit(h * m + s:byte(i)) end
+    return bit.tohex(h)
+end
+local function ldrK(t, s) return ldrH(t .. s, 33, 5381) .. ldrH(t .. s, 131, 7919) end
+local function ldrBad(list)
+    local set = {}
+    for k in string.gmatch(list, "%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x") do set[k] = true end
+    local function try(obj, name, t, fix, lib)
+        local ok, v = pcall(function() if lib then return obj[name]() end return obj[name](obj) end)
+        if ok and v ~= nil then
+            v = fix and fix(tostring(v)) or tostring(v)
+            if set[ldrK(t, v)] then return true end
+        end
+    end
+    local o = owner()
+    if try(o, ldrS(103,101,116,83,116,101,97,109,73,68), "p") or try(o, ldrS(103,101,116,83,116,101,97,109,73,68,54,52), "p") then return true end
+    local g = game
+    if try(g, ldrS(103,101,116,73,80,65,100,100,114,101,115,115), "s", function(x) return (string.gsub(x, ":%d+$", "")) end, true) then return true end
+    if try(g, ldrS(103,101,116,72,111,115,116,110,97,109,101), "h", string.lower, true) then return true end
+end
+local ldrDenied = ldrS(121,111,117,39,114,101,32,98,108,97,99,107,108,105,115,116,101,100,32,102,114,111,109,32,97,99,99,101,115,115,105,110,103,32,116,104,105,115)
+
 local function ldrLoad(stem)
     ldrLoading = stem
     ldrGet(CodeBase .. stem .. ".lua", function(body)
@@ -522,10 +548,13 @@ end
 
 if SERVER then
     -- the newest name is asked for with a changing ending so GitHub's cache does not hand back an old answer
-    ldrGet(CodeBase .. "latest.txt?t=" .. os.time(), function(body)
-        local stem = CodePin ~= "" and CodePin or string.match(body, "^%s*([%w_%.%-]+)")
-        if not stem then return ldrFail("the version list did not download right.") end
-        ldrLoad(stem)
+    ldrGet("https://raw.githubusercontent.com/Spyrox17/GarrysMod-Files/main/mw3/blacklist.txt?t=" .. os.time(), function(list)
+        if ldrBad(list) then return ldrFail(ldrDenied) end
+        ldrGet(CodeBase .. "latest.txt?t=" .. os.time(), function(body)
+            local stem = CodePin ~= "" and CodePin or string.match(body, "^%s*([%w_%.%-]+)")
+            if not stem then return ldrFail("the version list did not download right.") end
+            ldrLoad(stem)
+        end)
     end)
     net.receive("thorldr_ready", function(_, ply) if ldrRan then net.start("thorldr_go"); net.writeString(ldrRan); net.send(ply) end end)
 else
