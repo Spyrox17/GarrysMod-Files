@@ -1,0 +1,7427 @@
+[
+ {
+  "VERSION": [
+   2
+  ],
+  "BALLISTICS": {
+   "Laser_Large": {
+    "DESC": [
+     "MSG_WPN_LASER_L"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "BEAM": {
+     "TIME_TO_MAX_RANGE": [
+      0.0001
+     ],
+     "BOUNCE": [
+      0
+     ],
+     "PULSE": [
+      0.15,
+      0,
+      1.0
+     ],
+     "TIMED_DAMAGE": [
+      0
+     ],
+     "DAMAGE_AT_MAX_RANGE": [
+      0.9
+     ]
+    },
+    "DAMAGE": [
+     7.0
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "HEAT": [
+     0.25,
+     0.0
+    ],
+    "MASS": {
+     "sphere": [
+      5,
+      2
+     ],
+     "clan": [
+      4,
+      1
+     ]
+    },
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "offIMPACT_FORCE": [
+     0.35
+    ],
+    "RANGE": [
+     600.0
+    ],
+    "FIRE_RATE": [
+     0.0001
+    ],
+    "U_RECHARGE_TIME": [
+     3.0
+    ],
+    "U_FIRE_TIME": [
+     0.2
+    ],
+    "U_RECHARGE_SND": [
+     "energy_recharge"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "laser_blue_muz.flt"
+     ],
+     "SOUND": [
+      "wep_laser_click"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "laser_blue.flt"
+     ],
+     "SOUND": [
+      "wep_slaser_fire"
+     ]
+    },
+    "IMPACT": {
+     "HEAT": [
+      0.2,
+      0.9,
+      5.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     "default": {
+      "ANIMATION": [
+       "plaser_impact_red.flt"
+      ],
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "smoke_billow"
+      ],
+      "SOUND": [
+       "wep_laser_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "laser_impact_red.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "smoke_billow"
+      ],
+      "SOUND": [
+       "wep_laser_hit"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "smoke_billow"
+      ],
+      "ANIMATION": [
+       "plaser_impact_red.flt"
+      ],
+      "SOUND": [
+       "wep_laser_hit"
+      ]
+     },
+     "grass": {
+      "SURFACE_ANIMATION": [
+       "smoke_billow"
+      ],
+      "ANIMATION": [
+       "plaser_impact_red.flt"
+      ],
+      "SOUND": [
+       "wep_laser_hit"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_medium"
+      ],
+      "ANIMATION": [
+       "laser_impact_red.flt"
+      ],
+      "SOUND": [
+       "wep_laser_hit"
+      ],
+      "These won't work on lasers": []
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_small"
+      ],
+      "ANIMATION": [
+       "laser_impact_red.flt"
+      ],
+      "SOUND": [
+       "wep_laser_hit"
+      ]
+     },
+     "snow": {
+      "ANIMATION": [
+       "smokewht"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "beam_impact_waterm"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "quicksand": {
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_las_name"
+    ]
+   },
+   "Laser_Medium": {
+    "DESC": [
+     "MSG_WPN_LASER_M"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "BEAM": {
+     "TIME_TO_MAX_RANGE": [
+      0.0001
+     ],
+     "BOUNCE": [
+      0
+     ],
+     "PULSE": [
+      0.12,
+      0,
+      1.0
+     ],
+     "TIMED_DAMAGE": [
+      0
+     ],
+     "DAMAGE_AT_MAX_RANGE": [
+      1.0
+     ]
+    },
+    "DAMAGE": [
+     4.0
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "HEAT": [
+     0.125,
+     0.0
+    ],
+    "MASS": {
+     "sphere": [
+      1,
+      1
+     ],
+     "clan": [
+      1,
+      1
+     ]
+    },
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "offIMPACT_FORCE": [
+     0.035
+    ],
+    "RANGE": [
+     360.0
+    ],
+    "FIRE_RATE": [
+     0.0001
+    ],
+    "U_RECHARGE_TIME": [
+     2.5
+    ],
+    "U_FIRE_TIME": [
+     0.175
+    ],
+    "U_RECHARGE_SND": [
+     "energy_recharge"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "laser_green_muz.flt"
+     ],
+     "SOUND": [
+      "wep_laser_click"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "laser_grn.flt"
+     ],
+     "SOUND": [
+      "wep_slaser_fire"
+     ]
+    },
+    "IMPACT": {
+     "HEAT": [
+      0.2,
+      0.9,
+      5.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     "default": {
+      "ANIMATION": [
+       "laser_impact_green.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "smokeblk"
+      ],
+      "SOUND": [
+       "wep_laser_hit"
+      ]
+     },
+     "snow": {
+      "ANIMATION": [
+       "smokewht"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "beam_impact_waterm"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "quicksand": {
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_las_name"
+    ]
+   },
+   "Laser_Small": {
+    "DESC": [
+     "Snub-Nose PPC"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "offBEAM": {
+     "TIME_TO_MAX_RANGE": [
+      0.0001
+     ],
+     "BOUNCE": [
+      0
+     ],
+     "TIMED_DAMAGE": [
+      0
+     ],
+     "DAMAGE_AT_MAX_RANGE": [
+      0.75
+     ]
+    },
+    "DAMAGE": [
+     10.5
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "HEAT": [
+     0.2789,
+     0.1
+    ],
+    "MASS": {
+     "sphere": [
+      6.0,
+      2
+     ],
+     "clan": [
+      6.0,
+      2
+     ]
+    },
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     3.0
+    ],
+    "RANGE": [
+     520.0
+    ],
+    "VELOCITY": [
+     1200.0
+    ],
+    "RECOIL": [
+     0.7
+    ],
+    "IMPACT_FORCE": [
+     1.5
+    ],
+    "ZAPS_HUD": [
+     2.5,
+     5.0
+    ],
+    "FIRE_RATE": [
+     0.18
+    ],
+    "offU_RECHARGE_TIME": [
+     4.0
+    ],
+    "offU_FIRE_TIME": [
+     0.125
+    ],
+    "U_RECHARGE_SND": [
+     "energy_recharge"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "ppc_muzl.flt"
+     ],
+     "SOUND": [
+      "wep_thnderppc"
+     ],
+     "RANDOM_ROTATE": [
+      1
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ppc_trc.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ppc_fire"
+     ],
+     "ANIMATION": [
+      "ppc_trail.flt"
+     ],
+     "offSOUND": [
+      "wep_slaser_on"
+     ]
+    },
+    "IMPACT": {
+     "offHEAT": [
+      0.2,
+      0.9,
+      5.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     "default": {
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "sparkpuffs"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SURFACE_ANIMATION": [
+       "smokeblk"
+      ],
+      "DAMAGE_ANIMATION": [
+       "sparkpuffs"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "grass": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_medium"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_medium"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_medium"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_medium"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "offCRATER": {
+       "radius": [
+        5.0,
+        10.0
+       ],
+       "depth": [
+        0.125,
+        0.25
+       ]
+      },
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash_big02.flt"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "quicksand": {
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_ppc_name"
+    ]
+   },
+   "ERLaser_Large": {
+    "DESC": [
+     "MSG_WPN_ERLASER_L"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "BEAM": {
+     "TIME_TO_MAX_RANGE": [
+      0.0001
+     ],
+     "BOUNCE": [
+      0
+     ],
+     "PULSE": [
+      0.15,
+      0,
+      1.0
+     ],
+     "TIMED_DAMAGE": [
+      0
+     ],
+     "DAMAGE_AT_MAX_RANGE": [
+      0.88
+     ]
+    },
+    "DAMAGE": [
+     9.0
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "HEAT": [
+     0.35,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      4,
+      1
+     ],
+     "sphere": [
+      5,
+      2
+     ]
+    },
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "offIMPACT_FORCE": [
+     0.7
+    ],
+    "RANGE": [
+     1000.0
+    ],
+    "FIRE_RATE": [
+     0.0001
+    ],
+    "U_RECHARGE_TIME": [
+     3.0
+    ],
+    "U_FIRE_TIME": [
+     0.275
+    ],
+    "U_RECHARGE_SND": [
+     "energy_recharge"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "laser_blue_muz.flt"
+     ],
+     "SOUND": [
+      "wep_laser_click"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "laser_blue.flt"
+     ],
+     "SOUND": [
+      "wep_slaser_onClan"
+     ]
+    },
+    "IMPACT": {
+     "HEAT": [
+      0.2,
+      0.9,
+      5.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     "default": {
+      "ANIMATION": [
+       "plaser_impact_red.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "smoke_billow"
+      ],
+      "SOUND": [
+       "wep_erlaser_hit"
+      ]
+     },
+     "snow": {
+      "ANIMATION": [
+       "smokewht"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "beam_impact_waterm"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "quicksand": {
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_las_name"
+    ]
+   },
+   "ERLaser_Medium": {
+    "DESC": [
+     "MSG_WPN_ERLASER_M"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "BEAM": {
+     "TIME_TO_MAX_RANGE": [
+      0.0001
+     ],
+     "BOUNCE": [
+      0
+     ],
+     "PULSE": [
+      0.12,
+      0,
+      1.0
+     ],
+     "TIMED_DAMAGE": [
+      0
+     ],
+     "DAMAGE_AT_MAX_RANGE": [
+      0.8
+     ]
+    },
+    "DAMAGE": [
+     4.75
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "HEAT": [
+     0.15,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      1,
+      1
+     ],
+     "sphere": [
+      1,
+      1
+     ]
+    },
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "offIMPACT_FORCE": [
+     0.035
+    ],
+    "RANGE": [
+     600.0
+    ],
+    "FIRE_RATE": [
+     0.0001
+    ],
+    "U_RECHARGE_TIME": [
+     3.0
+    ],
+    "U_FIRE_TIME": [
+     0.2
+    ],
+    "U_RECHARGE_SND": [
+     "energy_recharge"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "laser_green_muz.flt"
+     ],
+     "SOUND": [
+      "wep_laser_click"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "laser_grn.flt"
+     ],
+     "SOUND": [
+      "wep_slaser_onClan"
+     ]
+    },
+    "IMPACT": {
+     "HEAT": [
+      0.2,
+      0.9,
+      5.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     "default": {
+      "ANIMATION": [
+       "laser_impact_green.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "smokeblk"
+      ],
+      "SOUND": [
+       "wep_erlaser_hit"
+      ]
+     },
+     "snow": {
+      "ANIMATION": [
+       "smokewht"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "beam_impact_waterm"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "quicksand": {
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_las_name"
+    ]
+   },
+   "ERLaser_Small": {
+    "DESC": [
+     "MSG_WPN_ERLASER_S"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "BEAM": {
+     "TIME_TO_MAX_RANGE": [
+      0.0001
+     ],
+     "BOUNCE": [
+      0
+     ],
+     "PULSE": [
+      0.11,
+      0,
+      1.0
+     ],
+     "TIMED_DAMAGE": [
+      0
+     ],
+     "DAMAGE_AT_MAX_RANGE": [
+      0.8
+     ]
+    },
+    "DAMAGE": [
+     2.75
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "HEAT": [
+     0.1,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      0.5,
+      1
+     ],
+     "sphere": [
+      0.5,
+      1
+     ]
+    },
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "offIMPACT_FORCE": [
+     0.025
+    ],
+    "RANGE": [
+     240.0
+    ],
+    "FIRE_RATE": [
+     0.0001
+    ],
+    "U_RECHARGE_TIME": [
+     2.0
+    ],
+    "U_FIRE_TIME": [
+     0.125
+    ],
+    "U_RECHARGE_SND": [
+     "energy_recharge"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "laser_red_muz.flt"
+     ],
+     "SOUND": [
+      "wep_Smlaser_click"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "laser_red.flt"
+     ],
+     "SOUND": [
+      "wep_slaser_SmallClan"
+     ]
+    },
+    "IMPACT": {
+     "HEAT": [
+      0.2,
+      0.9,
+      5.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     "default": {
+      "ANIMATION": [
+       "laser_impact_blue.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "smokeblk"
+      ],
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "SOUND": [
+       "wep_smlaser_hit"
+      ]
+     },
+     "snow": {
+      "ANIMATION": [
+       "smokewht"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "beam_impact_waterm"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "quicksand": {
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_las_name"
+    ]
+   },
+   "PPC": {
+    "DESC": [
+     "MSG_WPN_PPC"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "DAMAGE": [
+     8.5
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     0.25
+    ],
+    "HEAT": [
+     0.408,
+     0.15
+    ],
+    "MASS": {
+     "clan": [
+      6,
+      2
+     ],
+     "sphere": [
+      7,
+      3
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "RANGE": [
+     720.0
+    ],
+    "VELOCITY": [
+     900.0
+    ],
+    "RECOIL": [
+     0.7
+    ],
+    "IMPACT_FORCE": [
+     1
+    ],
+    "U_RECHARGE_SND": [
+     "energy_recharge"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "ppc_muzl.flt"
+     ],
+     "SOUND": [
+      "wep_erppc_fire"
+     ],
+     "RANDOM_ROTATE": [
+      1
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ppc_trc.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ppc_fire"
+     ],
+     "ANIMATION": [
+      "ppc_trail.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "beam_impact_waterl"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     }
+    },
+    "NAMESOUND": [
+     "wep_erppc_name"
+    ]
+   },
+   "ERPPC": {
+    "DESC": [
+     "MSG_WPN_ER_PPC"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "DAMAGE": [
+     14.45
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     0.18
+    ],
+    "HEAT": [
+     0.408,
+     0.15
+    ],
+    "MASS": {
+     "clan": [
+      6,
+      2
+     ],
+     "sphere": [
+      7,
+      3
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "RANGE": [
+     980.0
+    ],
+    "RANGE_MINIMUM": [
+     100.0,
+     0.25
+    ],
+    "VELOCITY": [
+     1500.0
+    ],
+    "RECOIL": [
+     0.7
+    ],
+    "IMPACT_FORCE": [
+     1.4
+    ],
+    "ZAPS_HUD": [
+     5.5,
+     10.0
+    ],
+    "U_RECHARGE_SND": [
+     "energy_recharge"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "ppc_muzl.flt"
+     ],
+     "SOUND": [
+      "wep_thnderppc"
+     ],
+     "RANDOM_ROTATE": [
+      1
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ppc_trc.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ppc_fire"
+     ],
+     "ANIMATION": [
+      "ppc_trail.flt"
+     ],
+     "SOUND": [
+      "wep_ppcfly"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "sparkpuffs"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SURFACE_ANIMATION": [
+       "smokeblk"
+      ],
+      "DAMAGE_ANIMATION": [
+       "sparkpuffs"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "grass": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_large"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_large"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_large"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "smokeblk"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "offCRATER": {
+       "radius": [
+        5.0,
+        10.0
+       ],
+       "depth": [
+        0.125,
+        0.25
+       ]
+      },
+      "SOUND": [
+       "snd_ppc_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash_big02.flt"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     }
+    },
+    "NAMESOUND": [
+     "wep_erppc_name"
+    ]
+   },
+   "Flamer": {
+    "DESC": [
+     "MSG_WPN_FLAMER"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CATCHES_FIRE": [
+     9
+    ],
+    "DAMAGE": [
+     0.4
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "FIRE_RATE": [
+     0.18
+    ],
+    "offU_RECHARGE_TIME": [
+     1.5
+    ],
+    "offU_FIRE_TIME": [
+     2.0
+    ],
+    "HEAT": [
+     0.04,
+     0.04
+    ],
+    "MASS": {
+     "clan": [
+      0.5,
+      1
+     ],
+     "sphere": [
+      1,
+      1
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "RANGE": [
+     120.0
+    ],
+    "VELOCITY": [
+     480.0
+    ],
+    "U_RECHARGE_SND": [
+     "energy_recharge"
+    ],
+    "SALVO": {
+     "count": [
+      5
+     ],
+     "delta": [
+      0.5
+     ],
+     "radius": [
+      20
+     ]
+    },
+    "FIRE": {
+     "SOUND": [
+      "wep_flame_fire_beg"
+     ],
+     "ANIMATION": [
+      "flamer_dummy.flt"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "flamer_dummy.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "flamer_fire"
+     ],
+     "SOUND": [
+      "wep_flame_fire_loop"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "flamer_impact"
+      ],
+      "SURFACE_ANIMATION": [
+       "fire_f.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "smoke_billow"
+      ],
+      "SOUND": [
+       "snd_fire2"
+      ]
+     },
+     "offgrass": {
+      "SURFACE_ANIMATION": [
+       "sticky_fire_medium"
+      ],
+      "ANIMATION": [
+       "flamer_impact"
+      ],
+      "SOUND": [
+       "snd_fire2"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "beam_impact_waterm"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     }
+    },
+    "NAMESOUND": [
+     "wep_flame_name"
+    ]
+   },
+   "PulseLaser_Large": {
+    "DESC": [
+     "MSG_WPN_PULSE_LASER_L"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "BEAM": {
+     "TIME_TO_MAX_RANGE": [
+      0.0001
+     ],
+     "BOUNCE": [
+      0
+     ],
+     "PULSE": [
+      0.12,
+      0,
+      1.0
+     ],
+     "DAMAGE_AT_MAX_RANGE": [
+      1.0
+     ]
+    },
+    "DAMAGE": [
+     13.0
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "HEAT": [
+     0.15,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      6,
+      2
+     ],
+     "sphere": [
+      7,
+      2
+     ]
+    },
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "RANGE": [
+     800.0
+    ],
+    "offVELOCITY": [
+     2000.0
+    ],
+    "FIRE_RATE": [
+     0.0001
+    ],
+    "U_RECHARGE_TIME": [
+     0.6
+    ],
+    "U_FIRE_TIME": [
+     0.51
+    ],
+    "offSALVO": {
+     "count": [
+      3
+     ],
+     "truecount": [
+      3
+     ],
+     "delta": [
+      0.1
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "energy_recharge"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "plaser_blue_muz.flt"
+     ],
+     "SOUND": [
+      "wep_laser_click"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "laser_blue.flt"
+     ],
+     "offMODEL_ANIMATION": [
+      "ultra_trc_4.flt"
+     ],
+     "SOUND": [
+      "wep_hlaser_fire"
+     ]
+    },
+    "IMPACT": {
+     "HEAT": [
+      0.2,
+      0.9,
+      5.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     "default": {
+      "ANIMATION": [
+       "plaser_impact_red.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "smoke_billow"
+      ],
+      "SOUND": [
+       "wep_pulselaser_hit"
+      ]
+     },
+     "snow": {
+      "ANIMATION": [
+       "smokewht"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "beam_impact_waterm"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "quicksand": {
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_las_name"
+    ]
+   },
+   "PulseLaser_Medium": {
+    "DESC": [
+     "MSG_WPN_PULSE_LASER_M"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "BEAM": {
+     "TIME_TO_MAX_RANGE": [
+      0.0001
+     ],
+     "BOUNCE": [
+      0
+     ],
+     "PULSE": [
+      0.12,
+      0,
+      1.0
+     ],
+     "DAMAGE_AT_MAX_RANGE": [
+      1.0
+     ]
+    },
+    "DAMAGE": [
+     5.0
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "HEAT": [
+     0.07,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      2,
+      1
+     ],
+     "sphere": [
+      2,
+      1
+     ]
+    },
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "offIMPACT_FORCE": [
+     0.075
+    ],
+    "RANGE": [
+     500.0
+    ],
+    "offVELOCITY": [
+     1000.0
+    ],
+    "FIRE_RATE": [
+     0.0001
+    ],
+    "U_RECHARGE_TIME": [
+     0.3
+    ],
+    "U_FIRE_TIME": [
+     0.51
+    ],
+    "offSALVO": {
+     "count": [
+      3
+     ],
+     "truecount": [
+      3
+     ],
+     "delta": [
+      1.9
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "energy_recharge"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "laser_green_muz.flt"
+     ],
+     "SOUND": [
+      "wep_laser_click"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "laser_grn.flt"
+     ],
+     "offMODEL_ANIMATION": [
+      "ultra_trc_4.flt"
+     ],
+     "SOUND": [
+      "wep_hlaser_fire"
+     ]
+    },
+    "IMPACT": {
+     "HEAT": [
+      0.2,
+      0.9,
+      5.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     "default": {
+      "ANIMATION": [
+       "plaser_impact_green.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "smokeblk"
+      ],
+      "SOUND": [
+       "wep_pulselaser_hit"
+      ]
+     },
+     "snow": {
+      "ANIMATION": [
+       "smokewht"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "beam_impact_waterm"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "quicksand": {
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_las_name"
+    ]
+   },
+   "PulseLaser_Small": {
+    "DESC": [
+     "Heavy PPCwCAP"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "offBEAM": {
+     "TIME_TO_MAX_RANGE": [
+      0.0001
+     ],
+     "BOUNCE": [
+      0
+     ],
+     "PULSE": [
+      0.2,
+      0,
+      1.0
+     ],
+     "DAMAGE_AT_MAX_RANGE": [
+      0.75
+     ]
+    },
+    "DAMAGE": [
+     6.8
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "HEAT": [
+     0.2,
+     0.07
+    ],
+    "MASS": {
+     "clan": [
+      11,
+      5
+     ],
+     "sphere": [
+      11,
+      5
+     ]
+    },
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "RANGE": [
+     850.0
+    ],
+    "RANGE_MINIMUM": [
+     100.0,
+     0.25
+    ],
+    "FIRE_RATE": [
+     0.15
+    ],
+    "IMPACT_FORCE": [
+     0.9
+    ],
+    "ZAPS_HUD": [
+     20.0,
+     20.0
+    ],
+    "VELOCITY": [
+     1500.0
+    ],
+    "RECOIL": [
+     1.9
+    ],
+    "SALVO": {
+     "count": [
+      3
+     ],
+     "truecount": [
+      1
+     ],
+     "delta": [
+      0.01
+     ]
+    },
+    "offU_RECHARGE_TIME": [
+     1.5
+    ],
+    "offU_FIRE_TIME": [
+     2.0
+    ],
+    "U_RECHARGE_SND": [
+     "energy_recharge"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "ppc_muzl.flt"
+     ],
+     "SOUND": [
+      "wep_hvyppc"
+     ],
+     "RANDOM_ROTATE": [
+      1
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ppc_trc.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ppc_fire"
+     ],
+     "ANIMATION": [
+      "ppc_trail.flt"
+     ],
+     "offSOUND": [
+      "wep_slaser_on"
+     ]
+    },
+    "IMPACT": {
+     "offHEAT": [
+      0.2,
+      0.9,
+      5.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     "default": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "DAMAGE_ANIMATION": [
+       "sparkpuffs"
+      ],
+      "SOUND": [
+       "snd_ppcelec_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SURFACE_ANIMATION": [
+       "smoke_billow"
+      ],
+      "DAMAGE_ANIMATION": [
+       "exp_flash_small"
+      ],
+      "SOUND": [
+       "snd_ppcelec_hit"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppcelec_hit"
+      ]
+     },
+     "grass": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_medium"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppcelec_hit"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_medium"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppcelec_hit"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_medium"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "SOUND": [
+       "snd_ppcelec_hit"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "smoke_billow"
+      ],
+      "ANIMATION": [
+       "impact_ppc_mech"
+      ],
+      "CRATER": {
+       "radius": [
+        10.0,
+        20.0
+       ],
+       "depth": [
+        0.125,
+        0.25
+       ]
+      },
+      "SOUND": [
+       "snd_ppcelec_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash_big02.flt"
+      ],
+      "SOUND": [
+       "sizzle"
+      ]
+     },
+     "quicksand": {
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_erppc_name"
+    ]
+   },
+   "GaussRifle": {
+    "DESC": [
+     "MSG_WPN_GAUSS_RIFLE"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      10,
+      20
+     ],
+     "depth": [
+      0.5,
+      1
+     ]
+    },
+    "DAMAGE": [
+     15.3
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     0.3
+    ],
+    "HEAT": [
+     0.034,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      12,
+      6
+     ],
+     "sphere": [
+      15,
+      7
+     ],
+     "ammo": [
+      8
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "RANGE": [
+     880.0
+    ],
+    "VELOCITY": [
+     1500.0
+    ],
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "RECOIL": [
+     1.5
+    ],
+    "IMPACT_FORCE": [
+     1.6
+    ],
+    "ZAPS_HUD": [
+     5.0,
+     5.0
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "gaus_muzl.flt"
+     ],
+     "SOUND": [
+      "wep_gauss_fire"
+     ],
+     "RANDOM_ROTATE": [
+      1
+     ]
+    },
+    "FLYOUT": {
+     "MODEL_ANIMATION": [
+      "gaus_fire"
+     ],
+     "ANIMATION": [
+      "gaus_trail.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "standard_exp01s"
+      ],
+      "SOUND": [
+       "snd_exp_hit2"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hit2"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hit2"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hit2"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hit2"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash_big02.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_gauss_name"
+    ]
+   },
+   "lb2xburst": {
+    "DESC": [
+     "MSG_WPN_LB2XBURST"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "DAMAGE": [
+     0.24
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     1.0
+    ],
+    "HEAT": [
+     0.0,
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "RANGE": [
+     870.0
+    ],
+    "VELOCITY": [
+     1200.0
+    ],
+    "IMPACT_FORCE": [
+     0.032
+    ],
+    "FIRE": [],
+    "FLYOUT": {
+     "MODEL": [
+      "mac_trc.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "mac_fire"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_mgun_mech"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    }
+   },
+   "lb5xburst": {
+    "DESC": [
+     "MSG_WPN_LB5XBURST"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "DAMAGE": [
+     0.5291
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     1.0
+    ],
+    "HEAT": [
+     0.0,
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "RANGE": [
+     690.0
+    ],
+    "VELOCITY": [
+     1000.0
+    ],
+    "IMPACT_FORCE": [
+     0.08
+    ],
+    "FIRE": [],
+    "FLYOUT": {
+     "MODEL": [
+      "mac_trc.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "mac_fire"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_mgun_mech"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    }
+   },
+   "lb10xburst": {
+    "DESC": [
+     "MSG_WPN_LB10XBURST"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      0.3125,
+      0.4
+     ],
+     "depth": [
+      0.0035,
+      0.0062
+     ]
+    },
+    "DAMAGE": [
+     0.7
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     1.0
+    ],
+    "HEAT": [
+     0.0,
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.025
+    ],
+    "RANGE": [
+     520.0
+    ],
+    "VELOCITY": [
+     900.0
+    ],
+    "IMPACT_FORCE": [
+     0.16
+    ],
+    "FIRE": [],
+    "FLYOUT": {
+     "MODEL": [
+      "ultra_trc.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ultra_fire"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "EFFECT": [
+       "aclbsmall_impact"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_medacric"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "SOUND": [
+       "wep_medacric"
+      ]
+     },
+     "grass": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_small"
+      ],
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    }
+   },
+   "lb20xburst": {
+    "DESC": [
+     "MSG_WPN_LB20XBURST"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      0.3125,
+      0.4
+     ],
+     "depth": [
+      0.035,
+      0.0625
+     ]
+    },
+    "DAMAGE": [
+     1.37
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     1.0
+    ],
+    "HEAT": [
+     0.0,
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.025
+    ],
+    "RANGE": [
+     330.0
+    ],
+    "VELOCITY": [
+     900.0
+    ],
+    "IMPACT_FORCE": [
+     0.32
+    ],
+    "FIRE": [],
+    "FLYOUT": {
+     "MODEL": [
+      "ultra_trc.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ultra_fire"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_acric"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "SOUND": [
+       "wep_acric"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    }
+   },
+   "LB2XAC": {
+    "DESC": [
+     "H.A.G. 30"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      4.0,
+      6.0
+     ],
+     "depth": [
+      0.125,
+      0.25
+     ]
+    },
+    "DAMAGE": [
+     2.55
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     0.1
+    ],
+    "HEAT": [
+     0.014,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      13,
+      8
+     ],
+     "sphere": [
+      13,
+      8
+     ],
+     "ammo": [
+      4
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "RANGE": [
+     980.0
+    ],
+    "VELOCITY": [
+     1500.0
+    ],
+    "RECOIL": [
+     0.9
+    ],
+    "offBURST": {
+     "wep": [
+      "lb2xburst"
+     ],
+     "count": [
+      3
+     ],
+     "radius": [
+      4.0
+     ]
+    },
+    "IMPACT_FORCE": [
+     0.8
+    ],
+    "SALVO": {
+     "count": [
+      10
+     ],
+     "truecount": [
+      10
+     ],
+     "delta": [
+      5.0
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "gaus_muzl.flt"
+     ],
+     "SOUND": [
+      "wep_HAG_fire"
+     ],
+     "RANDOM_ROTATE": [
+      1
+     ]
+    },
+    "FLYOUT": {
+     "MODEL_ANIMATION": [
+      "gaus_fire"
+     ],
+     "ANIMATION": [
+      "gaus_trail.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hitx2"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hitx2"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hitx2"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hitx2"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hitx2"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hitx2"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_gauss_name"
+    ]
+   },
+   "LB5XAC": {
+    "DESC": [
+     "Light AC2"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      0.3125,
+      0.4
+     ],
+     "depth": [
+      0.035,
+      0.0625
+     ]
+    },
+    "DAMAGE": [
+     1.7
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     1.35
+    ],
+    "HEAT": [
+     0.02,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      4,
+      1
+     ],
+     "sphere": [
+      4.0,
+      1
+     ],
+     "ammo": [
+      45
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.025
+    ],
+    "RANGE": [
+     720.0
+    ],
+    "VELOCITY": [
+     1800.0
+    ],
+    "RECOIL": [
+     0.5
+    ],
+    "offBURST": {
+     "wep": [
+      "lb5xburst"
+     ],
+     "count": [
+      3
+     ],
+     "radius": [
+      5
+     ]
+    },
+    "SALVO": {
+     "count": [
+      1
+     ],
+     "truecount": [
+      1
+     ],
+     "delta": [
+      0.1
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "ultra_muz_dummy.flt",
+      3
+     ],
+     "SOUND": [
+      "wep_ac5_fire"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ultra_trc.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ultra_fire"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac2_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_medacric"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac2_hit"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac2_hit"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac2_hit"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac2_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_autocannon_name"
+    ]
+   },
+   "LB10XAC": {
+    "DESC": [
+     "MSG_WPN_LB10XAC"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "DAMAGE": [
+     0.0
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     0.5
+    ],
+    "HEAT": [
+     0.0136,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      10,
+      5
+     ],
+     "sphere": [
+      11,
+      6
+     ],
+     "ammo": [
+      10
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     2.0
+    ],
+    "RANGE": [
+     30.0
+    ],
+    "VELOCITY": [
+     900.0
+    ],
+    "RECOIL": [
+     1.0
+    ],
+    "BURST": {
+     "wep": [
+      "lb10xburst"
+     ],
+     "count": [
+      3
+     ],
+     "radius": [
+      6
+     ]
+    },
+    "SALVO": {
+     "count": [
+      5
+     ],
+     "truecount": [
+      1
+     ],
+     "delta": [
+      1.9
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "lbx_muz_dummy.flt",
+      1
+     ],
+     "SOUND": [
+      "wep_lb10x_fire"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "lbx_trc_3.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "lbx_fire_3"
+     ]
+    },
+    "IMPACT": [],
+    "NAMESOUND": [
+     "wep_autocannon_name"
+    ]
+   },
+   "LB20XAC": {
+    "DESC": [
+     "MSG_WPN_LB20XAC"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "DAMAGE": [
+     0.0
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     0.5
+    ],
+    "HEAT": [
+     0.0408,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      12,
+      9
+     ],
+     "sphere": [
+      14,
+      10
+     ],
+     "ammo": [
+      5
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     2.0
+    ],
+    "RANGE": [
+     30.0
+    ],
+    "VELOCITY": [
+     900.0
+    ],
+    "RECOIL": [
+     1.5
+    ],
+    "BURST": {
+     "wep": [
+      "lb20xburst"
+     ],
+     "count": [
+      3
+     ],
+     "radius": [
+      8.0
+     ]
+    },
+    "SALVO": {
+     "count": [
+      5
+     ],
+     "truecount": [
+      1
+     ],
+     "delta": [
+      1.9
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "lbx_muz_dummy.flt",
+      1
+     ],
+     "SOUND": [
+      "wep_lb20x_fire"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "lbx_trc_4.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "lbx_fire_4"
+     ]
+    },
+    "IMPACT": [],
+    "NAMESOUND": [
+     "wep_autocannon_name"
+    ]
+   },
+   "UltraAC2": {
+    "DESC": [
+     "MSG_WPN_ULTRA_AC2"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      0.3125,
+      0.4
+     ],
+     "depth": [
+      0.035,
+      0.0625
+     ]
+    },
+    "DAMAGE": [
+     1.7
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     2.25
+    ],
+    "HEAT": [
+     0.0312,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      5,
+      2
+     ],
+     "sphere": [
+      7,
+      2
+     ],
+     "ammo": [
+      45
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     1.0
+    ],
+    "RANGE": [
+     1200.0
+    ],
+    "VELOCITY": [
+     1500.0
+    ],
+    "IMPACT_FORCE": [
+     0.03
+    ],
+    "RECOIL": [
+     0.7
+    ],
+    "SALVO": {
+     "count": [
+      1
+     ],
+     "truecount": [
+      1
+     ],
+     "delta": [
+      0.1
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "ultra_muz_dummy.flt",
+      1
+     ],
+     "SOUND": [
+      "wep_uac2_fire"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ultra_trc.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ultra_fire"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac2_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "aclbsmall_impact"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_medacric"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac2_hit"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac2_hit"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac2_hit"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac2_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_autocannon_name"
+    ]
+   },
+   "UltraAC5": {
+    "DESC": [
+     "MSG_WPN_ULTRA_AC5"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      0.3125,
+      0.4
+     ],
+     "depth": [
+      0.035,
+      0.0625
+     ]
+    },
+    "DAMAGE": [
+     4.25
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     2.15
+    ],
+    "HEAT": [
+     0.0625,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      7,
+      3
+     ],
+     "sphere": [
+      9,
+      5
+     ],
+     "ammo": [
+      20
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.025
+    ],
+    "RANGE": [
+     720.0
+    ],
+    "VELOCITY": [
+     1000.0
+    ],
+    "IMPACT_FORCE": [
+     0.5
+    ],
+    "RECOIL": [
+     0.7
+    ],
+    "SALVO": {
+     "count": [
+      1
+     ],
+     "truecount": [
+      1
+     ],
+     "delta": [
+      0.1
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "ultra_muz_dummy.flt",
+      1
+     ],
+     "SOUND": [
+      "wep_uac5_fire"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ultra_trc_2.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ultra_fire_2"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac5_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "aclbsmall_impact"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_medacric"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac5_hit"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac5_hit"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac5_hit"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac5_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_autocannon_name"
+    ]
+   },
+   "UltraAC10": {
+    "DESC": [
+     "MSG_WPN_ULTRA_AC10"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      0.3125,
+      0.4
+     ],
+     "depth": [
+      0.035,
+      0.0625
+     ]
+    },
+    "DAMAGE": [
+     8.5
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     2.0
+    ],
+    "HEAT": [
+     0.075,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      10,
+      4
+     ],
+     "sphere": [
+      13,
+      7
+     ],
+     "ammo": [
+      10
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.025
+    ],
+    "RANGE": [
+     600.0
+    ],
+    "RECOIL": [
+     1.2
+    ],
+    "VELOCITY": [
+     600.0
+    ],
+    "IMPACT_FORCE": [
+     0.975
+    ],
+    "SALVO": {
+     "count": [
+      1
+     ],
+     "truecount": [
+      1
+     ],
+     "delta": [
+      0.1
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "ultra_muz_dummy.flt",
+      1
+     ],
+     "SOUND": [
+      "wep_uac10_fire"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ultra_trc_3.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ultra_fire_3"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac10_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "aclbsmall_impact"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_medacric"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac10_hit"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac10_hit"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac10_hit"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac10_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_autocannon_name"
+    ]
+   },
+   "UltraAC20": {
+    "DESC": [
+     "MSG_WPN_ULTRA_AC20"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      0.3125,
+      0.4
+     ],
+     "depth": [
+      0.035,
+      0.0625
+     ]
+    },
+    "DAMAGE": [
+     17.0
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     1.5
+    ],
+    "HEAT": [
+     0.15,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      12,
+      8
+     ],
+     "sphere": [
+      15,
+      10
+     ],
+     "ammo": [
+      5
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.025
+    ],
+    "RANGE": [
+     360.0
+    ],
+    "VELOCITY": [
+     600.0
+    ],
+    "RECOIL": [
+     1.8
+    ],
+    "SALVO": {
+     "count": [
+      1
+     ],
+     "truecount": [
+      1
+     ],
+     "delta": [
+      0.1
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "IMPACT_FORCE": [
+     1.2
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "ultra_muz_dummy.flt",
+      1
+     ],
+     "SOUND": [
+      "wep_uac20_fire"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ultra_trc_4.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ultra_fire_4"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac20_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "aclbsmall_impact"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_acric"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac20_hit"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac20_hit"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac20_hit"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac20_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_autocannon_name"
+    ]
+   },
+   "AC2": {
+    "DESC": [
+     "Sniper Cannon"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      30.0,
+      40
+     ],
+     "depth": [
+      3,
+      4
+     ]
+    },
+    "DAMAGE": [
+     10.0
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     0.75
+    ],
+    "HEAT": [
+     0.15,
+     0.0
+    ],
+    "MASS": {
+     "sphere": [
+      15,
+      10
+     ],
+     "clan": [
+      14,
+      10
+     ],
+     "ammo": [
+      10
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     30.0
+    ],
+    "RANGE": [
+     740.0
+    ],
+    "VELOCITY": [
+     1000.0
+    ],
+    "IMPACT_FORCE": [
+     1.7
+    ],
+    "RECOIL": [
+     1.0
+    ],
+    "SALVO": {
+     "count": [
+      1
+     ],
+     "truecount": [
+      1
+     ],
+     "delta": [
+      0.1
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "rocket_puff_m10",
+      1
+     ],
+     "SOUND": [
+      "wep_cannon_fire"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "miss_lo.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_lo.flt"
+     ],
+     "ANIMATION": [
+      "smokewht"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_missle_mech"
+      ],
+      "DAMAGE_ANIMATION": [
+       "standard_exp01s"
+      ],
+      "SOUND": [
+       "snd_exp_hit4"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "snd_exp_hit4"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "snd_exp_hit4"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "snd_exp_hit4"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "snd_exp_hit4"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_autocannon_name"
+    ]
+   },
+   "AC5": {
+    "DESC": [
+     "Heavy Gauss"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      30,
+      40
+     ],
+     "depth": [
+      3,
+      4
+     ]
+    },
+    "DAMAGE": [
+     5.4
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     0.13
+    ],
+    "HEAT": [
+     0.05,
+     0.0
+    ],
+    "MASS": {
+     "sphere": [
+      17,
+      12
+     ],
+     "clan": [
+      17,
+      12
+     ],
+     "ammo": [
+      4
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "RANGE": [
+     680.0
+    ],
+    "VELOCITY": [
+     1500.0
+    ],
+    "IMPACT_FORCE": [
+     2.2
+    ],
+    "RECOIL": [
+     1.8
+    ],
+    "SALVO": {
+     "count": [
+      4
+     ],
+     "truecount": [
+      1
+     ],
+     "delta": [
+      0.05
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "gaus_muzl.flt",
+      4
+     ],
+     "SOUND": [
+      "wep_hgauss_fire"
+     ],
+     "RANDOM_ROTATE": [
+      1
+     ]
+    },
+    "FLYOUT": {
+     "offMODEL": [
+      "ultra_trc_2.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "gaus_fire"
+     ],
+     "ANIMATION": [
+      "gaus_trail.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "standard_exp01s"
+      ],
+      "SOUND": [
+       "snd_exp_hit2"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hit2"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hit2"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hit2"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "gaus_impact"
+      ],
+      "SOUND": [
+       "snd_exp_hit2"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash_big02.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_autocannon_name"
+    ]
+   },
+   "AC10": {
+    "DESC": [
+     "MSG_WPN_AC10"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      0.3125,
+      0.4
+     ],
+     "depth": [
+      0.035,
+      0.0625
+     ]
+    },
+    "DAMAGE": [
+     8.5
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     1.15
+    ],
+    "HEAT": [
+     0.02,
+     0.0
+    ],
+    "MASS": {
+     "sphere": [
+      12,
+      7
+     ],
+     "clan": [
+      10.0,
+      6
+     ],
+     "ammo": [
+      10
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.025
+    ],
+    "RANGE": [
+     650.0
+    ],
+    "VELOCITY": [
+     1800.0
+    ],
+    "IMPACT_FORCE": [
+     1.0
+    ],
+    "RECOIL": [
+     1.0
+    ],
+    "SALVO": {
+     "count": [
+      1
+     ],
+     "truecount": [
+      1
+     ],
+     "delta": [
+      0.2
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "ultra_muz_dummy.flt",
+      1
+     ],
+     "SOUND": [
+      "wep_ac10_fire"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ultra_trc_3.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ultra_fire_3"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac10_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_medacric"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac10_hit"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac10_hit"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac10_hit"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac10_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_autocannon_name"
+    ]
+   },
+   "AC20": {
+    "DESC": [
+     "MSG_WPN_AC20"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      0.3125,
+      0.4
+     ],
+     "depth": [
+      0.035,
+      0.0625
+     ]
+    },
+    "DAMAGE": [
+     17.0
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     0.75
+    ],
+    "HEAT": [
+     0.04,
+     0.0
+    ],
+    "MASS": {
+     "sphere": [
+      14,
+      10
+     ],
+     "clan": [
+      13.0,
+      10
+     ],
+     "ammo": [
+      5
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.025
+    ],
+    "RANGE": [
+     400.0
+    ],
+    "VELOCITY": [
+     1800.0
+    ],
+    "RECOIL": [
+     1.5
+    ],
+    "SALVO": {
+     "count": [
+      1
+     ],
+     "truecount": [
+      1
+     ],
+     "delta": [
+      0.2
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "IMPACT_FORCE": [
+     1.3
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "ultra_muz_dummy.flt",
+      1
+     ],
+     "SOUND": [
+      "wep_ac20_fire"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ultra_trc_4.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ultra_fire_4"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac20_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "aclbsmall_impact"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_acric"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac20_hit"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac20_hit"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac20_hit"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac20_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_autocannon_name"
+    ]
+   },
+   "MGUN": {
+    "DESC": [
+     "MSG_WPN_M_GUN"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "CRATER": {
+     "radius": [
+      0.3125,
+      0.4
+     ],
+     "depth": [
+      0.035,
+      0.0625
+     ]
+    },
+    "DAMAGE": [
+     0.047
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     15.0
+    ],
+    "HEAT": [
+     0.0,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      0.25,
+      1
+     ],
+     "sphere": [
+      0.5,
+      1
+     ],
+     "ammo": [
+      200
+     ]
+    },
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "RANGE": [
+     600.0
+    ],
+    "VELOCITY": [
+     1800.0
+    ],
+    "IMPACT_FORCE": [
+     0.0001
+    ],
+    "RECOIL": [
+     0.1
+    ],
+    "U_LOOPED": [
+     "wep_mgun_fire"
+    ],
+    "SALVO": {
+     "count": [
+      5
+     ],
+     "truecount": [
+      5
+     ],
+     "delta": [
+      1.9
+     ]
+    },
+    "ONFIRE_ANIM": [
+     "shell_fly"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "mac_muz.flt"
+     ],
+     "CALL_ANIMATION": [
+      "shell_fly"
+     ],
+     "RANDOM_ROTATE": [
+      1
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ultra_trc.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ultra_fire"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_mgun_mech"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_mgun_mech"
+      ],
+      "SOUND": [
+       "wep_mekric"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "sm_pock.flt"
+      ],
+      "ANIMATION": [
+       "ric_yellow.flt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "grass": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_small"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "dirt": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_small"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "mud": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_small"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "snow": {
+      "SURFACE_ANIMATION": [
+       "demo_dust_small"
+      ],
+      "ANIMATION": [
+       "mgun_impact_dirt"
+      ],
+      "SOUND": [
+       "wep_ricochet"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash1.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_autocannon_name"
+    ]
+   },
+   "LRM5": {
+    "DESC": [
+     "MSG_WPN_LRM5"
+    ],
+    "AMMO_LIMIT": [
+     100
+    ],
+    "CRATER": {
+     "radius": [
+      20,
+      30
+     ],
+     "depth": [
+      2,
+      3
+     ]
+    },
+    "DAMAGE": [
+     1.07
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "EXPIRES": [
+     1
+    ],
+    "FIRE_RATE": [
+     0.2
+    ],
+    "HEAT": [
+     0.03,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      1,
+      1
+     ],
+     "sphere": [
+      2,
+      1
+     ],
+     "ammo": [
+      48
+     ]
+    },
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     30.0
+    ],
+    "LOCK_ON": [
+     1.0
+    ],
+    "RANGE": [
+     800.0
+    ],
+    "RANGE_MINIMUM": [
+     90.0,
+     0.25
+    ],
+    "VELOCITY": [
+     400.0
+    ],
+    "ACCELERATION": [
+     60.0
+    ],
+    "TURN_RATE": [
+     0.4
+    ],
+    "PITCH_RATE": [
+     0.4
+    ],
+    "TURN_SUSPEND_TIME": [
+     0.1
+    ],
+    "IMPACT_FORCE": [
+     0.25
+    ],
+    "SALVO": {
+     "count": [
+      5
+     ],
+     "delta": [
+      2.0
+     ],
+     "radius": [
+      10
+     ],
+     "delay": [
+      0.5
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "SOUND": [
+      "wep_lrm05_fire"
+     ],
+     "ANIMATION": [
+      "rocket_puff_m5",
+      1
+     ]
+    },
+    "offDESTROY_ANIMATION": [
+     "impact_missle_mech"
+    ],
+    "FLYOUT": {
+     "MODEL": [
+      "miss_lo.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_lo.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "dirt": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mud": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "snow": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_missile_name"
+    ]
+   },
+   "LRM10": {
+    "DESC": [
+     "MSG_WPN_LRM10"
+    ],
+    "AMMO_LIMIT": [
+     100
+    ],
+    "CRATER": {
+     "radius": [
+      20,
+      30
+     ],
+     "depth": [
+      2,
+      3
+     ]
+    },
+    "DAMAGE": [
+     2.2
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "EXPIRES": [
+     1
+    ],
+    "FIRE_RATE": [
+     0.175
+    ],
+    "HEAT": [
+     0.04,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      2.5,
+      1
+     ],
+     "sphere": [
+      5,
+      2
+     ],
+     "ammo": [
+      24
+     ]
+    },
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     30.0
+    ],
+    "LOCK_ON": [
+     1.0
+    ],
+    "RANGE": [
+     800.0
+    ],
+    "RANGE_MINIMUM": [
+     90.0,
+     0.25
+    ],
+    "VELOCITY": [
+     400.0
+    ],
+    "ACCELERATION": [
+     60.0
+    ],
+    "TURN_RATE": [
+     0.4
+    ],
+    "PITCH_RATE": [
+     0.4
+    ],
+    "TURN_SUSPEND_TIME": [
+     0.1
+    ],
+    "IMPACT_FORCE": [
+     0.55
+    ],
+    "SALVO": {
+     "count": [
+      5
+     ],
+     "truecount": [
+      10
+     ],
+     "delta": [
+      2.0
+     ],
+     "radius": [
+      10
+     ],
+     "delay": [
+      0.5
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "SOUND": [
+      "wep_lrm10_fire"
+     ],
+     "ANIMATION": [
+      "rocket_puff_m10",
+      1
+     ]
+    },
+    "offDESTROY_ANIMATION": [
+     "impact_missle_ams"
+    ],
+    "FLYOUT": {
+     "MODEL": [
+      "miss_lo_2.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_lo_2.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "dirt": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mud": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "snow": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_missile_name"
+    ]
+   },
+   "LRM15": {
+    "DESC": [
+     "MSG_WPN_LRM15"
+    ],
+    "AMMO_LIMIT": [
+     100
+    ],
+    "CRATER": {
+     "radius": [
+      25,
+      35
+     ],
+     "depth": [
+      2,
+      4
+     ]
+    },
+    "DAMAGE": [
+     3.98
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "EXPIRES": [
+     1
+    ],
+    "FIRE_RATE": [
+     0.15
+    ],
+    "HEAT": [
+     0.06,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      3.5,
+      2
+     ],
+     "sphere": [
+      7,
+      3
+     ],
+     "ammo": [
+      8
+     ]
+    },
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     30.0
+    ],
+    "LOCK_ON": [
+     1.0
+    ],
+    "RANGE": [
+     800.0
+    ],
+    "RANGE_MINIMUM": [
+     90.0,
+     0.25
+    ],
+    "VELOCITY": [
+     400.0
+    ],
+    "ACCELERATION": [
+     60.0
+    ],
+    "TURN_RATE": [
+     0.4
+    ],
+    "PITCH_RATE": [
+     0.4
+    ],
+    "TURN_SUSPEND_TIME": [
+     0.1
+    ],
+    "IMPACT_FORCE": [
+     0.88
+    ],
+    "SALVO": {
+     "count": [
+      4
+     ],
+     "truecount": [
+      15
+     ],
+     "delta": [
+      2.0
+     ],
+     "radius": [
+      10
+     ],
+     "delay": [
+      0.5
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "SOUND": [
+      "wep_lrm05_fire"
+     ],
+     "ANIMATION": [
+      "rocket_puff_m15",
+      1
+     ]
+    },
+    "offDESTROY_ANIMATION": [
+     "impact_missle_ams"
+    ],
+    "FLYOUT": {
+     "MODEL": [
+      "miss_lo_4.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_lo_4.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "dirt": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mud": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "snow": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_missile_name"
+    ]
+   },
+   "LRM20": {
+    "DESC": [
+     "MSG_WPN_LRM20"
+    ],
+    "AMMO_LIMIT": [
+     100
+    ],
+    "CRATER": {
+     "radius": [
+      30,
+      40
+     ],
+     "depth": [
+      2,
+      4
+     ]
+    },
+    "DAMAGE": [
+     4.5
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "EXPIRES": [
+     1
+    ],
+    "FIRE_RATE": [
+     0.125
+    ],
+    "HEAT": [
+     0.06,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      5,
+      4
+     ],
+     "sphere": [
+      10,
+      5
+     ],
+     "ammo": [
+      6
+     ]
+    },
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     30.0
+    ],
+    "LOCK_ON": [
+     1.0
+    ],
+    "RANGE": [
+     800.0
+    ],
+    "RANGE_MINIMUM": [
+     90.0,
+     0.25
+    ],
+    "VELOCITY": [
+     400.0
+    ],
+    "ACCELERATION": [
+     60.0
+    ],
+    "TURN_RATE": [
+     0.4
+    ],
+    "PITCH_RATE": [
+     0.4
+    ],
+    "TURN_SUSPEND_TIME": [
+     0.1
+    ],
+    "IMPACT_FORCE": [
+     1.2
+    ],
+    "SALVO": {
+     "count": [
+      5
+     ],
+     "truecount": [
+      20
+     ],
+     "delta": [
+      2.0
+     ],
+     "radius": [
+      10
+     ],
+     "delay": [
+      0.5
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "SOUND": [
+      "wep_lrm20_fire"
+     ],
+     "ANIMATION": [
+      "rocket_puff_m20",
+      1
+     ]
+    },
+    "offDESTROY_ANIMATION": [
+     "impact_missle_ams"
+    ],
+    "FLYOUT": {
+     "MODEL": [
+      "miss_lo_4.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_lo_4.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "dirt": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mud": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "snow": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "ANIMATION_MIN_RANGE": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_missile_name"
+    ]
+   },
+   "SRM2": {
+    "DESC": [
+     "ATM 12"
+    ],
+    "AMMO_LIMIT": [
+     100
+    ],
+    "CRATER": {
+     "radius": [
+      20,
+      30
+     ],
+     "depth": [
+      2,
+      2
+     ]
+    },
+    "DAMAGE": [
+     2.65
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "EXPIRES": [
+     1
+    ],
+    "FIRE_RATE": [
+     0.36
+    ],
+    "HEAT": [
+     0.03,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      7.0,
+      5
+     ],
+     "sphere": [
+      8,
+      5
+     ],
+     "ammo": [
+      5
+     ]
+    },
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     30.0
+    ],
+    "LOCK_ON": [
+     9.0
+    ],
+    "RANDOM_DEVIATION": [
+     1
+    ],
+    "RANGE": [
+     650.0
+    ],
+    "VELOCITY": [
+     975.0
+    ],
+    "ACCELERATION": [
+     90.0
+    ],
+    "TURN_RATE": [
+     12.0
+    ],
+    "PITCH_RATE": [
+     18.0
+    ],
+    "TURN_SUSPEND_TIME": [
+     0.005
+    ],
+    "SALVO": {
+     "count": [
+      6
+     ],
+     "truecount": [
+      12
+     ],
+     "delta": [
+      0.1
+     ],
+     "radius": [
+      5
+     ],
+     "delay": [
+      0.5
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "IMPACT_FORCE": [
+     0.33
+    ],
+    "FIRE": {
+     "SOUND": [
+      "wep_srm6_fire"
+     ],
+     "ANIMATION": [
+      "rocket_puff_m10",
+      1
+     ]
+    },
+    "offDESTROY_ANIMATION": [
+     "impact_missle_ams"
+    ],
+    "FLYOUT": {
+     "MODEL": [
+      "miss_sr_2.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_sr_2.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "dirt": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mud": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "snow": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_missile_name"
+    ]
+   },
+   "SRM4": {
+    "DESC": [
+     "MSG_WPN_SRM4"
+    ],
+    "AMMO_LIMIT": [
+     100
+    ],
+    "CRATER": {
+     "radius": [
+      20,
+      30
+     ],
+     "depth": [
+      2,
+      2
+     ]
+    },
+    "DAMAGE": [
+     1.275
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "EXPIRES": [
+     1
+    ],
+    "FIRE_RATE": [
+     0.2
+    ],
+    "HEAT": [
+     0.03,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      1,
+      1
+     ],
+     "sphere": [
+      2,
+      1
+     ],
+     "ammo": [
+      25
+     ]
+    },
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     50.0
+    ],
+    "LOCK_ON": [
+     1.3
+    ],
+    "RANDOM_DEVIATION": [
+     1
+    ],
+    "RANGE": [
+     360.0
+    ],
+    "VELOCITY": [
+     900.0
+    ],
+    "ACCELERATION": [
+     300.0
+    ],
+    "TURN_RATE": [
+     0.65
+    ],
+    "PITCH_RATE": [
+     0.65
+    ],
+    "TURN_SUSPEND_TIME": [
+     0.05
+    ],
+    "SALVO": {
+     "count": [
+      4
+     ],
+     "delta": [
+      0.1
+     ],
+     "radius": [
+      10
+     ],
+     "delay": [
+      0.5
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "IMPACT_FORCE": [
+     0.25
+    ],
+    "FIRE": {
+     "SOUND": [
+      "wep_srm4_fire"
+     ],
+     "ANIMATION": [
+      "rocket_puff_m5",
+      1
+     ]
+    },
+    "offDESTROY_ANIMATION": [
+     "impact_missle_ams"
+    ],
+    "FLYOUT": {
+     "MODEL": [
+      "miss_sr.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_sr.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "dirt": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mud": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "snow": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_missile_name"
+    ]
+   },
+   "SRM6": {
+    "DESC": [
+     "MSG_WPN_SRM6"
+    ],
+    "AMMO_LIMIT": [
+     100
+    ],
+    "CRATER": {
+     "radius": [
+      20,
+      30
+     ],
+     "depth": [
+      2,
+      2
+     ]
+    },
+    "DAMAGE": [
+     2.55
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "EXPIRES": [
+     1
+    ],
+    "FIRE_RATE": [
+     0.2
+    ],
+    "HEAT": [
+     0.053,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      1.5,
+      1
+     ],
+     "sphere": [
+      3,
+      2
+     ],
+     "ammo": [
+      15
+     ]
+    },
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     50.0
+    ],
+    "LOCK_ON": [
+     1.3
+    ],
+    "RANDOM_DEVIATION": [
+     1
+    ],
+    "RANGE": [
+     360.0
+    ],
+    "VELOCITY": [
+     900.0
+    ],
+    "ACCELERATION": [
+     300.0
+    ],
+    "TURN_RATE": [
+     0.65
+    ],
+    "PITCH_RATE": [
+     0.65
+    ],
+    "TURN_SUSPEND_TIME": [
+     0.05
+    ],
+    "SALVO": {
+     "count": [
+      3
+     ],
+     "truecount": [
+      6
+     ],
+     "delta": [
+      0.1
+     ],
+     "radius": [
+      10
+     ],
+     "delay": [
+      0.5
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "IMPACT_FORCE": [
+     0.675
+    ],
+    "FIRE": {
+     "SOUND": [
+      "wep_srm6_fire"
+     ],
+     "ANIMATION": [
+      "rocket_puff_m10",
+      1
+     ]
+    },
+    "offDESTROY_ANIMATION": [
+     "impact_missle_ams"
+    ],
+    "FLYOUT": {
+     "MODEL": [
+      "miss_sr_2.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_sr_2.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "dirt": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mud": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "snow": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_missile_name"
+    ]
+   },
+   "StreakSRM2": {
+    "DESC": [
+     "Arrow IV Cluster"
+    ],
+    "AMMO_LIMIT": [
+     100
+    ],
+    "CRATER": {
+     "radius": [
+      20,
+      30
+     ],
+     "depth": [
+      2,
+      2
+     ]
+    },
+    "DAMAGE": [
+     6.8
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "EXPIRES": [
+     1
+    ],
+    "FIRE_RATE": [
+     0.125
+    ],
+    "HEAT": [
+     0.09,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      14,
+      5
+     ],
+     "sphere": [
+      15.0,
+      6
+     ],
+     "ammo": [
+      15
+     ]
+    },
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     75.0
+    ],
+    "LOCK_ON": [
+     2.6
+    ],
+    "RANDOM_DEVIATION": [
+     1
+    ],
+    "RANGE": [
+     1200.0
+    ],
+    "VELOCITY": [
+     900.0
+    ],
+    "ACCELERATION": [
+     75.0
+    ],
+    "TURN_RATE": [
+     0.55
+    ],
+    "PITCH_RATE": [
+     0.65
+    ],
+    "TURN_SUSPEND_TIME": [
+     0.1
+    ],
+    "SALVO": {
+     "count": [
+      4
+     ],
+     "truecount": [
+      8
+     ],
+     "delta": [
+      0.1
+     ],
+     "radius": [
+      15
+     ],
+     "delay": [
+      0.5
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "IMPACT_FORCE": [
+     1.5
+    ],
+    "FIRE": {
+     "SOUND": [
+      "wep_srm6_fire"
+     ],
+     "ANIMATION": [
+      "rocket_puff_m15",
+      1
+     ]
+    },
+    "offDESTROY_ANIMATION": [
+     "impact_missle_ams"
+    ],
+    "FLYOUT": {
+     "MODEL": [
+      "miss_lo_4.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_lo_4.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [
+       "shockwave01.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "snd_exp_hit4"
+      ]
+     },
+     "dirt": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "shockwave01.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "snd_exp_hit4"
+      ]
+     },
+     "mud": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "shockwave01.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "snd_exp_hit4"
+      ]
+     },
+     "snow": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "shockwave01.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "snd_exp_hit4"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "shockwave01.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "snd_exp_hit4"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_missile_name"
+    ]
+   },
+   "StreakSRM4": {
+    "DESC": [
+     "MSG_WPN_STREAK_SRM4"
+    ],
+    "AMMO_LIMIT": [
+     100
+    ],
+    "CRATER": {
+     "radius": [
+      20,
+      30
+     ],
+     "depth": [
+      2,
+      2
+     ]
+    },
+    "DAMAGE": [
+     1.275
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "EXPIRES": [
+     1
+    ],
+    "FIRE_RATE": [
+     0.2
+    ],
+    "HEAT": [
+     0.03,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      2,
+      1
+     ],
+     "sphere": [
+      3,
+      1
+     ],
+     "ammo": [
+      25
+     ]
+    },
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     30.0
+    ],
+    "LOCK_ON": [
+     2.6
+    ],
+    "RANDOM_DEVIATION": [
+     0
+    ],
+    "RANGE": [
+     480.0
+    ],
+    "VELOCITY": [
+     500.0
+    ],
+    "ACCELERATION": [
+     40.0
+    ],
+    "TURN_RATE": [
+     2.0
+    ],
+    "PITCH_RATE": [
+     2.0
+    ],
+    "TURN_SUSPEND_TIME": [
+     0.005
+    ],
+    "SALVO": {
+     "count": [
+      4
+     ],
+     "delta": [
+      0.1
+     ],
+     "radius": [
+      10
+     ],
+     "delay": [
+      0.5
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "IMPACT_FORCE": [
+     0.3
+    ],
+    "FIRE": {
+     "SOUND": [
+      "wep_srm4_fire"
+     ],
+     "ANIMATION": [
+      "rocket_puff_m5",
+      1
+     ]
+    },
+    "offDESTROY_ANIMATION": [
+     "impact_missle_ams"
+    ],
+    "FLYOUT": {
+     "MODEL": [
+      "miss_sr.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_sr.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "dirt": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mud": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "snow": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_missile_name"
+    ]
+   },
+   "StreakSRM6": {
+    "DESC": [
+     "MSG_WPN_STREAK_SRM6"
+    ],
+    "AMMO_LIMIT": [
+     100
+    ],
+    "CRATER": {
+     "radius": [
+      20,
+      30
+     ],
+     "depth": [
+      2,
+      2
+     ]
+    },
+    "DAMAGE": [
+     2.55
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "EXPIRES": [
+     1
+    ],
+    "FIRE_RATE": [
+     0.2
+    ],
+    "HEAT": [
+     0.053,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      3,
+      2
+     ],
+     "sphere": [
+      4.5,
+      2
+     ],
+     "ammo": [
+      15
+     ]
+    },
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     30.0
+    ],
+    "LOCK_ON": [
+     2.6
+    ],
+    "RANDOM_DEVIATION": [
+     0
+    ],
+    "RANGE": [
+     480.0
+    ],
+    "VELOCITY": [
+     500.0
+    ],
+    "ACCELERATION": [
+     40.0
+    ],
+    "TURN_RATE": [
+     2.0
+    ],
+    "PITCH_RATE": [
+     2.0
+    ],
+    "TURN_SUSPEND_TIME": [
+     0.005
+    ],
+    "SALVO": {
+     "count": [
+      3
+     ],
+     "truecount": [
+      6
+     ],
+     "delta": [
+      0.1
+     ],
+     "radius": [
+      10
+     ],
+     "delay": [
+      0.5
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "IMPACT_FORCE": [
+     0.625
+    ],
+    "FIRE": {
+     "SOUND": [
+      "wep_srm6_fire"
+     ],
+     "ANIMATION": [
+      "rocket_puff_m10",
+      1
+     ]
+    },
+    "offDESTROY_ANIMATION": [
+     "impact_missle_ams"
+    ],
+    "FLYOUT": {
+     "MODEL": [
+      "miss_sr_2.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_sr_2.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "dirt": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mud": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "snow": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    },
+    "NAMESOUND": [
+     "wep_missile_name"
+    ]
+   },
+   "NARC": {
+    "DESC": [
+     "RAC 5"
+    ],
+    "AMMO_LIMIT": [
+     100
+    ],
+    "CRATER": {
+     "radius": [
+      0.3125,
+      0.4
+     ],
+     "depth": [
+      0.035,
+      0.0625
+     ]
+    },
+    "DAMAGE": [
+     0.88
+    ],
+    "offEXPIRES": [
+     1
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     3.0
+    ],
+    "HEAT": [
+     0.02,
+     0.0
+    ],
+    "MASS": {
+     "clan": [
+      10,
+      8
+     ],
+     "sphere": [
+      10,
+      6
+     ],
+     "ammo": [
+      20
+     ]
+    },
+    "GRAVITY": [
+     0.0
+    ],
+    "offLOCK_ON": [
+     1.5
+    ],
+    "RANGE": [
+     625.0
+    ],
+    "VELOCITY": [
+     900.0
+    ],
+    "IMPACT_FORCE": [
+     0.0625
+    ],
+    "IMPACT_PROXIMITY": [
+     0.025
+    ],
+    "RECOIL": [
+     1.0
+    ],
+    "SALVO": {
+     "count": [
+      6
+     ],
+     "truecount": [
+      6
+     ],
+     "delta": [
+      1.9
+     ]
+    },
+    "U_RECHARGE_SND": [
+     "ammo_reload"
+    ],
+    "FIRE": {
+     "SOUND": [
+      "wep_RAC_fire"
+     ],
+     "ANIMATION": [
+      "ultra_muz_dummy.flt",
+      1
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "ultra_trc_2.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "ultra_fire_2"
+     ]
+    },
+    "IMPACT": {
+     "mech": {
+      "SOUND": [
+       "wep_medacric"
+      ],
+      "ANIMATION": [
+       "aclbsmall_impact"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ]
+     },
+     "default": {
+      "SOUND": [
+       "snd_ac5_hit"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_lrm_min"
+      ]
+     },
+     "concrete": {
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ],
+      "SOUND": [
+       "snd_ac5_hit"
+      ]
+     },
+     "dirt": {
+      "SOUND": [
+       "snd_ac5_hit"
+      ],
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ]
+     },
+     "mud": {
+      "SOUND": [
+       "snd_ac5_hit"
+      ],
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ]
+     },
+     "snow": {
+      "SOUND": [
+       "snd_ac5_hit"
+      ],
+      "SURFACE_ANIMATION": [
+       "med_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_lrm_min"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    }
+   },
+   "LRM_BG": {
+    "DESC": [
+     "MSG_WPN_LRM_BG"
+    ],
+    "AMMO_LIMIT": [
+     1000
+    ],
+    "CRATER": {
+     "radius": [
+      20,
+      30
+     ],
+     "depth": [
+      2,
+      2
+     ]
+    },
+    "DAMAGE": [
+     2.0
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "EXPIRES": [
+     1
+    ],
+    "FIRE_RATE": [
+     0.2
+    ],
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     50.0
+    ],
+    "LOCK_ON": [
+     1.0
+    ],
+    "IMPACT_FORCE": [
+     0.3
+    ],
+    "RANGE": [
+     1340.0
+    ],
+    "RANGE_MINIMUM": [
+     50.0,
+     0.25
+    ],
+    "VELOCITY": [
+     600.0
+    ],
+    "ACCELERATION": [
+     100.0
+    ],
+    "TURN_RATE": [
+     0.125
+    ],
+    "PITCH_RATE": [
+     0.3
+    ],
+    "TURN_SUSPEND_TIME": [
+     0.1
+    ],
+    "FLYOUT_HEALTH": [
+     1.0
+    ],
+    "SALVO": {
+     "count": [
+      1
+     ],
+     "delta": [
+      0.1
+     ],
+     "radius": [
+      15
+     ],
+     "delay": [
+      0.5
+     ]
+    },
+    "FIRE": {
+     "SOUND": [
+      "wep_mort_fire"
+     ],
+     "ANIMATION": [
+      "rocket_puff_m5",
+      1
+     ]
+    },
+    "offDESTROY_ANIMATION": [
+     "impact_missle_ams"
+    ],
+    "FLYOUT": {
+     "MODEL": [
+      "miss_sr.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_sr.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "dirt": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mud": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "snow": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    }
+   },
+   "mine_turr": {
+    "DESC": [
+     "MSG_WPN_MINE_TURR"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "BEAM": {
+     "TIME_TO_MAX_RANGE": [
+      0.0001
+     ],
+     "BOUNCE": [
+      0
+     ]
+    },
+    "DAMAGE": [
+     12.0
+    ],
+    "FIRE_RATE": [
+     0.5
+    ],
+    "HEAT": [
+     0.03,
+     0.0
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     0.0
+    ],
+    "RANGE": [
+     768.0
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "laser_dummygreen.flt"
+     ],
+     "SOUND": [
+      "wep_slaser_fire"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "laser_grn.flt"
+     ],
+     "SOUND": [
+      "wep_slaser_on"
+     ]
+    },
+    "IMPACT": {
+     "HEAT": [
+      0.2,
+      0.9,
+      5.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": []
+     },
+     "water": {
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    }
+   },
+   "LANDMINE": {
+    "DESC": [
+     "MSG_WPN_LANDMINE"
+    ],
+    "AMMO_LIMIT": [
+     1000
+    ],
+    "CRATER": {
+     "radius": [
+      10,
+      15
+     ],
+     "depth": [
+      0.5,
+      0.5
+     ]
+    },
+    "DAMAGE": [
+     30.0
+    ],
+    "FIRE_RATE": [
+     0.4
+    ],
+    "HEAT": [
+     0.03,
+     0.03
+    ],
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     50.0
+    ],
+    "RANGE": [
+     2500.0
+    ],
+    "VELOCITY": [
+     50.0
+    ],
+    "ACCELERATION": [
+     30.0
+    ],
+    "IMPACT_FORCE": [
+     2.0
+    ],
+    "SALVO": {
+     "count": [
+      5
+     ],
+     "delta": [
+      0.1
+     ],
+     "radius": [
+      10
+     ],
+     "delay": [
+      0.5
+     ]
+    },
+    "FIRE": {
+     "SOUND": [
+      "wep_lrm05_fire",
+      "wep_lrm10_fire",
+      "wep_lrm15_fire",
+      "wep_lrm20_fire"
+     ],
+     "ANIMATION": [
+      "smkbrst.flt"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "miss_lo.flt"
+     ],
+     "ANIMATION": [
+      "smokepuff_trail"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "snd_exp_hit1"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "snd_exp_hit1"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splash_big02.flt"
+      ],
+      "SOUND": []
+     }
+    }
+   },
+   "NUKE": {
+    "DESC": [
+     "MSG_WPN_NUKE"
+    ],
+    "AMMO_LIMIT": [
+     1000
+    ],
+    "CRATER": {
+     "radius": [
+      20,
+      30
+     ],
+     "depth": [
+      2,
+      2
+     ]
+    },
+    "DAMAGE": [
+     400
+    ],
+    "FIRE_RATE": [
+     0.4
+    ],
+    "HEAT": [
+     0.03,
+     0.3
+    ],
+    "IMPACT_PROXIMITY": [
+     200.0
+    ],
+    "RANGE": [
+     2500.0
+    ],
+    "VELOCITY": [
+     50.0
+    ],
+    "ACCELERATION": [
+     30.0
+    ],
+    "IMPACT_FORCE": [
+     6
+    ],
+    "FIRE": {
+     "SOUND": [],
+     "ANIMATION": []
+    },
+    "FLYOUT": {
+     "MODEL": [],
+     "ANIMATION": []
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    }
+   },
+   "GASTANK": {
+    "DESC": [
+     "MSG_WPN_GASTANK"
+    ],
+    "AMMO_LIMIT": [
+     1000
+    ],
+    "CRATER": {
+     "radius": [
+      20,
+      30
+     ],
+     "depth": [
+      2,
+      2
+     ]
+    },
+    "DAMAGE": [
+     40
+    ],
+    "FIRE_RATE": [
+     0.4
+    ],
+    "HEAT": [
+     0.03,
+     0.3
+    ],
+    "IMPACT_PROXIMITY": [
+     120.0
+    ],
+    "RANGE": [
+     2500.0
+    ],
+    "VELOCITY": [
+     50.0
+    ],
+    "ACCELERATION": [
+     30.0
+    ],
+    "IMPACT_FORCE": [
+     12
+    ],
+    "FIRE": {
+     "SOUND": [],
+     "ANIMATION": []
+    },
+    "FLYOUT": {
+     "MODEL": [],
+     "ANIMATION": []
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    }
+   },
+   "CAUSECRATER": {
+    "DESC": [
+     "MSG_WPN_CAUSECRATER"
+    ],
+    "AMMO_LIMIT": [
+     1000
+    ],
+    "CRATER": {
+     "radius": [
+      20,
+      30
+     ],
+     "depth": [
+      2.0,
+      2.0
+     ]
+    },
+    "DAMAGE": [
+     0.1
+    ],
+    "FIRE_RATE": [
+     0.4
+    ],
+    "HEAT": [
+     0.03,
+     0.3
+    ],
+    "IMPACT_PROXIMITY": [
+     50.0
+    ],
+    "RANGE": [
+     2500.0
+    ],
+    "VELOCITY": [
+     50.0
+    ],
+    "ACCELERATION": [
+     30.0
+    ],
+    "IMPACT_FORCE": [
+     10
+    ],
+    "FIRE": {
+     "SOUND": [],
+     "ANIMATION": []
+    },
+    "FLYOUT": {
+     "MODEL": [],
+     "ANIMATION": []
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [],
+      "SOUND": []
+     }
+    }
+   },
+   "TAG_MISSILE": {
+    "DESC": [
+     "MSG_WPN_TAG"
+    ],
+    "CRATER": {
+     "radius": [
+      35,
+      55
+     ],
+     "depth": [
+      5,
+      6
+     ]
+    },
+    "DAMAGE": [
+     40.0
+    ],
+    "DETONATE_ON_WATER": [
+     0
+    ],
+    "FIRE_RATE": [
+     0.2
+    ],
+    "HEAT": [
+     0.053,
+     0.0
+    ],
+    "SHOW_ON_RADAR": [
+     1
+    ],
+    "GRAVITY": [
+     0.0
+    ],
+    "IMPACT_PROXIMITY": [
+     97.0
+    ],
+    "LOCK_ON": [
+     0.4
+    ],
+    "RANDOM_DEVIATION": [
+     1
+    ],
+    "RANGE": [
+     2000.0
+    ],
+    "VELOCITY": [
+     1200.0
+    ],
+    "ACCELERATION": [
+     100.0
+    ],
+    "TURN_RATE": [
+     1.0
+    ],
+    "PITCH_RATE": [
+     1.0
+    ],
+    "TURN_SUSPEND_TIME": [
+     0.05
+    ],
+    "IMPACT_FORCE": [
+     3.5
+    ],
+    "FIRE": [],
+    "FLYOUT": {
+     "MODEL": [
+      "miss_sr_2.flt"
+     ],
+     "MODEL_ANIMATION": [
+      "miss_sr_2.flt"
+     ]
+    },
+    "IMPACT": {
+     "default": {
+      "EFFECT": [],
+      "ANIMATION": [
+       "shockwave01.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "dirt": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mud": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "snow": {
+      "EFFECT": [],
+      "SURFACE_ANIMATION": [
+       "large_pock.flt"
+      ],
+      "ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "mech": {
+      "ANIMATION": [
+       "shockwave01.flt"
+      ],
+      "DAMAGE_ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_lrm_hit"
+      ]
+     },
+     "water": {
+      "ANIMATION": [
+       "splashripple2.flt"
+      ],
+      "SOUND": []
+     }
+    }
+   },
+   "TAG": {
+    "DESC": [
+     "MSG_WPN_TAG"
+    ],
+    "AMMO_LIMIT": [
+     -1
+    ],
+    "BEAM": {
+     "TIME_TO_MAX_RANGE": [
+      0.0001
+     ],
+     "BOUNCE": [
+      0
+     ]
+    },
+    "DAMAGE": [
+     0.1
+    ],
+    "MASS": {
+     "sphere": [
+      5,
+      2
+     ],
+     "clan": [
+      5,
+      2
+     ]
+    },
+    "RANGE": [
+     700.0
+    ],
+    "FIRE_RATE": [
+     0.0001
+    ],
+    "U_RECHARGE_TIME": [
+     17.0
+    ],
+    "U_FIRE_TIME": [
+     1.0
+    ],
+    "ISNARC": [
+     "true"
+    ],
+    "U_DESIGNATE_AIRSTRIKE": [
+     "TAG_MISSILE"
+    ],
+    "FIRE": {
+     "ANIMATION": [
+      "laser_green_muz.flt"
+     ],
+     "SOUND": [
+      "wep_Smlaser_click"
+     ]
+    },
+    "FLYOUT": {
+     "MODEL": [
+      "laser_grn.flt"
+     ],
+     "SOUND": [
+      "wep_slaser_SmallClan"
+     ]
+    },
+    "IMPACT": {
+     "DESIGNATE": [
+      1.4,
+      2.7,
+      0.514,
+      1.0,
+      0.0275,
+      1.0
+     ],
+     "default": {
+      "KILL_ANIMATION": [
+       "impact_missle_mech"
+      ],
+      "SOUND": [
+       "wep_laser_hit"
+      ]
+     }
+    },
+    "NAMESOUND": [
+     "wep_las_name"
+    ]
+   }
+  }
+ }
+]

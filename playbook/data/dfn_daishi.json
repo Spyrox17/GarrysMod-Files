@@ -1,0 +1,2791 @@
+[
+ {
+  "version": [
+   2
+  ],
+  "torso_limits": [
+   100.0,
+   -18.0,
+   18.0
+  ],
+  "maxPitch": [
+   "degrees"
+  ],
+  "max_turn_rate": [
+   1.95
+  ],
+  "accel_rate": [
+   0.4
+  ],
+  "decel_rate": [
+   0.8
+  ],
+  "crouch_height": [
+   2
+  ],
+  "recoil_bend": [
+   20.0
+  ],
+  "recoil_slide": [
+   0.0
+  ],
+  "recoil_twist": [
+   3.0
+  ],
+  "lean_angle": [
+   3.0
+  ],
+  "lean_factor": [
+   1.5
+  ],
+  "aim_slerp_freq": [
+   3
+  ],
+  "aim_min_pitch": [
+   -30.0
+  ],
+  "aim_max_pitch": [
+   30.0
+  ],
+  "aim_min_yaw": [
+   -30.0
+  ],
+  "aim_max_yaw": [
+   90.0
+  ],
+  "aim_arm_pitch_factor": [
+   0.2
+  ],
+  "aim_ignore_arms": [
+   1
+  ],
+  "torso_shake": {
+   "pitch_amp": [
+    8.0
+   ],
+   "yaw_amp": [
+    8.0
+   ],
+   "roll_amp": [
+    2.6
+   ],
+   "freq": [
+    13.0
+   ],
+   "damp_freq": [
+    2.2
+   ]
+  },
+  "chicken": [
+   "true"
+  ],
+  "omnimech": [
+   "true"
+  ],
+  "clan": [
+   "true"
+  ],
+  "internal_mass": [
+   5.0
+  ],
+  "max_mass": [
+   100.0
+  ],
+  "weight_class": [
+   "assault"
+  ],
+  "engine_minmax": [
+   250,
+   400
+  ],
+  "hud": {
+   "cage": [
+    "mech_daishi_hud",
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "camera": {
+   "attach": {
+    "dist": [
+     0.0
+    ],
+    "desired_pos": [
+     0.0,
+     2.1,
+     -2.1
+    ],
+    "look_limits": {
+     "up": [
+      35
+     ],
+     "down": [
+      -18
+     ],
+     "left": [
+      70
+     ],
+     "right": [
+      -70
+     ]
+    }
+   }
+  },
+  "animations": {
+   "canned": {
+    "jumpjets": [
+     "none"
+    ],
+    "narc": [
+     "narc_shroud"
+    ]
+   },
+   "motion": {
+    "stand": {
+     "anim": [
+      "daishi_stand"
+     ],
+     "trans": [
+      0.0,
+      0.0
+     ]
+    },
+    "step": {
+     "anim": [
+      "daishi_step"
+     ],
+     "trans": [
+      0.01,
+      0.03
+     ]
+    },
+    "walk": {
+     "anim": [
+      "daishi_walk"
+     ],
+     "trans": [
+      0.02,
+      1.2
+     ]
+    },
+    "trot": {
+     "anim": [
+      "daishi_trot"
+     ],
+     "trans": [
+      0.3,
+      1.2
+     ]
+    },
+    "run": {
+     "anim": [
+      "daishi_trot"
+     ],
+     "trans": [
+      1.2,
+      1.2
+     ]
+    }
+   }
+  },
+  "skins": {
+   "MSG_SKIN_PRIMARY": [
+    "daishi02",
+    "daishi03",
+    "daishi04",
+    "daishi05",
+    "daishi06",
+    "daishi07",
+    "daishi08",
+    [
+     "daishi09",
+     "daishi20"
+    ],
+    "daishi10",
+    "daishi12",
+    "daishi13",
+    [
+     "daishi14",
+     "daishi_d11"
+    ],
+    "daishi16",
+    "daishi18",
+    "daishi19",
+    [
+     "daishi_d01",
+     "daishi_d04"
+    ],
+    [
+     "daishi_d02",
+     "daishi_d03"
+    ],
+    "daishi_d03",
+    "daishi_d04",
+    [
+     "daishi_d05",
+     "daishi12"
+    ],
+    [
+     "daishi_d06",
+     "daishi12"
+    ],
+    [
+     "daishi_d07",
+     "daishi16"
+    ],
+    [
+     "daishi_d08",
+     "daishi16"
+    ],
+    [
+     "daishi_d09",
+     "daishi12"
+    ],
+    [
+     "daishi_d10",
+     "daishi12"
+    ],
+    [
+     "daishi_d11",
+     "daishi_d12"
+    ],
+    "daishi_d12"
+   ],
+   "MSG_SKIN_VARIANTB": [
+    "_b"
+   ],
+   "MSG_SKIN_VARIANTC": [
+    "_c"
+   ],
+   "MSG_SKIN_VARIANTD": [
+    "_d"
+   ],
+   "MSG_SKIN_VARIANTE": [
+    "_e"
+   ],
+   "MSG_SKIN_VARIANTF": [
+    "_f"
+   ],
+   "MSG_SKIN_VARIANTG": [
+    "_g"
+   ],
+   "MSG_SKIN_VARIANTH": [
+    "_h"
+   ],
+   "MSG_SKIN_VARIANTI": [
+    "_i"
+   ],
+   "damage": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    "mech_damage32x64",
+    "mech_damage64x64",
+    "mech_damage64x64",
+    "mech_damage32x64",
+    "mech_damage64x128",
+    "mech_damage64x128",
+    "mech_damage64x32",
+    "mech_damage64x32",
+    "mech_damage64x64",
+    "mech_damage64x64",
+    "mech_damage64x64",
+    "mech_damage64x64"
+   ]
+  },
+  "firepoints": {
+   "firepoint01": {
+    "radius": [
+     0.5
+    ],
+    "share": [
+     0.5
+    ],
+    "part": [
+     "rarm"
+    ]
+   },
+   "firepoint02": {
+    "radius": [
+     0.5
+    ],
+    "share": [
+     0.5
+    ],
+    "part": [
+     "rarm"
+    ]
+   },
+   "firepoint03": {
+    "radius": [
+     0.5
+    ],
+    "share": [
+     0.5
+    ],
+    "part": [
+     "larm"
+    ]
+   },
+   "firepoint04": {
+    "radius": [
+     0.5
+    ],
+    "share": [
+     0.5
+    ],
+    "part": [
+     "larm"
+    ]
+   },
+   "firepoint05": {
+    "radius": [
+     0.5
+    ],
+    "share": [
+     0.5
+    ],
+    "part": [
+     "rtorso"
+    ]
+   },
+   "firepoint06": {
+    "radius": [
+     0.5
+    ],
+    "share": [
+     0.5
+    ],
+    "part": [
+     "ltorso"
+    ]
+   },
+   "firepoint07": {
+    "radius": [
+     0.5
+    ],
+    "share": [
+     0.5
+    ],
+    "part": [
+     "ltorso"
+    ]
+   },
+   "firepoint08": {
+    "radius": [
+     0.5
+    ],
+    "share": [
+     0.5
+    ],
+    "part": [
+     "torso"
+    ]
+   },
+   "firepoint09": {
+    "radius": [
+     0.5
+    ],
+    "share": [
+     0.5
+    ],
+    "part": [
+     "head"
+    ]
+   }
+  },
+  "configurations": {
+   "MSG_CONFIG_PRIMARY": {
+    "engine": {
+     "rating": [
+      335
+     ],
+     "xl": [
+      "true"
+     ],
+     "max_speed": [
+      55.0
+     ]
+    },
+    "weapons": [
+     [
+      "ERLaser_Large",
+      "firepoint03",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "ERLaser_Large",
+      "firepoint04",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "ERLaser_Large",
+      "firepoint01",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "ERLaser_Large",
+      "firepoint02",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "UltraAC5",
+      "firepoint05",
+      "group",
+      [
+       3
+      ],
+      "ammo",
+      [
+       80,
+       "part",
+       [
+        "rtorso"
+       ]
+      ]
+     ],
+     [
+      "UltraAC5",
+      "firepoint06",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint08",
+      "group",
+      [
+       4
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint09",
+      "group",
+      [
+       4
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint05",
+      "group",
+      [
+       4
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint06",
+      "group",
+      [
+       4
+      ]
+     ],
+     [
+      "LRM10",
+      "firepoint07",
+      "group",
+      [
+       1
+      ],
+      "ammo",
+      [
+       120,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "lleg"
+     ],
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "case",
+      "ltorso"
+     ]
+    ],
+    "armor": {
+     "ferro-fibrous": [
+      "false"
+     ],
+     "mass": [
+      19.0
+     ],
+     "head": [
+      9
+     ],
+     "torso": [
+      53,
+      8
+     ],
+     "torsolr": [
+      35,
+      7
+     ],
+     "arms": [
+      34
+     ],
+     "legs": [
+      41
+     ]
+    }
+   },
+   "MSG_CONFIG_ALTERNATE_A": {
+    "engine": {
+     "rating": [
+      335
+     ],
+     "xl": [
+      "true"
+     ],
+     "max_speed": [
+      54.3
+     ]
+    },
+    "weapons": [
+     [
+      "StreakSRM6",
+      "firepoint07",
+      "group",
+      [
+       3
+      ],
+      "ammo",
+      [
+       180,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ],
+     [
+      "StreakSRM6",
+      "firepoint07",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "PulseLaser_Large",
+      "firepoint01",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "PulseLaser_Large",
+      "firepoint02",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "GaussRifle",
+      "firepoint03",
+      "group",
+      [
+       1
+      ],
+      "ammo",
+      [
+       24,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ],
+     [
+      "PulseLaser_Large",
+      "firepoint05",
+      "group",
+      [
+       2
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "dsink",
+      "torso"
+     ],
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "rleg"
+     ],
+     [
+      "case",
+      "larm"
+     ],
+     [
+      "case",
+      "ltorso"
+     ],
+     [
+      "ams",
+      "ltorso"
+     ],
+     [
+      "ams",
+      "rtorso"
+     ]
+    ],
+    "armor": {
+     "ferro-fibrous": [
+      "false"
+     ],
+     "mass": [
+      19.0
+     ],
+     "head": [
+      9
+     ],
+     "torso": [
+      50,
+      11
+     ],
+     "torsolr": [
+      35,
+      7
+     ],
+     "arms": [
+      34
+     ],
+     "legs": [
+      41
+     ]
+    }
+   },
+   "MSG_CONFIG_ALTERNATE_B": {
+    "engine": {
+     "rating": [
+      320
+     ],
+     "xl": [
+      "true"
+     ],
+     "max_speed": [
+      51.8
+     ]
+    },
+    "weapons": [
+     [
+      "ERPPC",
+      "firepoint03",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "LB10XAC",
+      "firepoint02",
+      "group",
+      [
+       2
+      ],
+      "ammo",
+      [
+       20,
+       "part",
+       [
+        "rarm"
+       ]
+      ]
+     ],
+     [
+      "UltraAC2",
+      "firepoint06",
+      "group",
+      [
+       2
+      ],
+      "ammo",
+      [
+       90,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ],
+     [
+      "UltraAC2",
+      "firepoint06",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "UltraAC2",
+      "firepoint05",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "UltraAC2",
+      "firepoint05",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "ERPPC",
+      "firepoint04",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint08",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint08",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "ERLaser_Small",
+      "firepoint09",
+      "group",
+      [
+       3
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "case",
+      "ltorso"
+     ],
+     [
+      "case",
+      "rarm"
+     ]
+    ],
+    "armor": {
+     "ferro-fibrous": [
+      "false"
+     ],
+     "mass": [
+      19.0
+     ],
+     "head": [
+      9
+     ],
+     "torso": [
+      50,
+      11
+     ],
+     "torsolr": [
+      35,
+      7
+     ],
+     "arms": [
+      34
+     ],
+     "legs": [
+      41
+     ]
+    }
+   },
+   "MSG_CONFIG_ALTERNATE_C": {
+    "engine": {
+     "rating": [
+      335
+     ],
+     "xl": [
+      "true"
+     ],
+     "max_speed": [
+      54.3
+     ]
+    },
+    "weapons": [
+     [
+      "PulseLaser_Medium",
+      "firepoint09",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint08",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint01",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint03",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "ERPPC",
+      "firepoint05",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "ERPPC",
+      "firepoint06",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "StreakSRM4",
+      "firepoint02",
+      "group",
+      [
+       4
+      ],
+      "ammo",
+      [
+       4,
+       "part",
+       [
+        "rarm"
+       ]
+      ]
+     ],
+     [
+      "SRM2",
+      "firepoint07",
+      "group",
+      [
+       3
+      ],
+      "ammo",
+      [
+       240,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "jjets",
+      "lleg"
+     ],
+     [
+      "jjets",
+      "rleg"
+     ],
+     [
+      "jjets",
+      "torso"
+     ],
+     [
+      "ams",
+      "larm"
+     ],
+     [
+      "ams",
+      "larm"
+     ],
+     [
+      "ams",
+      "rarm"
+     ],
+     [
+      "tc",
+      "ltorso"
+     ],
+     [
+      "ecm",
+      "ltorso"
+     ]
+    ],
+    "armor": {
+     "standard": [
+      "true"
+     ],
+     "mass": [
+      22.0
+     ],
+     "head": [
+      9
+     ],
+     "torso": [
+      65,
+      6
+     ],
+     "torsolr": [
+      45,
+      6
+     ],
+     "arms": [
+      38
+     ],
+     "legs": [
+      47
+     ]
+    }
+   },
+   "Alternate S": {
+    "engine": {
+     "rating": [
+      335
+     ],
+     "xl": [
+      "true"
+     ],
+     "max_speed": [
+      54.3
+     ]
+    },
+    "weapons": [
+     [
+      "LB20XAC",
+      "firepoint05",
+      "group",
+      [
+       4
+      ],
+      "ammo",
+      [
+       25,
+       "part",
+       [
+        "rtorso"
+       ]
+      ]
+     ],
+     [
+      "PulseLaser_Large",
+      "firepoint06",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint09",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint01",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint02",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint03",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint04",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "StreakSRM4",
+      "firepoint07",
+      "group",
+      [
+       5
+      ],
+      "ammo",
+      [
+       300,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ],
+     [
+      "StreakSRM4",
+      "firepoint07",
+      "group",
+      [
+       5
+      ]
+     ],
+     [
+      "MGUN",
+      "firepoint06",
+      "group",
+      [
+       2
+      ],
+      "ammo",
+      [
+       2000,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ],
+     [
+      "MGUN",
+      "firepoint08",
+      "group",
+      [
+       2
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "jjets",
+      "rleg"
+     ],
+     [
+      "jjets",
+      "lleg"
+     ],
+     [
+      "jjets",
+      "torso"
+     ]
+    ],
+    "armor": {
+     "standard": [
+      "true"
+     ],
+     "mass": [
+      20.0
+     ],
+     "head": [
+      8
+     ],
+     "torso": [
+      60,
+      6
+     ],
+     "torsolr": [
+      37,
+      6
+     ],
+     "arms": [
+      36
+     ],
+     "legs": [
+      44
+     ]
+    }
+   },
+   "Alternate W": {
+    "internal": [
+     "standard"
+    ],
+    "engine": {
+     "rating": [
+      335
+     ],
+     "xl": [
+      "true"
+     ],
+     "max_speed": [
+      54.3
+     ]
+    },
+    "weapons": [
+     [
+      "ERLaser_Large",
+      "firepoint06",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint08",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint05",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "ERLaser_Small",
+      "firepoint09",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "ERLaser_Small",
+      "firepoint08",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "GaussRifle",
+      "firepoint01",
+      "group",
+      [
+       1
+      ],
+      "ammo",
+      [
+       16,
+       "part",
+       [
+        "rarm"
+       ]
+      ]
+     ],
+     [
+      "LRM20",
+      "firepoint07",
+      "group",
+      [
+       1
+      ],
+      "ammo",
+      [
+       240,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ],
+     [
+      "UltraAC20",
+      "firepoint03",
+      "group",
+      [
+       3
+      ],
+      "ammo",
+      [
+       15,
+       "part",
+       [
+        "rtorso"
+       ]
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rleg"
+     ],
+     [
+      "dsink",
+      "lleg"
+     ]
+    ],
+    "armor": {
+     "standard": [
+      "true"
+     ],
+     "mass": [
+      19.0
+     ],
+     "head": [
+      9
+     ],
+     "torso": [
+      57,
+      6
+     ],
+     "torsolr": [
+      34,
+      6
+     ],
+     "arms": [
+      34
+     ],
+     "legs": [
+      42
+     ]
+    }
+   },
+   "Freako's Daishi-NC": {
+    "engine": {
+     "rating": [
+      335
+     ],
+     "xl": [
+      "true"
+     ]
+    },
+    "weapons": [
+     [
+      "ERPPC",
+      "firepoint01",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "ERPPC",
+      "firepoint03",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "LRM10",
+      "firepoint07",
+      "group",
+      [
+       1
+      ],
+      "ammo",
+      [
+       120,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint09",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint06",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "UltraAC5",
+      "firepoint05",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "UltraAC5",
+      "firepoint05",
+      "group",
+      [
+       3
+      ],
+      "ammo",
+      [
+       60,
+       "part",
+       [
+        "rtorso"
+       ]
+      ]
+     ],
+     [
+      "UltraAC5",
+      "firepoint06",
+      "group",
+      [
+       3
+      ],
+      "ammo",
+      [
+       60,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "dsink",
+      "torso"
+     ],
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "rleg"
+     ],
+     [
+      "dsink",
+      "lleg"
+     ],
+     [
+      "ams",
+      "larm"
+     ],
+     [
+      "ams",
+      "rarm"
+     ]
+    ],
+    "armor": {
+     "standard": [
+      "true"
+     ],
+     "mass": [
+      19.0
+     ],
+     "head": [
+      9
+     ],
+     "torso": [
+      57,
+      6
+     ],
+     "torsolr": [
+      34,
+      6
+     ],
+     "arms": [
+      34
+     ],
+     "legs": [
+      42
+     ]
+    }
+   },
+   "The Freak-OP-NC": {
+    "internal": [
+     "endosteel"
+    ],
+    "engine": {
+     "rating": [
+      315
+     ],
+     "xl": [
+      "true"
+     ]
+    },
+    "weapons": [
+     [
+      "LB20XAC",
+      "firepoint05",
+      "group",
+      [
+       2
+      ],
+      "ammo",
+      [
+       30,
+       "part",
+       [
+        "rtorso"
+       ]
+      ]
+     ],
+     [
+      "LB20XAC",
+      "firepoint06",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "LB10XAC",
+      "firepoint01",
+      "group",
+      [
+       1,
+       2
+      ],
+      "ammo",
+      [
+       20,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ],
+     [
+      "LB10XAC",
+      "firepoint03",
+      "group",
+      [
+       1,
+       2
+      ]
+     ],
+     [
+      "ERLaser_Small",
+      "firepoint08",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "ERLaser_Small",
+      "firepoint08",
+      "group",
+      [
+       3
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "ams",
+      "head"
+     ],
+     [
+      "ams",
+      "larm"
+     ],
+     [
+      "ams",
+      "rarm"
+     ],
+     [
+      "ams",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "lleg"
+     ],
+     [
+      "dsink",
+      "rleg"
+     ]
+    ],
+    "armor": {
+     "standard": [
+      "true"
+     ],
+     "mass": [
+      20.0
+     ],
+     "head": [
+      8
+     ],
+     "torso": [
+      60,
+      6
+     ],
+     "torsolr": [
+      37,
+      6
+     ],
+     "arms": [
+      36
+     ],
+     "legs": [
+      44
+     ]
+    }
+   },
+   "Samphire-NC": {
+    "internal": [
+     "endosteel"
+    ],
+    "engine": {
+     "rating": [
+      400
+     ],
+     "xl": [
+      "true"
+     ],
+     "max_speed": [
+      64.8
+     ]
+    },
+    "weapons": [
+     [
+      "ERPPC",
+      "firepoint05",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "ERPPC",
+      "firepoint06",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "SRM2",
+      "firepoint01",
+      "group",
+      [
+       2
+      ],
+      "ammo",
+      [
+       120,
+       "part",
+       [
+        "rarm"
+       ]
+      ]
+     ],
+     [
+      "SRM2",
+      "firepoint03",
+      "group",
+      [
+       2
+      ],
+      "ammo",
+      [
+       120,
+       "part",
+       [
+        "larm"
+       ]
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint05",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "PulseLaser_Medium",
+      "firepoint06",
+      "group",
+      [
+       3
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "dsink",
+      "torso"
+     ],
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "ams",
+      "head"
+     ],
+     [
+      "jjets",
+      "lleg"
+     ],
+     [
+      "jjets",
+      "lleg"
+     ],
+     [
+      "jjets",
+      "rleg"
+     ],
+     [
+      "jjets",
+      "rleg"
+     ]
+    ],
+    "armor": {
+     "ferro-fibrous": [
+      "true"
+     ],
+     "mass": [
+      20.0
+     ],
+     "head": [
+      8
+     ],
+     "torso": [
+      74,
+      14
+     ],
+     "torsolr": [
+      46,
+      12
+     ],
+     "arms": [
+      42
+     ],
+     "legs": [
+      44
+     ]
+    }
+   },
+   "Hohiro": {
+    "engine": {
+     "rating": [
+      335
+     ],
+     "xl": [
+      "true"
+     ],
+     "max_speed": [
+      54.3
+     ]
+    },
+    "weapons": [
+     [
+      "ERPPC",
+      "firepoint03",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "GaussRifle",
+      "firepoint05",
+      "group",
+      [
+       1
+      ],
+      "ammo",
+      [
+       16,
+       "part",
+       [
+        "rtorso"
+       ]
+      ]
+     ],
+     [
+      "PulseLaser_Large",
+      "firepoint01",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "PulseLaser_Large",
+      "firepoint01",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "PulseLaser_Large",
+      "firepoint06",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "StreakSRM6",
+      "firepoint07",
+      "group",
+      [
+       3
+      ],
+      "ammo",
+      [
+       90,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ],
+     [
+      "ERLaser_Small",
+      "firepoint08",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "ERLaser_Small",
+      "firepoint09",
+      "group",
+      [
+       3
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "lleg"
+     ],
+     [
+      "dsink",
+      "rleg"
+     ]
+    ],
+    "armor": {
+     "ferro-fibrous": [
+      "true"
+     ],
+     "mass": [
+      19.0
+     ],
+     "head": [
+      9
+     ],
+     "torso": [
+      65,
+      14
+     ],
+     "torsolr": [
+      44,
+      12
+     ],
+     "arms": [
+      40
+     ],
+     "legs": [
+      42
+     ]
+    }
+   },
+   "Prometheus": {
+    "engine": {
+     "rating": [
+      330
+     ],
+     "xl": [
+      "true"
+     ],
+     "max_speed": [
+      53.5
+     ]
+    },
+    "weapons": [
+     [
+      "ERLaser_Large",
+      "firepoint01",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "ERLaser_Large",
+      "firepoint02",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "PulseLaser_Large",
+      "firepoint06",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "PulseLaser_Large",
+      "firepoint03",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "PulseLaser_Large",
+      "firepoint04",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "UltraAC20",
+      "firepoint05",
+      "group",
+      [
+       3
+      ],
+      "ammo",
+      [
+       20,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ],
+     [
+      "SRM6",
+      "firepoint07",
+      "group",
+      [
+       3
+      ],
+      "ammo",
+      [
+       90,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "dsink",
+      "torso"
+     ],
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ]
+    ],
+    "armor": {
+     "ferro-fibrous": [
+      "true"
+     ],
+     "mass": [
+      19.0
+     ],
+     "head": [
+      9
+     ],
+     "torso": [
+      65,
+      14
+     ],
+     "torsolr": [
+      44,
+      12
+     ],
+     "arms": [
+      40
+     ],
+     "legs": [
+      42
+     ]
+    }
+   },
+   "Widow Maker": {
+    "engine": {
+     "rating": [
+      335
+     ],
+     "xl": [
+      "true"
+     ],
+     "max_speed": [
+      54.3
+     ]
+    },
+    "weapons": [
+     [
+      "PulseLaser_Large",
+      "firepoint01",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "PulseLaser_Large",
+      "firepoint03",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "ERPPC",
+      "firepoint02",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "ERPPC",
+      "firepoint04",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "UltraAC20",
+      "firepoint05",
+      "group",
+      [
+       3
+      ],
+      "ammo",
+      [
+       20,
+       "part",
+       [
+        "rtorso"
+       ]
+      ]
+     ],
+     [
+      "ERLaser_Medium",
+      "firepoint08",
+      "group",
+      [
+       4
+      ]
+     ],
+     [
+      "ERLaser_Medium",
+      "firepoint09",
+      "group",
+      [
+       4
+      ]
+     ],
+     [
+      "ERLaser_Medium",
+      "firepoint05",
+      "group",
+      [
+       4
+      ]
+     ],
+     [
+      "ERLaser_Small",
+      "firepoint09",
+      "group",
+      [
+       3
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ]
+    ],
+    "armor": {
+     "ferro-fibrous": [
+      "true"
+     ],
+     "mass": [
+      19.5
+     ],
+     "head": [
+      9
+     ],
+     "torso": [
+      65,
+      14
+     ],
+     "torsolr": [
+      45,
+      12
+     ],
+     "arms": [
+      44
+     ],
+     "legs": [
+      42
+     ]
+    }
+   },
+   "OverKill-OP-NC": {
+    "engine": {
+     "rating": [
+      385
+     ],
+     "xl": [
+      "true"
+     ]
+    },
+    "weapons": [
+     [
+      "SRM4",
+      "firepoint07",
+      "group",
+      [
+       3
+      ],
+      "ammo",
+      [
+       400,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ],
+     [
+      "SRM4",
+      "firepoint07",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "SRM4",
+      "firepoint07",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "SRM4",
+      "firepoint07",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "SRM4",
+      "firepoint01",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "SRM4",
+      "firepoint02",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "SRM4",
+      "firepoint01",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "SRM4",
+      "firepoint02",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "SRM4",
+      "firepoint03",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "SRM4",
+      "firepoint04",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "SRM4",
+      "firepoint03",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "SRM4",
+      "firepoint04",
+      "group",
+      [
+       3
+      ]
+     ],
+     [
+      "ERLaser_Large",
+      "firepoint05",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "ERLaser_Large",
+      "firepoint05",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "ERLaser_Large",
+      "firepoint06",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "ERLaser_Large",
+      "firepoint06",
+      "group",
+      [
+       2
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "jjets",
+      "rleg"
+     ],
+     [
+      "jjets",
+      "rleg"
+     ],
+     [
+      "jjets",
+      "lleg"
+     ],
+     [
+      "jjets",
+      "lleg"
+     ],
+     [
+      "dsink",
+      "torso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "ecm",
+      "rtorso"
+     ],
+     [
+      "ams",
+      "head"
+     ]
+    ],
+    "armor": {
+     "ferro-fibrous": [
+      "true"
+     ],
+     "mass": [
+      19.5
+     ],
+     "head": [
+      9
+     ],
+     "torso": [
+      65,
+      14
+     ],
+     "torsolr": [
+      45,
+      12
+     ],
+     "arms": [
+      44
+     ],
+     "legs": [
+      42
+     ]
+    }
+   },
+   "trainUNKNOWN": {
+    "internal": [
+     "endosteel"
+    ],
+    "engine": {
+     "rating": [
+      315
+     ],
+     "xl": [
+      "true"
+     ],
+     "max_speed": [
+      51.0
+     ]
+    },
+    "weapons": [
+     [
+      "StreakSRM2",
+      "firepoint05",
+      "group",
+      [
+       2
+      ]
+     ],
+     [
+      "StreakSRM2",
+      "firepoint06",
+      "group",
+      [
+       2
+      ],
+      "ammo",
+      [
+       240,
+       "part",
+       [
+        "rtorso"
+       ]
+      ]
+     ],
+     [
+      "ERPPC",
+      "firepoint01",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "ERPPC",
+      "firepoint03",
+      "group",
+      [
+       1
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "dsink",
+      "torso"
+     ],
+     [
+      "dsink",
+      "ltorso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "dsink",
+      "larm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "rarm"
+     ],
+     [
+      "dsink",
+      "rleg"
+     ],
+     [
+      "dsink",
+      "lleg"
+     ],
+     [
+      "ams",
+      "ltorso"
+     ],
+     [
+      "ams",
+      "ltorso"
+     ],
+     [
+      "ams",
+      "rtorso"
+     ],
+     [
+      "ams",
+      "rtorso"
+     ],
+     [
+      "ams",
+      "larm"
+     ],
+     [
+      "ams",
+      "ltorso"
+     ],
+     [
+      "ecm",
+      "head"
+     ]
+    ],
+    "armor": {
+     "standard": [
+      "true"
+     ],
+     "mass": [
+      22.0
+     ],
+     "head": [
+      9
+     ],
+     "torso": [
+      65,
+      6
+     ],
+     "torsolr": [
+      45,
+      6
+     ],
+     "arms": [
+      38
+     ],
+     "legs": [
+      47
+     ]
+    }
+   },
+   "trainUNKNOWN2": {
+    "internal": [
+     "standard"
+    ],
+    "engine": {
+     "rating": [
+      315
+     ],
+     "xl": [
+      "true"
+     ],
+     "max_speed": [
+      51.0
+     ]
+    },
+    "weapons": [
+     [
+      "UltraAC20",
+      "firepoint01",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "UltraAC20",
+      "firepoint03",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "UltraAC20",
+      "firepoint05",
+      "group",
+      [
+       1
+      ]
+     ],
+     [
+      "UltraAC20",
+      "firepoint06",
+      "group",
+      [
+       1
+      ],
+      "ammo",
+      [
+       40,
+       "part",
+       [
+        "ltorso"
+       ]
+      ]
+     ]
+    ],
+    "equipment": [
+     [
+      "tc",
+      "head"
+     ],
+     [
+      "dsink",
+      "torso"
+     ],
+     [
+      "dsink",
+      "rtorso"
+     ],
+     [
+      "dsink",
+      "lleg"
+     ]
+    ],
+    "armor": {
+     "ferro-fibrous": [
+      "true"
+     ],
+     "mass": [
+      12.0
+     ],
+     "head": [
+      8
+     ],
+     "torso": [
+      62,
+      0
+     ],
+     "torsolr": [
+      20,
+      0
+     ],
+     "arms": [
+      18
+     ],
+     "legs": [
+      42
+     ]
+    }
+   }
+  }
+ }
+]

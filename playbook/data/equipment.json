@@ -1,0 +1,113 @@
+[
+ {
+  "ams": {
+   "clan": [
+    "WEAPON"
+   ],
+   "sphere": [
+    "WEAPON"
+   ]
+  },
+  "jjets": {
+   "clan": [
+    "SPECIAL"
+   ],
+   "sphere": [
+    "SPECIAL"
+   ]
+  },
+  "masc": {
+   "clan": [
+    "SPECIAL"
+   ],
+   "sphere": [
+    "SPECIAL"
+   ]
+  },
+  "fcs": {
+   "clan": [
+    1,
+    1
+   ],
+   "sphere": [
+    1,
+    1
+   ]
+  },
+  "ecm": {
+   "clan": [
+    1,
+    1
+   ],
+   "sphere": [
+    "NONE"
+   ]
+  },
+  "tc": {
+   "clan": [
+    "SPECIAL"
+   ],
+   "sphere": [
+    "NONE"
+   ]
+  },
+  "c3": {
+   "clan": [
+    "NONE"
+   ],
+   "sphere": [
+    5,
+    5
+   ]
+  },
+  "c3slave": {
+   "clan": [
+    "NONE"
+   ],
+   "sphere": [
+    1,
+    1
+   ]
+  },
+  "bap": {
+   "clan": [
+    1,
+    1
+   ],
+   "sphere": [
+    1.5,
+    2
+   ]
+  },
+  "sink": {
+   "clan": [
+    1,
+    1
+   ],
+   "sphere": [
+    1,
+    1
+   ]
+  },
+  "dsink": {
+   "clan": [
+    1,
+    2
+   ],
+   "sphere": [
+    1,
+    3
+   ]
+  },
+  "case": {
+   "clan": [
+    0,
+    0
+   ],
+   "sphere": [
+    0.5,
+    1
+   ]
+  }
+ }
+]
