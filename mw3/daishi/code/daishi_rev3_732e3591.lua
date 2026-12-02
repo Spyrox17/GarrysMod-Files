@@ -165,16 +165,9 @@ CrossColor = Color(255, 255, 255, 230)
 ShowOnly = ""
 PartList = {"hip", "torso", "head", "rarm", "rhand", "larm", "lhand", "rthigh", "rcalf", "rfoot", "rtoe01", "rtoe02", "rtoe03", "lthigh", "lcalf", "lfoot", "ltoe01", "ltoe02", "ltoe03"}
 -- Walking animation (meters)
-StrideMax = 1.9             -- how far each foot reaches forward and back at full speed (longer strides mean slower steps)
 StrideFastKph = 30          -- above this speed (kph on the speedometer) the stride keeps getting longer
 StrideFastPerKph = 0.05    -- meters of extra reach per kph above that
-CrouchMax = 1.0              -- most the hips are allowed to sink, in meters
-LegReach = 0.97              -- share of the full leg length the long strides are allowed to use, the hips sink to make up the rest
-StrideFastMax = 2.5          -- longest reach of a stride at top speed
-StrideMin = 0.6             -- the same at a crawl
 GaitFade = 2.5              -- how fast the walk fades out after stopping, per second, lower is a longer glide into the stand pose
-StanceFrac = 0.6            -- how much of each step the foot is planted. Above 0.5 means both feet touch down together for a moment
-AnimSpeed = 1.0             -- leg cycle rate, 1 plants the feet exactly (no sliding), other values make them slide
 FootGround = true           -- feet are placed on the ground height under them, so hills and ledges raise and lower each foot
 FootSmooth = 20             -- how fast a foot follows changes in ground height
 WeaponGroups = true         -- number keys pick a group of weapons and left mouse fires the whole group at once. false goes back to one weapon per key
@@ -184,24 +177,13 @@ RunCurve = false              -- false switches to the run at RunKph. A number b
 TurnFootMatch = 0             -- in a turn each foot covers its own ground: the inside foot takes shorter steps (or steps backward in a tight turn), the outside foot longer ones. 0 gives both feet the same straight strides, which slide in tight turns
 TurnBank = 6                  -- degrees the body leans into a turn at speed, scaled by how hard it is turning. 0 turns it off, a negative number leans the other way
 BankRef = 6                   -- the sideways pull (speed times turn rate) that counts as a full lean. Lower leans more easily
-ToeCurl = 40                -- degrees the three toes bend down while a foot swings through the air. 0 keeps the toes straight
-FootTilt = 15                -- degrees the foot tips at the end of a stride: toes up when it lands out in front (heel first), toes down as it leaves behind. 0 keeps the feet flat
 FootTwistMax = 50          -- most a planted foot can stay turned relative to the legs, degrees
-TurnStepAngle = 25         -- turning on the spot: the feet shuffle, one small step per this many degrees of turn
-TurnLift = 0.4            -- how high a foot lifts for those shuffle steps
-LeanMax = 6                -- degrees the body leans forward at top speed (half of that going backwards)
-LeanRock = 1.2              -- degrees of rocking with each step
 TorsoLevel = 0.5            -- how much the torso stays level while the pelvis leans, 0 leans with it, 1 stays level
-StepLift = 0.9              -- how high a foot lifts
-CrouchDrop = 0.7            -- how far the hips sink while walking so the knees can bend
 ArmFirepoints = {rarm = "firepoint01", larm = "firepoint03"}   -- the firepoint of each arm that the arm aims, the barrel the arm points at the cursor
 KneeBack = false                 -- true for reverse knees (chicken walkers like the Bushwacker): the knee points backward and the lower leg slants forward
 ShinLen = false                  -- meters from the knee to the ankle, for legs whose model pose is not straight. false works it out from the skeleton
 StandDrop = 0                    -- meters the hips stand lower than in the model's own pose, for legs that are bent standing
 ToeYaw = {0, 0, 0, 0}       -- the Daishi's toes all point forward in the model, so none are turned
-BobAmp = 0.25               -- up and down bounce of the hips, total height in meters from lowest to highest
-SwayShift = 0.08            -- meters the upper body shifts sideways over the planted foot
-SwayRoll = 1                -- degrees the upper body tilts sideways with each step
 RunKph = 999                -- above this speed (kph) the walk turns into a run: the feet stay planted for less of each step, so there is a moment with both in the air. 999 keeps it a walk
 RunBlend = 15               -- kph over which the walk eases into the run
 RunStance = 0.4             -- share of each step a foot is planted at full run, under 0.5 means both feet are in the air for a moment
@@ -988,7 +970,7 @@ local function start()
         end
     end)
     net.receive("thordbg", function() log("CLIENT: " .. net.readString()) end)
-    print("MW3 Daishi revision 2")
+    print("MW3 Daishi revision 3")
     print("Sit in the seat with E. W/S walk, A/D turn the legs, the mouse twists the torso.")
     hook.add("tick", "thorTick", driveTick)
     pcall(function()
