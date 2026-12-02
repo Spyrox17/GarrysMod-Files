@@ -202,18 +202,55 @@ do
         StreakSRM4 = srm(4, 2.5, "wep_srm4", true, 480),
         StreakSRM6 = srm(6, 3.0, "wep_srm6", true, 480),
     }
+    -- names as the mech lab shows them (the server does not have the lab data)
+    L.names = {
+        ERLaser_Large = "ER Large Laser",
+        ERLaser_Medium = "ER Medium Laser",
+        ERPPC = "ER PPC",
+        ERLaser_Small = "ER Small Laser",
+        Flamer = "Flamer",
+        PulseLaser_Small = "Heavy PPCwCAP",
+        Laser_Large = "Large Laser",
+        PulseLaser_Large = "Large Pulse Laser",
+        Laser_Medium = "Medium Laser",
+        PulseLaser_Medium = "Medium Pulse Laser",
+        PPC = "PPC",
+        Laser_Small = "Snub-Nose PPC",
+        TAG = "TAG",
+        AC10 = "AC/10",
+        AC20 = "AC/20",
+        GaussRifle = "Gauss Rifle",
+        LB2XAC = "H.A.G. 30",
+        AC5 = "Heavy Gauss",
+        LB10XAC = "LB 10-X AC",
+        LB20XAC = "LB 20-X AC",
+        LB5XAC = "Light AC2",
+        MGUN = "Machine Gun",
+        AC2 = "Sniper Cannon",
+        UltraAC10 = "Ultra AC/10",
+        UltraAC2 = "Ultra AC/2",
+        UltraAC20 = "Ultra AC/20",
+        UltraAC5 = "Ultra AC/5",
+        SRM2 = "ATM 12",
+        StreakSRM2 = "Arrow IV Cluster",
+        LRM10 = "LRM 10",
+        LRM15 = "LRM 15",
+        LRM20 = "LRM 20",
+        LRM5 = "LRM 5",
+        NARC = "RAC 5",
+        SRM4 = "SRM 4",
+        SRM6 = "SRM 6",
+        StreakSRM4 = "Streak SRM 4",
+        StreakSRM6 = "Streak SRM 6",
+    }
     -- one weapon for a lab entry: key from the lab library, mount number, body part
     function L.make(key, fp, loc)
-        local m = L.map[key]
-        if not m then return end
-        local w
-        for _, x in ipairs(LAB_WEAPONS) do if x[1] == key then w = x break end end
-        local mount = string.format("firepoint%02d", fp or 0)
-        if not (w and FIREPOINTS[mount]) then return end
+        local m, name = L.map[key], L.names[key]
+        if not (m and name and fp and fp > 0) then return end
         local d = {}
         for k, v in pairs(L.art[m[1]]) do d[k] = v end
         for k, v in pairs(m[2]) do d[k] = v end
-        d.name, d.mount, d.zone, d.group = w[2], mount, loc or "torso", m[3]
+        d.name, d.mount, d.zone, d.group = name, string.format("firepoint%02d", fp), loc or "torso", m[3]
         return d
     end
     -- list: entries of {lab key, mount number, body part}. Returns the weapons, nothing if none of them can be made
