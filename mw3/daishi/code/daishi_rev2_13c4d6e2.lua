@@ -1,6 +1,6 @@
 TextureURL = "https://raw.githubusercontent.com/Spyrox17/GarrysMod-Files/main/mw3/textures/mw3_daishi_atlas.png"
 CockpitURL = "https://raw.githubusercontent.com/Spyrox17/GarrysMod-Files/main/mw3/textures/mw3_daishi_cockpit_atlas.png"
-MeshURL = "https://raw.githubusercontent.com/Spyrox17/GarrysMod-Files/main/mw3/meshes/daishi_meshes_c6eb12e2.txt"   -- the mesh data file, rebuilt with every build that changes the meshes    -- the cockpit texture sheet
+MeshURL = "https://raw.githubusercontent.com/Spyrox17/GarrysMod-Files/main/mw3/meshes/daishi_meshes_2b603856.txt"   -- the mesh data file, rebuilt with every build that changes the meshes    -- the cockpit texture sheet
 SfxURL = "https://raw.githubusercontent.com/Spyrox17/GarrysMod-Files/main/mw3/sounds/mw3_mech_sfx_core_gap.wav"   -- startup, shutdown, crouch, steps, menu sounds
 ExtraURL = "https://raw.githubusercontent.com/Spyrox17/GarrysMod-Files/main/mw3/sounds/mw3_mech_sfx_extra_gap.wav"   -- weapons, the rest of the announcer, everything else. Only loaded when one of its sounds is needed
 EngineURL = "https://raw.githubusercontent.com/Spyrox17/GarrysMod-Files/main/mw3/sounds/mech_engine_loop.wav"
@@ -165,12 +165,12 @@ CrossColor = Color(255, 255, 255, 230)
 ShowOnly = ""
 PartList = {"hip", "torso", "head", "rarm", "rhand", "larm", "lhand", "rthigh", "rcalf", "rfoot", "rtoe01", "rtoe02", "rtoe03", "lthigh", "lcalf", "lfoot", "ltoe01", "ltoe02", "ltoe03"}
 -- Walking animation (meters)
-StrideMax = 2.2             -- how far each foot reaches forward and back at full speed (longer strides mean slower steps)
+StrideMax = 1.9             -- how far each foot reaches forward and back at full speed (longer strides mean slower steps)
 StrideFastKph = 30          -- above this speed (kph on the speedometer) the stride keeps getting longer
 StrideFastPerKph = 0.05    -- meters of extra reach per kph above that
 CrouchMax = 1.0              -- most the hips are allowed to sink, in meters
 LegReach = 0.97              -- share of the full leg length the long strides are allowed to use, the hips sink to make up the rest
-StrideFastMax = 2.9          -- longest reach of a stride at top speed
+StrideFastMax = 2.5          -- longest reach of a stride at top speed
 StrideMin = 0.6             -- the same at a crawl
 GaitFade = 2.5              -- how fast the walk fades out after stopping, per second, lower is a longer glide into the stand pose
 StanceFrac = 0.6            -- how much of each step the foot is planted. Above 0.5 means both feet touch down together for a moment
@@ -988,7 +988,7 @@ local function start()
         end
     end)
     net.receive("thordbg", function() log("CLIENT: " .. net.readString()) end)
-    print("MW3 Daishi revision 1")
+    print("MW3 Daishi revision 2")
     print("Sit in the seat with E. W/S walk, A/D turn the legs, the mouse twists the torso.")
     hook.add("tick", "thorTick", driveTick)
     pcall(function()
@@ -1346,15 +1346,14 @@ local function clientStart()
     end
 
     local function buildFill()
-        -- plain black panels closing the open floor, back, roof and sides of the game's cockpit shell (the game never shows them)
-        local function M(x, y, z) return Vector(-z * UPM, -x * UPM * MY, y * UPM) end
-        local x0, x1, y0, y1, z0, z1 = -0.16, 2.15, 2.35, 3.49, -0.85, 1.28
+        local function M(x, y, z) return Vector(x * UPM, y * UPM * MY, z * UPM) end
+        local x0, x1, y0, y1, z0, z1 = -0.25, 2.15, -2.2, 2.2, 0.05, 2.95
         local quads = {
-            {M(x0, y0, z0), M(x1, y0, z0), M(x1, y0, z1), M(x0, y0, z1)},     -- floor
-            {M(x0, y0, z1), M(x1, y0, z1), M(x1, y1, z1), M(x0, y1, z1)},     -- back
-            {M(x0, y1, -0.2), M(x1, y1, -0.2), M(x1, y1, z1), M(x0, y1, z1)}, -- roof behind the windscreen
-            {M(x0, y0, z0), M(x0, y1, z0), M(x0, y1, z1), M(x0, y0, z1)},     -- side
-            {M(x1, y0, z0), M(x1, y1, z0), M(x1, y1, z1), M(x1, y0, z1)},     -- side
+            {M(x0, y0, z0), M(x1, y0, z0), M(x1, y1, z0), M(x0, y1, z0)},     -- floor
+            {M(x0, y0, z1), M(x1, y0, z1), M(x1, y1, z1), M(x0, y1, z1)},     -- roof
+            {M(x0, y0, z0), M(x0, y1, z0), M(x0, y1, z1), M(x0, y0, z1)},     -- back
+            {M(x0, y0, z0), M(x1, y0, z0), M(x1, y0, z1), M(x0, y0, z1)},     -- side
+            {M(x0, y1, z0), M(x1, y1, z0), M(x1, y1, z1), M(x0, y1, z1)},     -- side
         }
         local col = Color(0, 0, 0, 255)
         local verts = {}
