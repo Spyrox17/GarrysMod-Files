@@ -970,7 +970,7 @@ local function start()
         end
     end)
     net.receive("thordbg", function() log("CLIENT: " .. net.readString()) end)
-    print("MW3 Daishi revision 3")
+    print("MW3 Daishi revision 4")
     print("Sit in the seat with E. W/S walk, A/D turn the legs, the mouse twists the torso.")
     hook.add("tick", "thorTick", driveTick)
     pcall(function()
