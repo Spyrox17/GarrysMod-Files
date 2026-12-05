@@ -1,0 +1,1 @@
+-- whitelist: hashes only, one per line
