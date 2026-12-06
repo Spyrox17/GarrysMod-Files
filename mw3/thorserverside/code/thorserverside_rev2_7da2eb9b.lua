@@ -710,18 +710,32 @@ end
 -- carriers: small frozen balls the chip moves to follow each body part. Everything that has to move with a part is parented to its carrier
 function Armor.initCarriers()
     Armor.carriers = {}
-    for _, n in ipairs(PartList) do
-        local ok, c = pcall(function() return prop.create(S.pos + Vector(0, 0, 200), Angle(), "models/hunter/misc/sphere025x025.mdl", true) end)
-        if ok and c and isValid(c) then
-            pcall(function() c:setColor(Color(255, 40, 40)) end)
-            pcall(function() c:setSolid(false) end)
-            if not ShowCarriers then pcall(function() c:setNoDraw(true) end) end
-            Armor.carriers[n] = c
-            S.filter[#S.filter + 1] = c
-        else
-            Armor.dbg("could not make the " .. n .. " carrier: " .. tostring(c))
+    -- Starfall only lets a chip spawn a few props per burst, so the carriers are made a few at a time until every part has one
+    local function make()
+        local missing = false
+        for _, n in ipairs(PartList) do
+            local have = Armor.carriers[n]
+            if not (have and isValid(have)) then
+                local can = true
+                pcall(function() if prop.canSpawn then can = prop.canSpawn() end end)
+                if not can then missing = true; break end
+                local ok, c = pcall(function() return prop.create(S.pos + Vector(0, 0, 200), Angle(), "models/hunter/misc/sphere025x025.mdl", true) end)
+                if ok and c and isValid(c) then
+                    pcall(function() c:setColor(Color(255, 40, 40)) end)
+                    pcall(function() c:setSolid(false) end)
+                    if not ShowCarriers then pcall(function() c:setNoDraw(true) end) end
+                    Armor.carriers[n] = c
+                    S.filter[#S.filter + 1] = c
+                else
+                    Armor.dbg("could not make the " .. n .. " carrier yet: " .. tostring(c))
+                    missing = true
+                    break
+                end
+            end
         end
+        if missing then timer.simple(0.3, make) else Armor.dbg("all carriers made") end
     end
+    make()
 end
 -- the props can't see the client animation, so this repeats the walk bob, sway and lean on the server using the same smoothing
 function Armor.mirror(dt)
@@ -1454,6 +1468,7 @@ local function driveTick()
     Armor.moveCarriers(poses)
     if ArmorSystem then Armor.claim(poses) end
     SA.sendSteps()
+    if ArmorDebug and timer.curtime() - (SA.dbgT or 0) > 3 then SA.dbgT = timer.curtime(); local nc = 0; for _ in pairs(Armor.carriers or {}) do nc = nc + 1 end; local tq = poses.torso[1]; Armor.dbg("carriers " .. nc .. "/" .. #PartList .. ", torso " .. math.floor(tq.x) .. " " .. math.floor(tq.y) .. " " .. math.floor(tq.z) .. ", feet z " .. math.floor(S.pos.z)) end
     if S.dead and not S.deadT then S.deadT = timer.curtime() end
     seatAng = Angle(0, S.seatYaw, 0)
     if S.deadT then
