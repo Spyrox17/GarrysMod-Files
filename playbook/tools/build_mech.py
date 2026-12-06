@@ -4,10 +4,10 @@ MECH=sys.argv[1]          # thor or bushwacker
 URL,CPURL,MESHBASE=sys.argv[2],sys.argv[3],sys.argv[4]
 REPO='/home/claude/garrysmod-files'
 RAW='https://raw.githubusercontent.com/Spyrox17/GarrysMod-Files/main/mw3/'
-os.environ['MECH']={'thor':'thor','bushwacker':'bush','owens':'owens','annihilator':'annihilator','daishi':'daishi'}[MECH]
+os.environ['MECH']={'thor':'thor','bushwacker':'bush','owens':'owens','annihilator':'annihilator','daishi':'daishi','vulture':'vulture'}[MECH]
 import gen_mech,gen_cp,gen_lab
 REV=json.load(open('/tmp/mw3/revs.json'))[MECH]
-NAME={'thor':'Thor','bushwacker':'Bushwacker','owens':'Owens','annihilator':'Annihilator','daishi':'Daishi'}[MECH]
+NAME={'thor':'Thor','bushwacker':'Bushwacker','owens':'Owens','annihilator':'Annihilator','daishi':'Daishi','vulture':'Vulture'}[MECH]
 nodes,meshes,fps,tiles=gen_mech.build(MECH)
 A=gen_mech.ATLAS
 def f(v):
@@ -445,6 +445,141 @@ elif MECH=='daishi':
     t=t[:a]+W.rstrip('\n')+t[b2:]
     t=t.replace("-- the weapons the Thor carries for now","-- the weapons the Daishi carries for now: left arm lasers and LRMs on key 1, right arm lasers on key 2, autocannons on key 3, pulse lasers on key 4",1)
     t=t.replace('local FPLOC = @@FPLOC@@','local FPLOC = {"rarm", "rarm", "larm", "larm", "rtorso", "ltorso", "ltorso", "torso", "head"}')
+    t=t.replace('ArmFirepoints = {rarm = "firepoint01", larm = "firepoint02"}','ArmFirepoints = {rarm = "firepoint01", larm = "firepoint03"}')
+elif MECH=='vulture':
+    def setline(name,newline_text):
+        global t
+        m=re.search(r'(?m)^(?:local )?'+re.escape(name)+r'\b[^\n]*$',t); assert m,name
+        t=t[:m.start()]+newline_text+t[m.end():]
+    OV=[
+     "MaxSpeedKph = 40            -- top speed as the speedometer shows it. The game lists 86.4, the same as the Thor, which became 40",
+     "AccelFrac = 0.3             -- game accel_rate: share of top speed gained per second when speeding up",
+     "DecelFrac = 0.5             -- game decel_rate: share of top speed lost per second when slowing down",
+     "TurnRate = 50               -- most degrees per second the legs can turn (the game lists 3.21, the Thor's 2.91 = 45)",
+     "TurnRadiusMin = 4            -- meters, tightest circle at a crawl",
+     "ArmRate = 50                  -- degrees per second the arms swing to the aim",
+     "ArmYawLimit = 80              -- how far each arm can swing outward off the torso, degrees",
+     "ArmYawInLimit = 25            -- how far each arm can swing inward, toward the middle of the mech, degrees",
+     "ArmPitchUp = 35               -- how far the arms can raise",
+     "ArmPitchDown = 35             -- how far the arms can lower",
+     "TurnKneeKph = 20             -- above this speed the radius grows faster",
+     "TurnTier1Kph = 30            -- from this speed the radius is multiplied by the next value (the base curve above stops growing here)",
+     "WaterSlow = 0.15                -- top speed lost per stage",
+     "StepHeight = 2.6            -- meters of ledge the mech walks up, anything taller blocks it",
+     "BodyRadius = 3.3            -- meters, how far ahead of the middle the body reaches",
+     "BodyHalfWidth = 3.9         -- meters from the middle to the tip of each arm, so the sides are checked too",
+     "BodyHeight = 10.5           -- meters, the top of the torso. Anything lower than this in front of the mech blocks it",
+     "CamBack = 800               -- units behind the torso pivot",
+     "CamUp = 380                 -- units above the torso pivot",
+     "TopEye = Vector(0.3, 0, 4.4)   -- the \"above\" view: just over the top of the torso, meters: forward, left, up. It looks where you aim",
+     "CockpitEye = Vector(-1.4, 0, 3.4)   -- where the pilot's eyes are in the torso, meters: forward, left, up (the game's head spot, behind the middle of the torso)",
+     "VitalsCenter = Vector(-0.4, 0, 8.5)  -- the middle of the vitals, props within VitalsRadius of it count as vitals",
+     "LegTop = 6.1                    -- below this height a prop is a leg",
+     "HeadBottom = 10.1               -- above this height it is the head",
+     "ArmY = 2.55                      -- further out to the side than this it is an arm. 0 uses ArmX instead",
+     "StrideMax = 2.2             -- how far each foot reaches forward and back at full speed (longer strides mean slower steps)",
+     "StrideFastMax = 4.0          -- longest reach of a stride at top speed",
+     "StrideMin = 0.6             -- the same at a crawl",
+     "StepLift = 0.8              -- how high a foot lifts",
+     "TurnLift = 0.35            -- how high a foot lifts for those shuffle steps",
+     "CrouchDrop = 0.75            -- how far the hips sink while walking so the knees can bend",
+     "CrouchMax = 1.0              -- most the hips are allowed to sink, in meters",
+     "LeanMax = 8                -- degrees the body leans forward at top speed (half of that going backwards)",
+     "BobAmp = 0.3               -- up and down bounce of the hips, total height in meters from lowest to highest",
+     "FootTilt = 15                -- degrees the foot tips at the end of a stride: toes up when it lands out in front (heel first), toes down as it leaves behind. 0 keeps the feet flat",
+     "ToeCurl = 40                -- degrees the three toes bend down while a foot swings through the air. 0 keeps the toes straight",
+     "ToeYaw = {0, 0, 0, 0}       -- the Vulture's toes all point forward in the model, so none are turned",
+     "WeaponGroups = true         -- number keys pick a group of weapons and left mouse fires the whole group at once. false goes back to one weapon per key",
+     "GroupNames = {\"LRM 20s\", \"Large Pulse Lasers\", \"Medium Pulse Lasers\", \"Missiles\", \"Pulse Lasers\", \"Machine Guns\", \"Group 7\", \"Group 8\", \"Group 9\"}   -- what each group is called on the weapon list",
+    ]
+    for line in OV:
+        nm=re.match(r'([A-Za-z0-9]+)',line).group(1)
+        setline(nm,line)
+    pl=["hip","torso","head","rarm","rhand","larm","lhand","rthigh","rcalf","rfoot","rtoe01","rtoe02","rtoe03","lthigh","lcalf","lfoot","ltoe01","ltoe02","ltoe03"]
+    # the Daishi's cockpit shell has its own size: close its back, floor, roof and sides in the torso frame (chip x forward, y left, z up)
+    _i=t.index('    local function buildFill()'); _j=t.index('    -- returns a function that does a slice of the work each call')
+    t=t[:_i]+"""    local function buildFill()
+        local function M(x, y, z) return Vector(x * UPM, y * UPM * MY, z * UPM) end
+        local x0, x1, y0, y1, z0, z1 = -2.35, -0.5, -0.62, 0.62, 1.7, 4.15
+        local quads = {
+            {M(x0, y0, z0), M(x1, y0, z0), M(x1, y1, z0), M(x0, y1, z0)},     -- floor
+            {M(x0, y0, z1), M(x1, y0, z1), M(x1, y1, z1), M(x0, y1, z1)},     -- roof
+            {M(x0, y0, z0), M(x0, y1, z0), M(x0, y1, z1), M(x0, y0, z1)},     -- back
+            {M(x0, y0, z0), M(x1, y0, z0), M(x1, y0, z1), M(x0, y0, z1)},     -- side
+            {M(x0, y1, z0), M(x1, y1, z0), M(x1, y1, z1), M(x0, y1, z1)},     -- side
+        }
+        local col = Color(0, 0, 0, 255)
+        local verts = {}
+        for _, q in ipairs(quads) do
+            for _, t in ipairs({{1, 2, 3}, {1, 3, 4}, {1, 3, 2}, {1, 4, 3}}) do
+                for _, k in ipairs(t) do verts[#verts + 1] = {pos = q[k], normal = Vector(0, 0, 1), u = 0, v = 0, color = col} end
+            end
+        end
+        return mesh.createFromTable(verts)
+    end
+
+"""+t[_j:]
+    setline('PartList','PartList = {'+', '.join('"%s"'%p for p in pl)+'}')
+    T1=open('/tmp/template_rev115.lua').read(); T2=open('/tmp/template_rev123_pre_owens.lua').read()
+    def blocks(T):
+        a0=T.index('\nWeapons = {\n')+len('\nWeapons = {\n'); b0=T.index('\n}\n',a0)
+        return re.split(r'\n    \},?\n',T[a0:b0]+'\n')
+    E1,E2=blocks(T1),blocks(T2)
+    def mk(name,mount,zone,label,grp):
+        for e in E1+E2:
+            if ('name = "%s"'%name) in e: break
+        else: raise SystemExit('no weapon '+name)
+        e=re.sub(r'mount = "firepoint\d+",[^\n]*','mount = "%s",    -- %s'%(mount,label),e)
+        e=re.sub(r'zone = "[a-z0-9]+",[^\n]*\n','zone = "%s",\n'%zone,e)
+        e=re.sub(r'(name = "[^"]+", kind = "[a-z]+",)',r'\1 group = %d,'%grp,e,count=1)
+        return e.rstrip(',')+'\n    },\n'
+    def erl(mount,zone,label,grp):
+        e=mk('Laser Large',mount,zone,label,grp)
+        return e.replace('name = "Laser Large"','name = "ER Large Laser"').replace('range = 600','range = 800').replace('cool = 3.0','cool = 3.0')
+    def uac(mount,zone,label,grp):
+        e=mk('AC/10',mount,zone,label,grp)
+        e=e.replace('name = "AC/10"','name = "Ultra AC/5"').replace('cool = 1.5','cool = 1.0').replace('burst = 10,','burst = 6,')
+        return e
+    def lrm20(mount,zone,label,grp):
+        return mk('LRM 20',mount,zone,label,grp)
+    def lrm10(mount,zone,label,grp):
+        e=mk('LRM 20',mount,zone,label,grp)
+        return e.replace('name = "LRM 20"','name = "LRM 10"').replace('salvo = 20','salvo = 10').replace('wep_lrm20','wep_lrm15').replace('cool = 4.0','cool = 3.0')
+    W=''
+    def pulse(nm,mount,zone,label,cool,rng,bt,bw,col,fcol,fs,hs,hc):
+        return """    {
+        name = "%s", kind = "pulse", group = 4,
+        mount = "%s",    -- %s
+        zone = "%s",
+        cool = %s, range = %s, speed = 0, hitRadius = 0,   -- cool here is the time between pulses while the button is held
+        heatShot = %s, heatCool = %s, heatResume = 0,    -- heat added per pulse, heat lost per second, heat it has to drop to before it fires again after an overheat (0 is fully cold)
+        beamTime = %s, beamWidth = %s, beamColor = %s,
+        fire = "wep_laser_on", soundGap = 0.26, soundKey = "pulse", hitSound = "wep_pulselaser_hit", equip = "vox_wep_pulselaser",
+        flashColor = %s, flashSize = %s, flashTime = 0.1,
+        impact = "spark", impactColor = %s, impactSize = 60, impactTime = 0.3, impactGap = 0.3, circleSize = 0.8
+    },
+"""%(nm,mount,label,zone,cool,rng,hs,hc,bt,bw,col,fcol,fs,col)
+    def mgun(mount,zone,label):
+        return """    {
+        name = "Machine Gun", kind = "ac", group = 6,
+        mount = "%s",    -- %s
+        zone = "%s",
+        cool = 0.15, range = 600, speed = 800, length = 3, hitRadius = 0.1,   -- fires constantly while held, no recharge bar (ammo comes later)
+        noBar = true, burst = 3, burstGap = 0.05, scatter = 1.2, soundEvery = 2, flashEvery = 3,
+        fire = "wep_mgun", hitSound = "ricochet1", equip = "vox_wep_mgun",
+        flashColor = Color(255, 200, 90), flashSize = 40, flashTime = 0.05,
+        impact = "flash", impactColor = Color(255, 200, 120), impactSize = 25, impactTime = 0.15, impactGap = 0.12, circleSize = 0
+    },
+"""%(mount,label,zone)
+    PM=lambda mount,zone,label,grp: pulse('Pulse Laser Medium',mount,zone,label,0.05,500,0.15,12,'Color(80, 255, 110)','Color(120, 255, 150)',130,0.0225,0.25).replace('group = 4','group = %d'%grp)
+    PL=lambda mount,zone,label,grp: pulse('Pulse Laser Large',mount,zone,label,0.05,800,0.15,16,'Color(70, 140, 255)','Color(120, 170, 255)',160,0.025,0.2).replace('group = 4','group = %d'%grp)
+    W=(lrm20('firepoint05','rtorso','right torso',1)+lrm20('firepoint06','ltorso','left torso',1)
+      +PL('firepoint04','larm','left hand, lower barrel',2)+PL('firepoint02','rarm','right hand, lower barrel',2)
+      +PM('firepoint03','larm','left hand, upper barrel',3)+PM('firepoint01','rarm','right hand, upper barrel',3))
+    a=t.index('\nWeapons = {\n')+len('\nWeapons = {\n'); b2=t.index('\n}\n',a)
+    t=t[:a]+W.rstrip('\n')+t[b2:]
+    t=t.replace("-- the weapons the Thor carries for now","-- the weapons the Vulture carries, the game's primary load-out: LRM 20s on key 1, large pulse lasers on key 2, medium pulse lasers on key 3",1)
+    t=t.replace('local FPLOC = @@FPLOC@@','local FPLOC = {"rarm", "rarm", "larm", "larm", "rtorso", "ltorso", "torso", "torso", "head"}')
     t=t.replace('ArmFirepoints = {rarm = "firepoint01", larm = "firepoint02"}','ArmFirepoints = {rarm = "firepoint01", larm = "firepoint03"}')
 else:
     t=t.replace('local FPLOC = @@FPLOC@@','local FPLOC = {"rarm", "larm", "larm", "ltorso", "torso", "torso", "rtorso", "ltorso", "head"}')

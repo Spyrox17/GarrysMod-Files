@@ -3,7 +3,7 @@ sys.path.insert(0,'/tmp/mw3')
 import flt
 L=json.load(open('/tmp/mw3/mat_names.json'))   # the game's own material list, in order, None = untextured
 import os
-ATLAS=json.load(open({'annihilator':'/tmp/mw3/atlas_v4.json','daishi':'/tmp/mw3/atlas_daishi.json'}.get(os.environ.get('MECH'),'/tmp/mw3/atlas_v3.json')))
+ATLAS=json.load(open({'annihilator':'/tmp/mw3/atlas_v4.json','daishi':'/tmp/mw3/atlas_daishi.json','vulture':'/tmp/mw3/atlas_vulture.json'}.get(os.environ.get('MECH'),'/tmp/mw3/atlas_v3.json')))
 AW,AH=512,1024
 def sf(p):return (-p[2],-p[0],p[1])
 def clip(poly,ax,lo,hi):
@@ -67,6 +67,10 @@ def build(mech):
         # the shin runs below the ankle in the model; flatten it at the sole so it doesn't sink into the ground
         for k in ('rcalf','lcalf'):
             meshes[k]=[(q[0],q[1],max(q[2],-3.05))+tuple(q[3:]) for q in meshes[k]]
+    if mech=='vulture':
+        # the lower leg runs below the ankle in the model, flatten it just above the sole so it doesn't sink into the ground
+        for k in ('rcalf','lcalf'):
+            meshes[k]=[(q[0],q[1],max(q[2],-2.69))+tuple(q[3:]) for q in meshes[k]]
     return nodes,meshes,fps,tiles
 if __name__=='__main__':
     nodes,meshes,fps,tiles=build(sys.argv[1])

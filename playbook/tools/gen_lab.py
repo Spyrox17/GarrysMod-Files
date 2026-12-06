@@ -4,7 +4,7 @@ if MECH=='thor':
     D=json.load(open('/tmp/mw3/dfn_thor.json'))[0][70];TECH='clan';MAXMASS=70;MECHNAME='Thor'
     FPLOC={1:'rarm',2:'larm',3:'larm',4:'ltorso',5:'torso',6:'torso',7:'rtorso',8:'ltorso',9:'head'}
 else:
-    _b=json.load(open('/tmp/mw3/dfn_%s.json'%MECH))[0];D=_b['configurations'];TECH='clan' if (_b.get('clan') or ['false'])[0]=='true' else 'sphere';MAXMASS=_b['max_mass'][0];MECHNAME={'bush':'Bushwacker','owens':'Owens','annihilator':'Annihilator','daishi':'Daishi'}[MECH]
+    _b=json.load(open('/tmp/mw3/dfn_%s.json'%MECH))[0];D=_b['configurations'];TECH='clan' if (_b.get('clan') or ['false'])[0]=='true' else 'sphere';MAXMASS=_b['max_mass'][0];MECHNAME={'bush':'Bushwacker','owens':'Owens','annihilator':'Annihilator','daishi':'Daishi','vulture':'Vulture'}[MECH]
     FPLOC={int(k[-2:]):v['part'][0] for k,v in _b['firepoints'].items()}
 W=json.load(open('/tmp/mw3/weapons.json'))[0]['BALLISTICS']
 NICE={'Laser_Large':'Large Laser','Laser_Medium':'Medium Laser','ERLaser_Large':'ER Large Laser','ERLaser_Medium':'ER Medium Laser','ERLaser_Small':'ER Small Laser',
