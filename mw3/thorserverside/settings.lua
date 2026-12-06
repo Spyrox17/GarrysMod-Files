@@ -248,14 +248,8 @@ InternalDeadFrac = 0.1          -- an internal counts as destroyed when its heal
 -- pos is in meters in the torso frame: x forward, y left, z up from the torso pivot (the cockpit is on the right, negative y). ang is how it is turned.
 -- kills = true: the mech is destroyed when it goes. Weapons use the name as their zone, so when that internal goes the weapon stops
 Internals = {
-    {name = "engine",  model = "models/engines/emotormed.mdl",  at = "torso", pos = Vector(-0.6, 0, 0.9),    ang = Angle(270, 0, 0), kills = true},   -- engine, mech dies
-    {name = "gyro",    model = "models/engines/b6med.mdl",      at = "torso", pos = Vector(0, 0, -1),   ang = Angle(0, 0, 0), kills = true},   -- gyro, mech dies
-    {name = "radar",   model = "models/radar/radar_big.mdl",    at = "torso", pos = Vector(0, -1.4, 2.2), ang = Angle(0, 0, 0)},                  -- under the cockpit, lose the crosshair and the torso aim
-    {name = "target",  model = "models/props_lab/reciever01a.mdl", at = "torso", pos = Vector(0.35, -1.35, 2.95), ang = Angle(0, 0, 0)},              -- lose middle mouse target marking
-    {name = "sensors", model = "models/props_lab/reciever01d.mdl", at = "torso", pos = Vector(0.25, -0.85, 3), ang = Angle(0, 0, 0)},              -- lose the target triangle and the speed dial
-    {name = "gun100",  model = "models/tankgun/tankgun_short_100mm.mdl", at = "torso", pos = Vector(0.5, -3.5, 0.75), ang = Angle(0, 0, 0)},        -- right of the cockpit, carries the ER PPC
-    {name = "mortar",  model = "models/mortar/mortar_120mm.mdl", at = "torso", pos = Vector(1, 3.5, 0.15),  ang = Angle(0, 0, 0)},                 -- left side, carries the AC/10
-    {name = "pod",     model = "models/missiles/blackjellypod.mdl", at = "torso", pos = Vector(1, 0.9, 3.6), ang = Angle(0, 0, 0)},              -- on top, carries the LRM 20
+    {name = "gun100",  model = "models/tankgun/tankgun_short_100mm.mdl", at = "torso", pos = Vector(0.5, -3.5, 0.75), ang = Angle(0, 0, 0)},        -- the cannon, right of the cockpit
+    {name = "mortar",  model = "models/mortar/mortar_120mm.mdl", at = "torso", pos = Vector(1, 3.5, 0.15),  ang = Angle(0, 0, 0)},                 -- the mortar, left side
 }
 
 -- ============================================================
