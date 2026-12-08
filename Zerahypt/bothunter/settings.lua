@@ -1,8 +1,8 @@
---@name Zerahypt Bothunter
+--@name ZerahyptLoader
 --@author Zeke
 --@shared
--- TLF ER-BHc1 "Bothunter" from Zerahypt, built on an ACF-3 baseplate (type: Aircraft).
--- Controls: sit in the baseplate seat. W/S drive, A/D turn, mouse aims the turret, left click fires, R reloads.
+-- TLF ER-BHc1 "Bothunter" from Zerahypt. Place the chip and it builds its own base and seat in front of you.
+-- Controls: press E on the seat in the middle of the body. W/S drive, A/D turn, mouse aims the turret, hold left click to fire.
 
 -- ============================================================
 -- SETTINGS INDEX (search for the number to jump to a section)
@@ -12,57 +12,84 @@
 --  4. TURRET AND GUN
 --  5. SOUND
 --  6. LIGHTS AND HUD
---  7. SETUP HELP
 -- ============================================================
 
 
 -- ============================================================
 -- 1. GENERAL
 -- ============================================================
-Scale = 39.37                     -- units per game meter. Changes the size of the body, hover height and speeds together
+Scale = 45                     -- units per game meter. Changes the size of the body, hover height and speeds together
 ModelOffset = Vector(0, 0, 0)     -- moves the body on the baseplate, in meters: forward, left, up
 FrontYaw = 0                      -- turn this by 90 or 180 if the nose points the wrong way on your baseplate
-HideWhileDriven = true            -- the baseplate, seat and ACF parts turn invisible while someone is driving
 
 -- ============================================================
 -- 2. HOVER
 -- ============================================================
 HoverHeight = 4                   -- meters from the ground to the middle of the body (the game rides at about 4)
-HoverStrength = 12                -- how hard it springs back to that height
-HoverDamp = 6                     -- how much it resists bouncing, bigger is stiffer
+ParkHeight = 1                  -- height it settles to when nobody is in it, low enough to reach the seat
+HoverStrength = 8                -- how hard it springs back to that height
+HoverDamp = 4                     -- how much it resists bouncing, bigger is stiffer
 HoverReach = 10                   -- meters below the body where the hover still finds ground. Higher than this it falls
 HoverLift = 2                     -- the most extra lift it can give, in gravities
-HoverBob = 0.05                   -- meters of gentle bobbing, 0 for none
-MaxFall = 12                      -- meters per second it is allowed to fall at (the Aircraft baseplate blows up on hard hits)
+HoverBob = 0.1                   -- meters of gentle bobbing, 0 for none
+MaxFall = 24                      -- meters per second it is allowed to fall at
 HoverOverWater = true
-HoverWhenEmpty = true             -- stays floating after you get out (it never lifts before someone has sat in it)
 GroundTilt = true                 -- the body follows slopes
 MaxTilt = 25                      -- degrees
-Uprighting = 4                    -- how quickly it levels itself
+Uprighting = 3                    -- how quickly it levels itself
 
 -- ============================================================
 -- 3. DRIVING
 -- ============================================================
-MaxSpeedKph = 70                  -- keep under about 90, the Aircraft baseplate explodes on hits over 1000 units per second
-ReverseFrac = 0.5                 -- top reverse speed as a share of top speed
-Accel = 6                         -- meters per second squared (the game's drive force)
-Brake = 9
-CoastDrag = 0.5                   -- how fast it slows with no keys held
-SideGrip = 4                      -- how strongly it resists sliding sideways (the game uses heavy side drag)
-TurnRate = 90                     -- degrees per second
+MaxSpeedKph = 130
+ReverseFrac = 0.2                 -- top reverse speed as a share of top speed
+Accel = 8                         -- meters per second squared (the game's drive force)
+Brake = 8
+CoastDrag = 0.2                   -- how fast it slows with no keys held
+SideGrip = 1.5                      -- how strongly it resists sliding sideways (the game uses heavy side drag)
+TurnRate = 80                     -- degrees per second
 TurnResponse = 8                  -- how quickly turning and tilting react
 BankDegrees = 8                   -- lean into turns
 
 -- ============================================================
 -- 4. TURRET AND GUN
--- You place the ACF turret ring, vertical drive, gun, ammo and crew yourself. The chip finds and runs them.
 -- ============================================================
-TurretPivot = Vector(0, 0, 0.87)  -- where the turret ring sits, meters from the middle of the body
-GunPivot = Vector(0, 0, 0.312)    -- where the gun hinges, meters above the ring
+TurretPivot = Vector(0, 0, 0.87)  -- where the turret sits, meters from the middle of the body
+GunPivot = Vector(0, 0, 0.312)    -- where the gun hinges, meters above the turret
 MuzzleLength = 2.5                -- meters from the hinge to the end of the barrel
+TurretSpeed = 120                 -- degrees per second
+GunUp = 45                        -- highest the gun points, degrees
+GunDown = 10                      -- lowest the gun points, degrees
 AimDistance = 40000               -- units the aim trace reaches
 FireKey = IN_KEY.ATTACK
-ReloadKey = IN_KEY.RELOAD
+
+-- the shell (numbers from the game's Bothunter gun)
+ReloadTime = 2.35                 -- seconds between shots
+ShellSpeed = 675                  -- meters per second
+ShellLife = 4                     -- seconds before a shell that hit nothing disappears
+ShellGravity = 0                  -- meters per second squared, the game's shell flies flat
+GunSpread = 0                     -- degrees
+DirectDamage = 100                -- to the thing the shell hits, 100 is Starfall's default limit
+BlastDamage = 60                  -- the explosion around the hit
+BlastRadius = 2                   -- meters
+Recoil = 80                       -- units per second the vehicle is pushed back by each shot, 0 for none
+
+-- how it looks and sounds
+TracerColor = Color(255, 155, 118)
+TracerLength = 8                  -- meters
+TracerWidth = 14                  -- units
+FlashSize = 140                   -- units
+ImpactSize = 260                  -- units
+SmokeTime = 2.5                   -- seconds the smoke at a hit hangs around
+ShotVolume = 1.0
+HitVolume = 1.0
+
+-- camera while driving, the scroll wheel zooms it
+CamHeight = 200                   -- units above the vehicle that the middle of the screen looks past
+CamDist = 300                     -- units behind that point when you sit down
+CamMin = 200                      -- closest the wheel zooms in
+CamMax = 500                     -- furthest the wheel zooms out
+CamStep = 50                      -- units per wheel notch
 
 -- ============================================================
 -- 5. SOUND
@@ -70,9 +97,25 @@ ReloadKey = IN_KEY.RELOAD
 EngineVolume = 0.7
 EnginePitchMin = 0.5              -- pitch standing still (game value)
 EnginePitchMax = 1.0              -- pitch at top speed (game value)
-WarningSound = true               -- the attack warning plays when you open fire after a quiet spell
+WarningSound = true               -- the game's alarm when it spots a player or NPC
 WarningVolume = 1.0
-WarningQuiet = 15                 -- seconds without firing before it plays again
+SpotRange = 80                    -- meters it can spot from, it needs a clear line of sight
+SpotForget = 20                   -- seconds out of sight before the same one sets it off again
+SpotCooldown = 10                 -- shortest time between alarms
+SpotWhenEmpty = false             -- true makes it watch while nobody is driving
+RushVolume = 1.0                  -- the game's wind noise that rises with speed, 0 turns it off
+RushFullSpeed = 30                -- meters per second where it is at full pitch and volume
+
+-- number keys while driving
+AlarmKey = KEY.KEY1               -- plays the spotting alarm
+DropKey = KEY.KEY2                -- plays the supply drop clunk
+DropVolume = 1.0
+-- targeting
+SelectKey = MOUSE.MIDDLE          -- picks the prop, person or spot under the crosshair
+CycleKey = KEY.C                  -- steps through the players on the map
+LockKey = KEY.V                   -- the gun holds on the picked target, press again to let go
+CycleNPCs = false                 -- true makes the cycle key include NPCs
+ShowKeys = true                   -- the list of controls at the top left while driving
 SoundRange = 3000                 -- units
 
 -- ============================================================
@@ -81,12 +124,3 @@ SoundRange = 3000                 -- units
 Lights = true
 LightBrightness = 1.0
 ShowHud = true
-
--- ============================================================
--- 7. SETUP HELP
--- ============================================================
-ShowGuides = true                 -- blue markers (only you see them) where the ring, vertical drive and gun go
-BaseSearch = 500                  -- units around the chip it looks for your baseplate if it is not welded to it
-RequireAircraft = true            -- leave on. ACF disables a vehicle that a chip pushes unless the baseplate type is Aircraft
-
-CodePatches = {}
