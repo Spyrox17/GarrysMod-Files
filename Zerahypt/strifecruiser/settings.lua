@@ -19,25 +19,51 @@
 -- ============================================================
 -- 1. GENERAL
 -- ============================================================
-Scale = 45                        -- units per game meter. Changes the size of the body and speeds together
+Scale = 35                        -- units per game meter. Changes the size of the body and speeds together
 ModelOffset = Vector(0, 0, 0)     -- moves the body on the baseplate, in meters: forward, left, up
 FrontYaw = 0                      -- turn this by 90 or 180 if the bow points the wrong way on your baseplate
-SeatPos = Vector(0, 2.5, 0)       -- driver seat, meters from the middle: forward, left, up
-SpawnDistance = 500               -- units ahead of the chip it appears
+SeatPos = Vector(0, 2.5, -0.26)   -- where the empty seat waits on deck, meters: forward, left, up
+CockpitPos = Vector(3, 0, 0.9)    -- where the seat goes, unseen, while you drive
+SpawnDistance = 150               -- units ahead of the chip it appears
 
 -- ============================================================
 -- 2. SUSPENSION
 -- ============================================================
 RideHeight = 0                    -- meters to lift (+) or sink (-) the whole vehicle
-SpringStrength = 20               -- how hard it springs back to the ground
-SpringDamp = 8                    -- how much it resists bouncing, bigger is stiffer
-SpringLift = 2                    -- the most extra push it can give, in gravities
-SuspensionReach = 4               -- meters below the middle where it still finds ground
+PlateLift = 2                     -- meters the hidden baseplate rides above the body, keeps it out of the water
+SpringStrength = 10               -- how hard it springs back to the ground
+SpringDamp = 4                    -- how much it resists bouncing, bigger is stiffer
+SpringLift = 3                    -- the most extra push it can give, in gravities
+SuspensionReach = 5               -- meters below the middle where it still finds ground
 WheelTravel = 0.9                 -- meters a rear wheel can swing up
 WheelDroop = 0.9                  -- meters a rear wheel can hang down
-MaxTilt = 30                      -- degrees it follows slopes by
-Uprighting = 3                    -- how quickly it levels itself
-FloatOnWater = false              -- true lets it drive on water
+MaxTilt = 60                      -- degrees it follows slopes by
+TiltFactor = 1.4                  -- exaggerates the lean the ground gives it, 1 matches the slope
+LeanTurn = 18                     -- degrees it rolls outward in a hard turn
+LeanDrive = 22                    -- degrees per gravity the nose lifts on throttle and dips on braking
+TiltLimit = 45                    -- the furthest it will ever lean, so it can't tip over
+Uprighting = 3.5                  -- how quickly it swings to its lean
+StepHeight = 3                    -- meters tall a step or ledge it rides over, taller than this is a wall
+LookAhead = 0.4                   -- seconds ahead the bow looks for something to rise over
+MaxClimb = 65                     -- degrees, slopes steeper than this stop it like a wall
+AirGravity = 0.7                  -- how heavy it is off the ground, 1 is normal, lower floats longer
+ClimbAssist = 5                   -- extra push when the ground is rising faster than it is
+CrestHold = 1.5                   -- holds it down when it comes over a crest, 0 gives big jumps
+FloatOnWater = true               -- false lets it sink
+WaterRide = 0.9                   -- meters the middle of the hull floats above the water
+WaterWheelAngle = 10              -- degrees the wheel arms angle down on water
+WaterWheelMove = 0.5              -- share of their usual swing the wheels have on water
+WaterTurn = 0.65                  -- share of the turn rate it has on water
+WaterAccel = 0.5                  -- share of the acceleration it has on water
+WaterGlide = 1.5                  -- how many times longer it takes to slow on water, S still brakes normally
+WaterGrip = 0.7                   -- sideways grip on water, lower drifts more
+WaterDrag = 0.05                  -- how fast it slows with no keys held on water
+WaterTurnResponse = 1.2           -- how fast it starts and stops swinging round, lower keeps spinning longer
+WaterSpring = 6                   -- how hard it floats back up, lower is looser
+WaterDamp = 1.5                   -- how quickly bouncing dies down, lower bobs longer
+BobHeight = 0.15                  -- meters of swell
+BobPeriod = 3                     -- seconds per swell
+BobTilt = 2.5                     -- degrees it rocks
 
 -- ============================================================
 -- 3. DRIVING
@@ -47,8 +73,13 @@ ReverseFrac = 0.3                 -- top reverse speed as a share of top speed
 Accel = 4                         -- meters per second squared
 Brake = 8
 CoastDrag = 0.15                  -- how fast it slows with no keys held
-SideGrip = 2                      -- how strongly it resists sliding sideways
+SideGrip = 4                      -- how strongly it resists sliding sideways
 TurnRate = 35                     -- degrees per second, it can turn on the spot like the game
+WallPush = 20                     -- how hard it shoves itself off a wall to make room to turn
+WallGive = 1.5                    -- meters into a wall a corner may get before turning that way stops
+SlowTurnKph = 20                  -- at this speed and under it turns slowly
+SlowTurnFrac = 0.25               -- share of TurnRate it has down there
+FullTurnKph = 100                 -- speed where the full TurnRate is back, it eases up to it
 TurnResponse = 8                  -- how quickly turning and tilting react
 
 -- ============================================================
@@ -82,7 +113,7 @@ SmokeTime = 3.5                   -- seconds the smoke hangs around
 -- ============================================================
 -- 5. CAMERA
 -- ============================================================
-CamHeight = 300                   -- units above the vehicle that the middle of the screen looks past
+CamHeight = 230                   -- units above the vehicle that the middle of the screen looks past
 CamDist = 800                     -- units behind that point when you sit down
 CamMin = 300                      -- closest the wheel zooms in
 CamMax = 2000                     -- furthest the wheel zooms out
@@ -108,3 +139,4 @@ LockKey = KEY.V                   -- the gun holds on the picked target, press a
 CycleNPCs = false                 -- true makes the cycle key include NPCs
 ShowKeys = true                   -- the list of controls at the top left while driving
 ShowHud = true
+

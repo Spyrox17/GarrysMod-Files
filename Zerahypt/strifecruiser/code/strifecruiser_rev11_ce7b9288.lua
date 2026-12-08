@@ -1,4 +1,36 @@
 -- Carbondyle Strife Cruiser C.020 from Zerahypt, by Zeke. Run by ZerahyptLoader-StrifeCruiser, the settings live in the loader.
+-- fallbacks for loaders made before these settings existed
+if CockpitPos == nil then CockpitPos = Vector(3, 0, 0.9) end
+if PlateLift == nil then PlateLift = 2 end
+if TiltFactor == nil then TiltFactor = 1.4 end
+if LeanTurn == nil then LeanTurn = 18 end
+if LeanDrive == nil then LeanDrive = 22 end
+if TiltLimit == nil then TiltLimit = 45 end
+if StepHeight == nil then StepHeight = 3 end
+if LookAhead == nil then LookAhead = 0.4 end
+if MaxClimb == nil then MaxClimb = 65 end
+if AirGravity == nil then AirGravity = 0.7 end
+if ClimbAssist == nil then ClimbAssist = 5 end
+if CrestHold == nil then CrestHold = 1.5 end
+if WaterRide == nil then WaterRide = 0.9 end
+if WaterWheelAngle == nil then WaterWheelAngle = 10 end
+if WaterWheelMove == nil then WaterWheelMove = 0.5 end
+if WaterTurn == nil then WaterTurn = 0.65 end
+if WaterAccel == nil then WaterAccel = 0.5 end
+if WaterGlide == nil then WaterGlide = 1.5 end
+if WaterGrip == nil then WaterGrip = 0.7 end
+if WaterDrag == nil then WaterDrag = 0.05 end
+if WaterTurnResponse == nil then WaterTurnResponse = 1.2 end
+if WaterSpring == nil then WaterSpring = 6 end
+if WaterDamp == nil then WaterDamp = 1.5 end
+if BobHeight == nil then BobHeight = 0.15 end
+if BobPeriod == nil then BobPeriod = 3 end
+if BobTilt == nil then BobTilt = 2.5 end
+if WallPush == nil then WallPush = 20 end
+if WallGive == nil then WallGive = 1.5 end
+if SlowTurnKph == nil then SlowTurnKph = 20 end
+if SlowTurnFrac == nil then SlowTurnFrac = 0.25 end
+if FullTurnKph == nil then FullTurnKph = 100 end
 -- links to the model, textures and sounds
 MeshURL = "https://raw.githubusercontent.com/Spyrox17/GarrysMod-Files/main/Zerahypt/strifecruiser/mesh_978365da.txt"
 TexURL = {
@@ -34,6 +66,8 @@ local PROBES = {
     {13.8, 0, 9}, {9.5, 2.8, 7}, {9.5, -2.8, 7}, {2, 2.8, 2}, {2, -2.8, 2},
     {-3.5, 5.3, -3.5}, {-3.5, -5.3, -3.5}, {-8.6, 5.3, -6}, {-8.6, -5.3, -6}, {-8.8, 0, -5},
 }
+
+ModelOffset = ModelOffset - Vector(0, 0, PlateLift)
 
 local function yawRot(v, yaw)
     local c, s = math.cos(math.rad(yaw)), math.sin(math.rad(yaw))
@@ -391,17 +425,39 @@ if SERVER then
         return e ~= base and e ~= seat and not e:isPlayer()
     end
 
-    local function ground(from, down)
+    local function ground(from, down, above)
         local mask = MASK.SOLID
-        if FloatOnWater then mask = bit.bor(mask, MASK.WATER) end
-        local tr = trace.line(from + Vector(0, 0, 2.5 * Scale), from - Vector(0, 0, down), solid, mask)
+        local tr = trace.line(from + Vector(0, 0, above or (StepHeight + 0.5) * Scale), from - Vector(0, 0, down), solid, mask)
         if tr.Hit and not tr.StartSolid then return tr.HitPos.z end
     end
 
     -- how high the middle of the model sits and which way it leans, from the three places it touches
+    local wet = 0
     local function footing(pos, fwd, left)
+        wet = 0
+        local function dry(x, y)
+            local from = base:localToWorld(modelPoint(Vector(x, y, 0)))
+            -- look from just above the tallest step, so bridges and roofs overhead are never seen as ground
+            local low = (StepHeight - 1.5) * Scale
+            local gz = ground(from, SuspensionReach * Scale, low)
+            if gz then return gz end
+            -- only look higher when a hillside is in the way
+            local face = trace.line(Vector(pos.x, pos.y, from.z + low), from + Vector(0, 0, low), solid, MASK.SOLID)
+            if face.Hit and not face.StartSolid and face.HitNormal.z >= math.cos(math.rad(MaxClimb)) then
+                return ground(from, SuspensionReach * Scale, (StepHeight + 0.5 + math.max(0, x) * 0.6) * Scale)
+            end
+        end
         local function under(x, y)
-            return ground(pos + (fwd * x + left * y) * Scale, SuspensionReach * Scale)
+            local gz = dry(x, y)
+            if not FloatOnWater then return gz end
+            local from = base:localToWorld(modelPoint(Vector(x, y, 0)))
+            local tr = trace.line(from + Vector(0, 0, 4 * Scale), from - Vector(0, 0, SuspensionReach * Scale), solid, MASK.WATER)
+            if not tr.Hit or tr.StartSolid then return gz end
+            -- the water counts as flat ground sunk far enough to put the hull at its waterline
+            local float = tr.HitPos.z + (WaterRide - 1.86) * Scale
+            if gz and gz >= float then return gz end
+            if x < 10 then wet = wet + 1 end
+            return float
         end
         local gl, gr, gf = under(REAR_X, REAR_Y), under(REAR_X, -REAR_Y), under(FRONT_X, 0)
         local rear = gl and gr and (gl + gr) / 2 or gl or gr
@@ -410,10 +466,42 @@ if SERVER then
         local frontZ = gf and gf - FRONT_Z * Scale
         rearZ = rearZ or frontZ
         frontZ = frontZ or rearZ
-        local pitch = (frontZ - rearZ) / ((FRONT_X - REAR_X) * Scale)
+        local slope = (frontZ - rearZ) / ((FRONT_X - REAR_X) * Scale)
+        local pitch = slope
+        -- the bow feels ahead of itself and lifts before it reaches a step
+        local function bow(x)
+            local gz = under(x, 0)
+            if gz then pitch = math.max(pitch, (gz + 0.6 * Scale - rearZ) / ((x - REAR_X) * Scale)) end
+        end
+        bow(13.5)
+        local ahead = base:getVelocity():dot(fwd) / Scale * LookAhead
+        if ahead > 0.5 then bow(13.5 + ahead) end
         local roll = (gl and gr) and (gl - gr) / (2 * REAR_Y * Scale) or 0
+        if wet == 0 then
+            local ml, mr = dry(2, 3), dry(2, -3)
+            if ml and mr and math.abs(ml - mr) / (6 * Scale) > math.abs(roll) then roll = (ml - mr) / (6 * Scale) end
+        end
         local lim = math.tan(math.rad(MaxTilt))
-        return rearZ - REAR_X * Scale * pitch, math.clamp(pitch, -lim, lim), math.clamp(roll, -lim, lim), rear ~= nil
+        local height = rearZ - REAR_X * Scale * pitch
+        local belly = under(2, 0)
+        if belly then height = math.max(height, belly - FRONT_Z * Scale) end
+        if gf then height = math.max(height, frontZ - FRONT_X * Scale * math.clamp(pitch, -lim, lim) - 0.5 * Scale) end
+        return height, math.clamp(pitch, -lim, lim), math.clamp(roll, -lim, lim), rear ~= nil, math.clamp(slope + (FRONT_Z - REAR_Z) / (FRONT_X - REAR_X), -lim, lim)
+    end
+
+    local function seatPlace(inside, was)
+        pcall(function()
+            seat:setParent(nil)
+            seat:enableMotion(false)
+            seat:setPos(base:localToWorld(modelPoint(inside and CockpitPos or SeatPos)))
+            seat:setAngles(base:localToWorldAngles(Angle(0, FrontYaw - 90, 0)))
+            seat:setParent(base)
+            seat:setMaterial(inside and "models/effects/vol_light001" or "")
+        end)
+        -- whoever got out is set down beside the rail, not inside the hull
+        if not inside and isValid(was) then
+            pcall(function() was:setPos(base:localToWorld(modelPoint(SeatPos + Vector(0, 1.7, 0)))) end)
+        end
     end
 
     local function build()
@@ -428,10 +516,12 @@ if SERVER then
         base:setMass(1000)
         -- hidden with an invisible material. Zero alpha on the plate can hide the body parented to it
         base:setMaterial("models/effects/vol_light001")
-        seat:setMaterial("models/effects/vol_light001")
+        pcall(function() base:enableDrag(false) end)
+        pcall(function() base:setBuoyancyRatio(0) end)
         say("built", "built. Press E on the seat by the near rail, amidships.")
     end
 
+    local leanP, leanR = 0, 0
     local function physics(dt)
         local pos, v = base:getPos(), base:getVelocity()
         local nose = base:localToWorld(yawRot(Vector(1, 0, 0), FrontYaw)) - pos
@@ -451,51 +541,76 @@ if SERVER then
         end
 
         local g = -physenv.getGravity().z
-        local height, pitch, roll, wheelsDown = footing(pos, fwd, left)
-        local lift, onGround = 0, false
+        local height, pitch, roll, wheelsDown, slope = footing(pos, fwd, left)
+        local hang = g * (1 - AirGravity)
+        local lift, onGround = hang, false
         if height then
             local gap = height + (RideHeight - ModelOffset.z) * Scale - pos.z
-            onGround = gap > -0.8 * Scale
+            onGround = gap > -1.5 * Scale
             if onGround then
-                lift = math.clamp(g + SpringStrength * gap - SpringDamp * v.z, 0, g * (1 + SpringLift))
+                -- damping is measured against how fast the ground is rising, so hills don't drag the hull into them
+                local rise = v:dot(fwd) * slope + v:dot(left) * roll
+                lift = math.clamp(g + SpringStrength * gap - SpringDamp * (v.z - rise), hang, g * (1 + SpringLift))
+                if rise > v.z then
+                    lift = lift + (rise - v.z) * ClimbAssist
+                elseif gap < 0 then
+                    lift = math.max(-0.5 * g, lift - (v.z - rise) * CrestHold)
+                end
+                if wet >= 2 then
+                    local bob = math.sin(timer.curtime() * 6.283 / BobPeriod) * BobHeight * Scale
+                    lift = math.clamp(g + WaterSpring * (gap + bob) - WaterDamp * v.z, hang, g * (1 + SpringLift))
+                end
             end
         end
 
         local vf, vs = v:dot(fwd), v:dot(left)
-        local top = MaxSpeedKph / 3.6 * Scale
+        local afloat = wet >= 2
+        local glide = afloat and WaterGlide or 1
+        local top = MaxSpeedKph / 3.6 * Scale / math.sqrt(1 + (slope or 0) ^ 2)
         local af
-        if brake or not driver then
-            af = math.clamp(-vf / dt, -Brake * Scale, Brake * Scale)
+        if brake or (not driver and wet < 2) then
+            af = math.clamp(-vf / dt, -Brake * Scale / glide, Brake * Scale / glide)
         elseif thr ~= 0 then
             local want = thr > 0 and top or -top * ReverseFrac
-            local rate = ((want * vf < 0 or math.abs(vf) > math.abs(want)) and Brake or Accel) * Scale
+            local rate = Accel * (afloat and WaterAccel or 1)
+            if want * vf < 0 then rate = Brake
+            elseif math.abs(vf) > math.abs(want) then rate = Brake / glide end
+            rate = rate * Scale
             af = math.clamp((want - vf) / dt, -rate, rate)
         else
-            af = -vf * CoastDrag
+            af = -vf * (afloat and WaterDrag or CoastDrag)
         end
-        local as = -vs * SideGrip
+        local as = -vs * (afloat and WaterGrip or SideGrip)
         if not onGround then af, as = 0, 0
         elseif not wheelsDown then af = 0 end
         local push = fwd * af + left * as + up * lift
 
-        local turnRate = turn * TurnRate
+        local k = math.clamp((math.abs(vf) / Scale * 3.6 - SlowTurnKph) / math.max(1, FullTurnKph - SlowTurnKph), 0, 1)
+        local turnRate = turn * TurnRate * (SlowTurnFrac + (1 - SlowTurnFrac) * k * k * (3 - 2 * k)) * (afloat and WaterTurn or 1)
         -- walls: look from the keel out to the edge of the hull and cancel any movement into what is there
-        local hitSpeed = 0
+        local hitSpeed, keep = 0, v
         for _, p in ipairs(PROBES) do
-            local from = base:localToWorld(modelPoint(Vector(p[3], 0, 0)))
-            local to = base:localToWorld(modelPoint(Vector(p[1], p[2], 0)))
+            local from = base:localToWorld(modelPoint(Vector(p[3], 0, StepHeight - 1.86)))
+            local to = base:localToWorld(modelPoint(Vector(p[1], p[2], StepHeight - 1.86)))
             local tr = trace.line(from, to, solid, MASK.SOLID)
-            if tr.Hit and not tr.StartSolid and math.abs(tr.HitNormal.z) < 0.6 then
+            if tr.Hit and not tr.StartSolid and math.abs(tr.HitNormal.z) < math.cos(math.rad(MaxClimb)) then
                 local n = Vector(tr.HitNormal.x, tr.HitNormal.y, 0):getNormalized()
-                local into = -v:dot(n)
+                local deep = (to - tr.HitPos):getLength() / Scale
+                local swing = -(up:cross(to - pos) * math.rad(turnRate)):dot(n)
+                local into = -keep:dot(n)
                 if into > 0 then
                     push = push + n * (into / dt)
+                    keep = keep + n * into
                     hitSpeed = math.max(hitSpeed, into)
                 end
-                local arm = to - pos
-                local spin = up:cross(arm) * math.rad(turnRate)
-                if spin:dot(n) < 0 then turnRate = 0 end
-                push = push + n * math.min(8, (to - tr.HitPos):getLength() / Scale * 6) * Scale
+                local need = swing - keep:dot(n)
+                if swing > 0 and need > 0 then
+                    local add = math.min(need, WallPush * Scale * dt)
+                    push = push + n * (add / dt)
+                    keep = keep + n * add
+                end
+                if swing > 0 and deep > WallGive then turnRate = 0 end
+                push = push + n * math.min(8, deep * 6) * Scale
             end
         end
         local t = timer.curtime()
@@ -506,7 +621,21 @@ if SERVER then
         base:applyForceCenter(push * (base:getMass() * dt))
 
         local want = up
+        -- in the air it keeps its attitude and only slowly levels
+        if not onGround and base:getUp().z > math.cos(math.rad(TiltLimit)) then want = (base:getUp() + up * 0.35):getNormalized() end
         if onGround and height then
+            if wet >= 2 then
+                local time, rock = timer.curtime(), math.tan(math.rad(BobTilt))
+                pitch = pitch + math.sin(time * 6.283 / BobPeriod + 1.6) * rock
+                roll = roll + math.sin(time * 6.283 / (BobPeriod * 1.4)) * rock
+            end
+            local side = vf * math.rad(base:getAngleVelocity().z) / math.max(g, 1)
+            leanP = leanP + (math.clamp(af / math.max(g, 1), -1, 1) * LeanDrive - leanP) * math.min(1, dt * 4)
+            leanR = leanR + (math.clamp(side, -1, 1) * LeanTurn - leanR) * math.min(1, dt * 3)
+            pitch = pitch * TiltFactor + math.tan(math.rad(leanP))
+            roll = roll * TiltFactor + math.tan(math.rad(leanR))
+            local size, cap = math.sqrt(pitch * pitch + roll * roll), math.tan(math.rad(TiltLimit))
+            if size > cap then pitch, roll = pitch * cap / size, roll * cap / size end
             want = (up - fwd * pitch - left * roll):getNormalized()
         end
         local bu, bf, bl = base:getUp(), base:getForward(), -base:getRight()
@@ -516,13 +645,15 @@ if SERVER then
         local av = Vector()
         if s > 0.001 then
             axis = axis / s
-            av = Vector(axis:dot(bf), axis:dot(bl), 0) * math.min(90, ang * Uprighting)
+            av = Vector(axis:dot(bf), axis:dot(bl), 0) * math.min(90, ang * Uprighting * (bu.z < math.cos(math.rad(TiltLimit + 8)) and 3 or 1))
         elseif ang > 90 then
             av = Vector(90, 0, 0)
         end
         av.z = turnRate
         local cur = base:getAngleVelocity()
-        base:addAngleVelocity((av - cur) * math.min(1, dt * TurnResponse))
+        local change = (av - cur) * math.min(1, dt * TurnResponse)
+        if wet >= 2 then change.z = (av.z - cur.z) * math.min(1, dt * WaterTurnResponse) end
+        base:addAngleVelocity(change)
 
         drive.speed = vf / Scale
         drive.turn = cur.z
@@ -638,7 +769,9 @@ if SERVER then
                 net.send(driver)
                 pcall(enableHud, driver, false)
             end
+            local was = driver
             driver = d
+            seatPlace(d ~= nil, was)
             aimDir = nil
             pick, locked = nil, false
             if d then
@@ -865,7 +998,7 @@ if CLIENT then
         loop("run", pos, runVol * EngineVolume * 2, 1)
         local wheelW = math.abs(S.speed) / WHEEL_RADIUS + math.abs(math.rad(S.turn)) * HALF_TRACK / WHEEL_RADIUS
         loop("wheel", pos, 0.3 * math.clamp(wheelW - 0.3, 0, 1) * EngineVolume, wheelW / 10)
-        local fast = S.ground and math.clamp(math.abs(S.speed) / 20, 0, 1) or 0
+        local fast = (S.ground and not S.wet) and math.clamp(math.abs(S.speed) / 20, 0, 1) or 0
         loop("ground", pos, fast * GroundVolume, 0.8 + fast * 0.3)
     end
 
@@ -919,9 +1052,21 @@ if CLIENT then
         local out = side == "L" and 1 or -1
         local at = base:localToWorld(modelPoint(Vector(REAR_X, REAR_Y * out, REAR_Z)))
         local tr = trace.line(at + Vector(0, 0, 2.5 * Scale), at - Vector(0, 0, 3 * Scale), function(e) return e ~= base and not e:isPlayer() end, MASK.SOLID)
+        local bed = tr.Hit and tr.HitPos.z
+        local sea = trace.line(at + Vector(0, 0, 4 * Scale), at - Vector(0, 0, 3 * Scale), function(e) return e ~= base and not e:isPlayer() end, MASK.WATER)
+        S.wet = false
+        if FloatOnWater and sea.Hit and not sea.StartSolid then
+            local float = sea.HitPos.z - (2 - WaterRide) * Scale
+            if not bed or float > bed then bed, S.wet = float, true end
+        end
         local off = -WheelDroop
-        if tr.Hit then off = math.clamp((tr.HitPos.z - at.z) / Scale, -WheelDroop, WheelTravel) end
-        local want = math.deg(math.asin(math.clamp(off / HUB_OUT, -0.9, 0.9))) * out
+        if bed then off = math.clamp((bed - at.z) / Scale, -WheelDroop, WheelTravel) end
+        local deg = math.deg(math.asin(math.clamp(off / HUB_OUT, -0.9, 0.9)))
+        if S.wet then
+            local ride = (sea.HitPos.z - at.z) / Scale - (2 - WaterRide)
+            deg = -WaterWheelAngle + math.deg(math.asin(math.clamp(ride / HUB_OUT, -0.9, 0.9))) * WaterWheelMove
+        end
+        local want = deg * out
         swing[side] = swing[side] + (want - swing[side]) * math.min(1, dt * 12)
         holo["axle" .. side]:setLocalAngles(Angle(0, FrontYaw, swing[side]))
     end
