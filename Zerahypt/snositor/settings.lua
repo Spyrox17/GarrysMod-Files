@@ -1,9 +1,9 @@
 --@name ZerahyptLoader-SlavuicSnositor
 --@author Zeke
 --@shared
--- Slavuic Snositor (Slavoico SSImG-80) from Zerahypt. Place the chip and it builds its own base and seat in front of you.
--- Controls: press E on the seat by the driver's door. W/S drive, A/D steer, Space brake, mouse aims, left click fires.
--- Scroll all the way in for the cabin, all the way out for the overhead view.
+-- Slavuic Snositor (Slavoico SSImG-80) from Zerahypt. Place the chip and it builds its own base and seat on top of itself.
+-- Controls: press E on the driver's seat in the cab. W/S drive, A/D steer, Space brake, mouse aims, left click fires.
+-- Scroll all the way in for the cabin, back out to follow the truck. The launcher holds fire if the cab is in the way.
 
 -- ============================================================
 -- SETTINGS INDEX (search for the number to jump to a section)
@@ -23,10 +23,9 @@
 Scale = 35                        -- units per game meter. Changes the size of the body and speeds together
 ModelOffset = Vector(0, 0, 0)     -- moves the body on the baseplate, in meters: forward, left, up
 FrontYaw = 0                      -- turn this by 90 or 180 if the nose points the wrong way on your baseplate
-SeatPos = Vector(0.3, 2.4, -0.4)  -- where the empty seat waits, meters: forward, left, up
-CockpitPos = Vector(-0.15, 0.65, 0.4) -- where the seat goes, unseen, while you drive
-SpawnDistance = 250               -- units ahead of the chip it appears
-GlassAlpha = 70                   -- how dark the windows are, 0 clear to 255 solid
+SeatPos = Vector(-0.15, 0.65, 0.55) -- the driver's seat, meters: forward, left, up. Raise or lower it to fit your playermodel
+GunnerPos = Vector(-0.15, -0.65, 0.55) -- the seat beside the driver. Whoever sits there takes over the weapons
+GlassAlpha = 120                   -- how dark the windows are, 0 clear to 255 solid
 
 -- ============================================================
 -- 2. SUSPENSION
@@ -54,7 +53,7 @@ CrestHold = 1                     -- holds it down when it comes over a crest, 0
 -- ============================================================
 -- 3. DRIVING
 -- ============================================================
-MaxSpeedKph = 80
+MaxSpeedKph = 115
 ReverseFrac = 0.3                 -- top reverse speed as a share of top speed
 Accel = 4                         -- meters per second squared
 Brake = 8
@@ -73,7 +72,7 @@ TurnResponse = 8                  -- how quickly turning and tilting react
 -- ============================================================
 TurretSpeed = 45                  -- degrees per second
 GunUp = 55                        -- highest the launcher points, degrees
-GunDown = 5                       -- lowest the launcher points, degrees
+GunDown = 8                       -- lowest the launcher points, degrees
 AimDistance = 80000               -- units the aim trace reaches
 FireKey = IN_KEY.ATTACK
 FireInterval = 0.25               -- seconds between rockets while the button is held
@@ -87,13 +86,19 @@ BlastDamage = 100                 -- the explosion around the hit
 BlastRadius = 7                   -- meters
 Recoil = 4                        -- units per second the truck is pushed by each rocket, 0 for none
 
+-- the launcher holds fire while it points over the cab
+CabBlock = true                   -- false lets it fire through the cab
+CabBlockSide = 35                 -- degrees either side of straight ahead that are blocked
+CabBlockHeight = 22               -- degrees up the launcher has to tilt to fire over the cab
+
 TracerColor = Color(255, 175, 90)
 TracerLength = 4                  -- meters of flame behind a rocket
 TracerWidth = 30                  -- units
 TrailTime = 1.6                   -- seconds the smoke trail hangs
 FlashSize = 200                   -- units
 ImpactSize = 520                  -- units
-SmokeTime = 3.5                   -- seconds the smoke hangs around
+SmokeTime = 2                   -- seconds the smoke hangs around
+MaxEffects = 30                   -- most smoke and flashes at once, lower it if the chip runs out of processing
 
 -- ============================================================
 -- 5. CAMERA
@@ -103,24 +108,21 @@ CabFov = 90                       -- field of view in the cabin
 CamHeight = 150                   -- units above the truck that the outside view looks past
 CamDist = 550                     -- units behind that point when you sit down
 CamMin = 300                      -- closest outside, one more notch goes into the cabin
-CamMax = 1400                     -- furthest outside, one more notch goes overhead
-CamStep = 90                      -- units per wheel notch
-OverHeight = 2500                 -- units above the aim point when the overhead view opens
-OverMin = 1200                    -- lowest overhead, one more notch goes back outside
-OverMax = 7000                    -- highest overhead
-OverStep = 500                    -- units per wheel notch overhead
-OverSensitivity = 1               -- how fast the mouse slides the aim point overhead
-OverRange = 1500                  -- meters from the truck the overhead aim can go
+CamMax = 500                     -- furthest outside, as far back as it goes
+CamStep = 50                      -- units per wheel notch
 
 -- ============================================================
 -- 6. SOUND AND MUSIC
 -- ============================================================
-MusicVolume = 0.7                 -- the clear song in the cabin
-MusicOutsideVolume = 1.0          -- the muffled song heard from outside
-MusicRange = 3000                 -- units the muffled song carries
-MusicKey = KEY.KEY2
+RadioVolume = 1.0                 -- radio version (key 2) heard in the cabin
+RadioOutsideVolume = 1.5          -- radio version heard from outside
+MusicVolume = 0.6                 -- remaster (key 3) heard in the cabin
+MusicOutsideVolume = 1.5          -- remaster heard from outside
+MusicRange = 2500                 -- units the song carries outside
+RadioKey = KEY.KEY2               -- the radio version, plays when you first get in. Press again to turn it off
+MusicKey = KEY.KEY3               -- the remaster, press again to turn it off
 EngineVolume = 0.8                -- engine, wheel and bump sounds
-GroundVolume = 0.4                -- the rumble that rises with speed
+GroundVolume = 0.15                -- the rumble that rises with speed
 ShotVolume = 1.0
 HitVolume = 1.0
 HornVolume = 1.0
