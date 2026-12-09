@@ -551,21 +551,11 @@ if SERVER then
         return height, math.clamp(pitch, -lim, lim), math.clamp(roll, -lim, lim), n >= 2, math.clamp(slope, -lim, lim)
     end
 
-    -- the seats wait beside the nose where you can reach them, and move inside the hull while someone is on them
-    local function placeSeat(s, wait, inside, shift)
-        local ok = pcall(function()
-            s:setParent(nil)
-            s:setPos(base:localToWorld(modelPoint(inside and CockpitPos + Vector(0, shift, 0) or wait)))
-            s:setAngles(base:localToWorldAngles(Angle(0, FrontYaw - 90, 0)))
-            s:setParent(base)
-            s:setMaterial(inside and "models/effects/vol_light001" or "")
-        end)
-        if not ok then say("seat", "could not move the seat.") end
-    end
-
+    -- the seats stay hidden in the top; getting out puts you on the ground beside the ship
     local function setDown(who, wait)
         if isValid(who) then
-            pcall(function() who:setPos(base:localToWorld(modelPoint(wait + Vector(0, 1.8, -0.3)))) end)
+            pcall(function() local at = base:localToWorld(modelPoint(Vector(wait.x, ExitSide, 0)))
+                who:setPos(trace.line(at, at - Vector(0, 0, 12 * Scale), solid, MASK.SOLID).HitPos + Vector(0, 0, 5)) end)
         end
     end
 
@@ -583,7 +573,7 @@ if SERVER then
         base:setMaterial("models/effects/vol_light001")
         pcall(function() base:enableDrag(false) end)
         pcall(function() base:setBuoyancyRatio(0) end)
-        say("built", "built. Press E on the front seat beside the nose to drive, the seat behind it to gun.")
+        say("built", "built. The seats are in the top between the two upper guns, press E there. Front one drives, rear one guns.")
     end
 
     local leanP, leanR = 0, 0
@@ -790,14 +780,15 @@ if SERVER then
             local wantYaw, wantPitch, reach = 0, 0, false
             if at then
                 local y, p = angles(base:localToWorld(modelPoint(TUR[i].at + yawRot(TUR[i].gun, u.yaw))), at, ShellSpeed)
-                local cy = i == 1 and math.clamp(y, -NoseArc, NoseArc) or y
+                local most = (i == 1 and NoseArc) or (i == 2 and MiddleArc) or 180
+                local cy = math.clamp(y, -most, most)
                 local cp = math.clamp(p, -GunUp, GunDown)
                 wantYaw, wantPitch = cy, cp
                 reach = math.abs(cy - y) < 1 and math.abs(cp - p) < 1
             end
             local step = TurretSpeed * dt
             -- the nose turret never swings round through its blind side
-            u.yaw = i == 1 and (u.yaw + math.clamp(wantYaw - u.yaw, -step, step)) or turn(u.yaw, wantYaw, step)
+            u.yaw = i < 3 and (u.yaw + math.clamp(wantYaw - u.yaw, -step, step)) or turn(u.yaw, wantYaw, step)
             u.pitch = u.pitch + math.clamp(wantPitch - u.pitch, -step, step)
             u.blocked = inWay(i, u.yaw, u.pitch)
             u.on = reach and not u.blocked and math.abs((wantYaw - u.yaw + 180) % 360 - 180) < 4 and math.abs(wantPitch - u.pitch) < 4
@@ -916,8 +907,8 @@ if SERVER then
             end
             leave(oldDriver, SeatPos)
             leave(oldGunner, GunnerPos)
-            if (d ~= nil) ~= (oldDriver ~= nil) then placeSeat(seat, SeatPos, d ~= nil, 0.8) end
-            if (g ~= nil) ~= (oldGunner ~= nil) then placeSeat(mate, GunnerPos, g ~= nil, -0.8) end
+            
+            
             enter(d)
             enter(g)
             if d ~= oldDriver then
@@ -1221,42 +1212,76 @@ if CLIENT then
 
     local function notSelf(e) return e ~= base and not e:isPlayer() end
 
-    -- each pod tips and rides up or down to sit on the ground under its two ends
+    -- the ground under each track is felt in nine places, so a hump shorter than the pod pushes that stretch of tread in
+    local SAMPLES, FIRST, GAP = 9, -5, 1.25
+    local dent, moved, drawn = {{}, {}}, {true, true}, {}
+    for n = 1, 2 do for i = 1, SAMPLES do dent[n][i] = 0 end end
+
     local function suspend(n, side, dt)
-        local rise = {}
         local upright = math.max(0.5, base:getUp().z)
-        for i, x in ipairs({4, -4}) do
-            local at = base:localToWorld(modelPoint(Vector(x, POD_Y * side, BOTTOM)))
+        local rise = {}
+        for i = 1, SAMPLES do
+            local at = base:localToWorld(modelPoint(Vector(FIRST + (i - 1) * GAP, POD_Y * side, BOTTOM)))
             local tr = trace.line(at + Vector(0, 0, 3 * Scale), at - Vector(0, 0, 3 * Scale), notSelf, MASK.SOLID)
-            rise[i] = tr.Hit and math.clamp((tr.HitPos.z - at.z) / Scale / upright, -PodDroop, PodTravel) or -PodDroop
+            rise[i] = tr.Hit and (tr.HitPos.z - at.z) / Scale / upright or -3
         end
+        local front, rear = math.clamp(rise[8], -PodDroop, PodTravel), math.clamp(rise[2], -PodDroop, PodTravel)
         local k = math.min(1, dt * 12)
-        podLift[n] = podLift[n] + ((rise[1] + rise[2]) / 2 - podLift[n]) * k
-        podTilt[n] = podTilt[n] + (math.clamp(-math.deg(math.atan2(rise[1] - rise[2], 8)), -PodTip, PodTip) - podTilt[n]) * k
+        podLift[n] = podLift[n] + ((front + rear) / 2 - podLift[n]) * k
+        podTilt[n] = podTilt[n] + (math.clamp(-math.deg(math.atan2(front - rear, 7.5)), -PodTip, PodTip) - podTilt[n]) * k
         holo["pod" .. n]:setLocalPos(modelPoint(Vector(0, POD_Y * side, POD_Z + podLift[n])))
         holo["pod" .. n]:setLocalAngles(Angle(podTilt[n], FrontYaw, 0))
+        local slope = math.tan(math.rad(podTilt[n]))
+        for i = 1, SAMPLES do
+            local want = math.clamp(rise[i] - (podLift[n] - (FIRST + (i - 1) * GAP) * slope), -TreadSag, TreadGive)
+            local step = (want - dent[n][i]) * math.min(1, dt * 15)
+            if math.abs(step) > 0.003 then moved[n] = true end
+            dent[n][i] = dent[n][i] + step
+        end
     end
 
-    -- the links walk round the pod from one resting place to the next, the wheels spin to match
+    -- how far the tread is pushed in at a place along the pod, and how steeply that changes there
+    local function dentAt(n, x)
+        local f = math.clamp((x - FIRST) / GAP, 0, SAMPLES - 1.001)
+        local i = math.floor(f)
+        local a, b = dent[n][i + 1], dent[n][i + 2]
+        return a + (b - a) * (f - i), (b - a) / GAP
+    end
+
     local count = #LINKS
     local function roll(n, side, dt)
         local v = S.speed - math.rad(S.turn) * POD_Y * side
         trackSpeed[n] = v
-        if math.abs(v) < 0.02 then return end
-        spin[n] = (spin[n] + math.deg(v / WHEEL_RADIUS) * dt) % 360
-        for i = 1, #WHEEL_X do holo["wheel" .. n .. i]:setLocalAngles(Angle(spin[n] * side, side == 1 and 0 or 180, 0)) end
-        phase[n] = (phase[n] + v / LINK_STEP * dt) % count
+        local first = holo["link" .. n .. "_1"]
+        local going = math.abs(v) >= 0.02
+        if not (going or moved[n] or drawn[n] ~= first) then return end
+        if going then
+            spin[n] = (spin[n] + math.deg(v / WHEEL_RADIUS) * dt) % 360
+            phase[n] = (phase[n] + v / LINK_STEP * dt) % count
+        end
+        if cpuAverage() > cpuMax() * 0.6 then return end
+        moved[n], drawn[n] = false, first
+        for i, x in ipairs(WHEEL_X) do
+            local h = holo["wheel" .. n .. i]
+            h:setLocalPos(Vector(x, 0, dentAt(n, x) - AXLE_DROP) * Scale)
+            h:setLocalAngles(Angle(spin[n] * side, side == 1 and 0 or 180, 0))
+        end
         local whole = math.floor(phase[n])
         local frac = phase[n] - whole
-        -- the links are the dearest part, left where they are for a frame when processing runs short
-        if cpuAverage() > cpuMax() * 0.6 then return end
         for i = 1, count do
             local a = LINKS[(i - 1 + whole) % count + 1]
             local b = LINKS[(i + whole) % count + 1]
             local ang = a[2] + ((b[2] - a[2]) % 360) * frac
+            local x = a[1] + (b[1] - a[1]) * frac
+            local r = math.rad(ang)
+            -- only the underside gives way, and its links tip to lie along the hump
+            local under = math.max(0, -math.cos(r))
+            local d, s = dentAt(n, x)
+            local tip = ang - math.deg(math.atan(s)) * under
+            local t = math.rad(tip)
             local h = holo["link" .. n .. "_" .. i]
-            h:setLocalPos(Vector(a[1] + (b[1] - a[1]) * frac, 0, -AXLE_DROP) * Scale)
-            h:setLocalAngles(Angle(ang, 0, 0))
+            h:setLocalPos(Vector(x + 2 * (math.sin(r) - math.sin(t)), 0, 2 * (math.cos(r) - math.cos(t)) + d * under - AXLE_DROP) * Scale)
+            h:setLocalAngles(Angle(tip, 0, 0))
         end
     end
 

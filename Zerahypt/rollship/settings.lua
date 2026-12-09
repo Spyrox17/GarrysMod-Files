@@ -2,7 +2,7 @@
 --@author Zeke
 --@shared
 -- 107 Carbondyle "Strife" Rollship C.100 from Zerahypt. Place the chip and it builds its own base and seats on top of itself.
--- Controls: press E on the front seat beside the nose to drive, the seat behind it to gun.
+-- Controls: the seats are hidden in the top, between the two upper guns. Fly up there and press E: front one drives, rear one guns.
 -- W/S drive, A/D turn, Space brake, mouse aims, left click fires the three cannons, right click fires the side guns.
 
 -- ============================================================
@@ -25,9 +25,9 @@
 Scale = 35                        -- units per game meter. Changes the size of the ship and speeds together
 ModelOffset = Vector(0, 0, 0)     -- moves the body on the baseplate, in meters: forward, left, up
 FrontYaw = 0                      -- turn this by 90 or 180 if the nose points the wrong way on your baseplate
-SeatPos = Vector(11.5, 4.2, -3.2)   -- where the driver's seat waits, meters: forward, left, up
-GunnerPos = Vector(9.5, 4.2, -3.2)  -- where the gunner's seat waits
-CockpitPos = Vector(7, 0, -1)       -- where a seat goes, unseen, while someone is on it
+SeatPos = Vector(1.4, 0, 1.7)       -- the driver's seat, hidden in the top between the two upper guns. meters: forward, left, up
+GunnerPos = Vector(0.2, 0, 1.7)     -- the gunner's seat, just behind it
+ExitSide = 8                        -- meters left of the middle you are put down when you get out, negative is right
 
 -- ============================================================
 -- 2. SUSPENSION
@@ -40,6 +40,8 @@ SuspensionReach = 7               -- meters below the middle where it still find
 PodTravel = 1.2                   -- meters a track pod can ride up
 PodDroop = 1.2                    -- meters a track pod can hang down
 PodTip = 20                       -- degrees a track pod can tip to follow the ground
+TreadGive = 1.4                   -- meters the underside of a track can be pushed in by what is under it
+TreadSag = 0.35                   -- meters it can hang into a hollow
 MaxTilt = 45                      -- degrees it follows slopes by
 TiltFactor = 1                    -- exaggerates the lean the ground gives it, 1 matches the slope
 LeanTurn = 2                      -- degrees it rolls outward in a hard turn
@@ -56,14 +58,14 @@ CrestHold = 1                     -- holds it down when it comes over a crest, 0
 -- ============================================================
 -- 3. DRIVING
 -- ============================================================
-MaxSpeedKph = 55
+MaxSpeedKph = 45
 ReverseFrac = 0.5                 -- top reverse speed as a share of top speed
-Accel = 3                         -- meters per second squared
+Accel = 2                         -- meters per second squared
 Brake = 6
 CoastDrag = 0.4                   -- how fast it slows with no keys held
-SideGrip = 6                      -- how strongly it resists sliding sideways
-TurnRate = 35                     -- degrees per second it swings round
-TurnAccel = 60                    -- how quickly the turn builds up, degrees per second squared
+SideGrip = 10                     -- how strongly it resists sliding sideways
+TurnRate = 30                     -- degrees per second it swings round
+TurnAccel = 45                    -- how quickly the turn builds up, degrees per second squared
 TurnSlowAtSpeed = 0.4             -- share of the turn rate lost at top speed
 WallPush = 20                     -- how hard it shoves itself off a wall to make room to turn
 WallGive = 1.5                    -- meters into a wall a corner may get before turning that way stops
@@ -76,6 +78,7 @@ TurretSpeed = 35                  -- degrees per second
 GunUp = 45                        -- highest a cannon points, degrees
 GunDown = 10                      -- lowest a cannon points, degrees
 NoseArc = 100                     -- degrees either side the nose turret can swing
+MiddleArc = 100                   -- degrees either side the middle turret can swing, the top one goes all the way round
 AimDistance = 80000               -- units the aim trace reaches
 FireKey = IN_KEY.ATTACK
 NoseReload = 5                    -- seconds
@@ -88,14 +91,6 @@ DirectDamage = 100                -- to the thing a shell hits, 100 is Starfall'
 BlastDamage = 100                 -- the explosion around the hit
 BlastRadius = 8                   -- meters
 Recoil = 8                        -- units per second the ship is pushed by each shot, 0 for none
-
--- a dome holds fire while it points at the rest of the ship
-HullBlock = true                  -- false lets them fire through it
-FrontDomeBlockBack = 30           -- degrees either side of straight back the rear dome is in the way
-FrontDomeBlockHeight = 22         -- degrees up the front dome has to tilt to fire over it
-RearDomeBlockBack = 25            -- degrees either side of straight back the stern is in the way
-RearDomeBlockHeight = 0           -- degrees up the rear dome has to tilt to fire over it
-RearDomeBlockFront = 20           -- degrees either side of straight ahead it can't point down over the front dome
 
 -- ============================================================
 -- 5. SIDE GUNS
