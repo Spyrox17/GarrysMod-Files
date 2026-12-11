@@ -17,7 +17,7 @@
 -- ============================================================
 -- 1. GENERAL
 -- ============================================================
-Scale = 4                         -- units per game meter. Changes the size of the ship, hover height and speeds together
+Scale = 12                         -- units per game meter. Changes the size of the ship, hover height and speeds together
 ModelOffset = Vector(0, 0, 5.5)   -- moves the model on the base plate, in meters: forward, left, up. 5.5 puts the hull's underside on the plate, so the plate sits on the chip
 FrontYaw = 0                      -- turn this by 90 or 180 if the nose points the wrong way
 BaseMass = 1000
@@ -29,8 +29,8 @@ SeatAlpha = 64                    -- how visible the empty seat is, 0 to 255. It
 -- ============================================================
 -- 2. HOVER
 -- ============================================================
-HoverHeight = 9                   -- meters from the ground to the middle of the body while driving
-ParkHeight = 6.5                  -- height it settles to when nobody is in it, low enough to reach the seat
+HoverHeight = 8                   -- meters from the ground to the middle of the body while driving
+ParkHeight = 6                  -- height it settles to when nobody is in it, low enough to reach the seat
 HoverSpan = 30                    -- meters from the middle to each hover point, the game's front and rear hover
 HoverStrength = 8                 -- how hard it springs back to that height
 HoverDamp = 4                     -- how much it resists bouncing, bigger is stiffer
@@ -46,14 +46,14 @@ Uprighting = 3                    -- how quickly it levels itself
 -- ============================================================
 -- 3. DRIVING
 -- ============================================================
-MaxSpeedKph = 120                 -- real kph, the same on any Scale (the speedometer shows the same number)
+MaxSpeedKph = 50                 -- real kph, the same on any Scale (the speedometer shows the same number)
 ReverseFrac = 0.2                 -- top reverse speed as a share of top speed
-Accel = 10                        -- real meters per second squared, 10 takes 120 kph in about 3 seconds
-Brake = 10
+Accel = 2                        -- real meters per second squared, 2 takes 50 kph in about 7 seconds
+Brake = 4 
 CoastDrag = 0.2                   -- how fast it slows with no keys held
 SideGrip = 1.5                    -- how strongly it resists sliding sideways
-TurnRate = 35                     -- degrees per second
-TurnResponse = 8                  -- how quickly turning and tilting react
+TurnRate = 14                     -- degrees per second
+TurnResponse = 3                  -- how quickly turning and tilting react
 BankDegrees = 4                   -- lean into turns
 
 -- ============================================================
@@ -68,7 +68,7 @@ GunUp = 12                        -- highest the gun points, degrees
 GunDown = 6                       -- lowest the gun points, degrees
 AimDistance = 40000               -- units the aim trace reaches
 FireKey = IN_KEY.ATTACK
-ReloadTime = 1.4                  -- seconds between shots
+ReloadTime = 2                  -- seconds between shots
 ShellSpeed = 1500                 -- meters per second
 ShellLife = 6                     -- seconds before a shell that hit nothing disappears
 ShellGravity = 9.8                -- meters per second squared the shell drops by
@@ -76,7 +76,7 @@ GunSpread = 0                     -- degrees
 DirectDamage = 64                 -- to the thing the shell hits, 100 is Starfall's default limit
 BlastDamage = 60                  -- the explosion around the hit
 BlastRadius = 4                   -- meters
-Recoil = 150                      -- units per second the ship is pushed back by each shot, 0 for none
+Recoil = 10                      -- units per second the ship is pushed back by each shot, 0 for none
 
 -- ============================================================
 -- 5. WING GUNS (hold R, they track the crosshair on their own)
@@ -100,8 +100,8 @@ SmallVolume = 0.7
 -- 6. MISSILES (right click, four per volley, they fly straight)
 -- ============================================================
 MissileGap = 0.25                 -- seconds between the four
-MissileStart = 32                 -- missiles it carries at the start
-MissileMax = 32
+MissileStart = 12                 -- missiles it carries at the start
+MissileMax = 12 
 MissileRegen = 1.5                -- seconds to get one missile back, 0 for never
 MissileReload = 2.5               -- seconds between volleys
 MissileSpeed = 250                -- meters per second
@@ -138,10 +138,12 @@ CamDist = 900                     -- units behind that point when you sit down
 CamMin = 400                      -- closest the wheel zooms in
 CamMax = 2200                     -- furthest the wheel zooms out
 CamStep = 120                     -- units per wheel notch
-SelectKey = MOUSE.MIDDLE          -- picks the prop, person or spot under the crosshair
+SelectKey = MOUSE.MIDDLE          -- locks onto the prop, person or spot under the crosshair. Press it on the same prop again to let go
 CycleKey = KEY.C                  -- steps through the players on the map
-LockKey = KEY.V                   -- the guns hold on the picked target, press again to let go
+LockKey = KEY.V                   -- turns the guns' following of the locked target off and on, the lock stays
 CycleNPCs = false                 -- true makes the cycle key include NPCs
+MarkAssist = 30                   -- units, the width of the box that catches a small or moving prop near the crosshair when you middle click, 0 for a thin line only
+LeadTarget = true                 -- the guns aim ahead of a locked prop that moves, and above it to make up for the shell dropping
 ShowKeys = true                   -- the list of controls at the top left while driving
 ShowHud = true
 
