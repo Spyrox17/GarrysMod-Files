@@ -45,9 +45,9 @@ Uprighting = 3                    -- how quickly it levels itself
 -- ============================================================
 -- 3. DRIVING
 -- ============================================================
-MaxSpeedKph = 120
+MaxSpeedKph = 120                 -- real kph, the same on any Scale (the speedometer shows the same number)
 ReverseFrac = 0.2                 -- top reverse speed as a share of top speed
-Accel = 10                        -- meters per second squared
+Accel = 10                        -- real meters per second squared, 10 takes 120 kph in about 3 seconds
 Brake = 10
 CoastDrag = 0.2                   -- how fast it slows with no keys held
 SideGrip = 1.5                    -- how strongly it resists sliding sideways
