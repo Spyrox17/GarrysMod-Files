@@ -22,6 +22,7 @@ ModelOffset = Vector(0, 0, 5.5)   -- moves the model on the base plate, in meter
 FrontYaw = 0                      -- turn this by 90 or 180 if the nose points the wrong way
 BaseMass = 1000
 ShowCarriers = false              -- true shows the small red balls that carry each moving part, for checking they are in the right places
+BaseSolid = false                 -- true makes the base plate under the ship solid again, so it bumps into things
 SeatPos = Vector(8, 0, 7.6)       -- the driver's seat, meters: forward, left, up. It sits on the deck in front of the turret
 SeatAlpha = 64                    -- how visible the empty seat is, 0 to 255. It goes fully invisible while someone sits in it
 
