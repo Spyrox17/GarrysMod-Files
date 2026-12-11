@@ -20,6 +20,7 @@
 -- 1. GENERAL
 -- ============================================================
 Scale = 35                        -- units per game meter. Changes the size of the body and speeds together
+SendRate = 30                     -- times per second the server tells the clients where the vehicle is and the pilot tells the server where they aim. Higher is smoother, lower is lighter on the server
 ModelOffset = Vector(0, 0, 0)     -- moves the body on the baseplate, in meters: forward, left, up
 FrontYaw = 0                      -- turn this by 90 or 180 if the bow points the wrong way on your baseplate
 SeatPos = Vector(0, 2.5, -0.26)   -- where the empty seat waits on deck, meters: forward, left, up
@@ -133,10 +134,11 @@ SoundRange = 4000                 -- units
 -- 7. TARGETING AND HUD
 -- ============================================================
 HornKey = KEY.KEY1
-SelectKey = MOUSE.MIDDLE          -- picks the prop, person or spot under the crosshair
+SelectKey = MOUSE.MIDDLE          -- locks onto the prop, person or spot under the crosshair. Press it on the same prop again to let go
 CycleKey = KEY.C                  -- steps through the players on the map
-LockKey = KEY.V                   -- the gun holds on the picked target, press again to let go
+LockKey = KEY.V                   -- turns the guns' following of the locked target off and on, the lock stays
+MarkAssist = 30                   -- units, a box this size round the middle-click line, so a small or fast prop is easier to catch. 0 for a thin line
+LeadTarget = true                 -- the guns aim ahead of a locked prop that moves. The shot drop is always allowed for
 CycleNPCs = false                 -- true makes the cycle key include NPCs
 ShowKeys = true                   -- the list of controls at the top left while driving
 ShowHud = true
-

@@ -21,10 +21,14 @@
 -- 1. GENERAL
 -- ============================================================
 Scale = 35                        -- units per game meter. Changes the size of the body and speeds together
+SendRate = 30                     -- times per second the server tells the clients where the vehicle is and the pilot tells the server where they aim. Higher is smoother, lower is lighter on the server
 ModelOffset = Vector(0, 0, 0)     -- moves the body on the baseplate, in meters: forward, left, up
 FrontYaw = 0                      -- turn this by 90 or 180 if the nose points the wrong way on your baseplate
 SeatPos = Vector(-0.15, 0.65, 0.55) -- the driver's seat, meters: forward, left, up. Raise or lower it to fit your playermodel
 GunnerPos = Vector(-0.15, -0.65, 0.55) -- the seat beside the driver. Whoever sits there takes over the weapons
+SeatWait = 90                     -- seats appear once everyone has the model, or this many seconds after you do
+LoadSpeed = 0.1                   -- share of the processing limit used to build the model, lower is slower and safer
+PartPause = 0.5                   -- seconds of rest after each model part
 GlassAlpha = 120                   -- how dark the windows are, 0 clear to 255 solid
 
 -- ============================================================
@@ -132,10 +136,148 @@ SoundRange = 4000                 -- units
 -- 7. TARGETING AND HUD
 -- ============================================================
 HornKey = KEY.KEY1
-SelectKey = MOUSE.MIDDLE          -- picks the prop, person or spot under the crosshair
+SelectKey = MOUSE.MIDDLE          -- locks onto the prop, person or spot under the crosshair. Press it on the same prop again to let go
 CycleKey = KEY.C                  -- steps through the players on the map
-LockKey = KEY.V                   -- the gun holds on the picked target, press again to let go
+LockKey = KEY.V                   -- turns the guns' following of the locked target off and on, the lock stays
+MarkAssist = 30                   -- units, a box this size round the middle-click line, so a small or fast prop is easier to catch. 0 for a thin line
+LeadTarget = true                 -- the guns aim ahead of a locked prop that moves. The shot drop is always allowed for
 CycleNPCs = false                 -- true makes the cycle key include NPCs
 ShowKeys = true                   -- the list of controls at the top left while driving
 ShowHud = true
 
+CodePatches = {{
+[==[
+        if engaged and not base:isFrozen() then physics(dt) end
+]==],
+[==[
+        if engaged and not base:isFrozen() then physics(dt) end
+        do -- seat readout, printed to the chip owner whenever it changes
+            local function read(p)
+                if not p then return "empty" end
+                local keys = ""
+                if p:keyDown(IN_KEY.FORWARD) then keys = keys .. "W" end
+                if p:keyDown(IN_KEY.MOVELEFT) then keys = keys .. "A" end
+                if p:keyDown(IN_KEY.BACK) then keys = keys .. "S" end
+                if p:keyDown(IN_KEY.MOVERIGHT) then keys = keys .. "D" end
+                return p:getName() .. " [" .. keys .. "]"
+            end
+            local line = "driver seat: " .. read(driver) .. " | passenger seat: " .. read(gunner) .. (base:isFrozen() and " | FROZEN" or "")
+            if line ~= SeatLine then
+                SeatLine = line
+                print(line)
+            end
+        end
+]==]},
+{
+[==[
+        seat = prop.createSeat(base:localToWorld(modelPoint(SeatPos)), ang + Angle(0, FrontYaw - 90, 0), "models/nova/airboat_seat.mdl", true)
+        seat:setParent(base)
+        mate = prop.createSeat(base:localToWorld(modelPoint(GunnerPos)), ang + Angle(0, FrontYaw - 90, 0), "models/nova/airboat_seat.mdl", true)
+        mate:setParent(base)
+]==],
+[==[
+        builtAt = timer.curtime()
+]==]},
+{
+[==[
+        say("built", "built. Press E on the driver's seat in the cab.")
+    end
+]==],
+[==[
+    end
+
+    local function makeSeats()
+        local ang = base:getAngles() + Angle(0, FrontYaw - 90, 0)
+        seat = prop.createSeat(base:localToWorld(modelPoint(SeatPos)), ang, "models/nova/airboat_seat.mdl", true)
+        seat:setParent(base)
+        mate = prop.createSeat(base:localToWorld(modelPoint(GunnerPos)), ang, "models/nova/airboat_seat.mdl", true)
+        mate:setParent(base)
+        say("built", "built. Press E on the driver's seat in the cab.")
+    end
+
+    net.receive("sn_loaded", function(_, ply)
+        LoadedBy[ply:entIndex()] = true
+        if ply == owner() then OwnerLoadedAt = OwnerLoadedAt or timer.curtime() end
+    end)
+
+    -- everyone has the model, or the wait for stragglers has run out
+    local function everyoneLoaded()
+        local t = timer.curtime()
+        if t - builtAt > 240 or (OwnerLoadedAt and t - OwnerLoadedAt > SeatWait) then return true end
+        for _, p in ipairs(find.allPlayers()) do
+            if not p:isBot() and not LoadedBy[p:entIndex()] then return false end
+        end
+        return true
+    end
+]==]},
+{
+[==[
+        if not isValid(base) or not isValid(seat) or not isValid(mate) then
+            if base or seat then]==],
+[==[
+        if not isValid(base) or (seat and (not isValid(seat) or not isValid(mate))) then
+            if base or seat then]==]},
+{
+[==[
+        local t, dt = timer.curtime(), game.getTickInterval()
+
+        local d, g = seat:getDriver()]==],
+[==[
+        if not seat then
+            if everyoneLoaded() then makeSeats() end
+            return
+        end
+        local t, dt = timer.curtime(), game.getTickInterval()
+
+        local d, g = seat:getDriver()]==]},
+{
+[==[
+                elseif done == true then builder = nil end
+]==],
+[==[
+                elseif done == true then
+                    builder = nil
+                    net.start("sn_loaded")
+                    net.send()
+                end
+]==]},
+{
+[==[
+    local function build()
+]==],
+[==[
+    local builtAt = 0
+    LoadedBy, OwnerLoadedAt = {}, nil
+
+    local function build()
+]==]},
+{
+[==[
+            while cpuAverage() > cpuMax() * 0.3 do coroutine.yield() end
+]==],
+[==[
+            while cpuAverage() > cpuMax() * LoadSpeed do coroutine.yield() end
+]==]},
+{
+[==[
+                    if nv % 60 == 0 then breathe() end
+]==],
+[==[
+                    if nv % 20 == 0 then breathe() end
+]==]},
+{
+[==[
+                meshes[name] = {mesh = mesh.createFromTable(verts, true), mat = mat}
+]==],
+[==[
+                meshes[name] = {mesh = mesh.createFromTable(verts, true), mat = mat}
+                local rest = timer.curtime() + PartPause
+                while timer.curtime() < rest do coroutine.yield() end
+]==]},
+{
+[==[
+            if cpuAverage() < cpuMax() * 0.3 then
+]==],
+[==[
+            if cpuAverage() < cpuMax() * LoadSpeed then
+]==]}}

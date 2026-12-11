@@ -15,6 +15,7 @@
 --  6. CAMERA
 --  7. SOUND
 --  8. TARGETING AND HUD
+--  9. CODE PATCHES
 -- ============================================================
 
 
@@ -22,6 +23,7 @@
 -- 1. GENERAL
 -- ============================================================
 Scale = 40                        -- units per game meter. Changes the size of the vehicle and its speeds together
+SendRate = 30                     -- times per second the server tells the clients where the vehicle is and the pilot tells the server where they aim. Higher is smoother, lower is lighter on the server
 ModelOffset = Vector(0, 0, 0)     -- moves the body on the baseplate, in meters: forward, left, up
 FrontYaw = 0                      -- turn this by 90 or 180 if the nose points the wrong way on your baseplate
 SeatPos = Vector(0.4, 0, 1.25)      -- the driver's seat on the deck. meters: forward, left, up
@@ -103,7 +105,7 @@ MaxEffects = 30                   -- most smoke and flashes at once, lower it if
 -- ============================================================
 -- 6. CAMERA
 -- ============================================================
-SightEye = Vector(3, 0, 2.6)      -- where the gun sight looks from, meters: forward, left, up
+SightEye = Vector(2.8, 0, 3.8)    -- where the gun sight looks from, meters: forward, left, up. Up over the shield
 SightFov = 75
 CamHeight = 150                   -- units above the vehicle that the outside view looks past
 CamDist = 650                     -- units behind that point when you sit down
@@ -126,10 +128,11 @@ SoundRange = 4000                 -- units
 -- 8. TARGETING AND HUD
 -- ============================================================
 HornKey = KEY.KEY1
-SelectKey = MOUSE.MIDDLE          -- picks the prop, person or spot under the crosshair
+SelectKey = MOUSE.MIDDLE          -- locks onto the prop, person or spot under the crosshair. Press it on the same prop again to let go
 CycleKey = KEY.C                  -- steps through the players on the map
-LockKey = KEY.V                   -- the gun holds on the picked target, press again to let go
+LockKey = KEY.V                   -- turns the guns' following of the locked target off and on, the lock stays
+MarkAssist = 30                   -- units, a box this size round the middle-click line, so a small or fast prop is easier to catch. 0 for a thin line
+LeadTarget = true                 -- the guns aim ahead of a locked prop that moves. The shot drop is always allowed for
 CycleNPCs = false                 -- true makes the cycle key include NPCs
 ShowKeys = true                   -- the list of controls at the top left while seated
 ShowHud = true
-

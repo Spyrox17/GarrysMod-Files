@@ -21,6 +21,8 @@ Scale = 12                         -- units per game meter. Changes the size of 
 ModelOffset = Vector(0, 0, 5.5)   -- moves the model on the base plate, in meters: forward, left, up. 5.5 puts the hull's underside on the plate, so the plate sits on the chip
 FrontYaw = 0                      -- turn this by 90 or 180 if the nose points the wrong way
 BaseMass = 1000
+SendRate = 30                     -- times per second the server tells the clients where the ship is and the pilot tells the server where they aim. Higher is smoother, lower is lighter on the server
+CarrierLead = 1                   -- ticks the part carriers are moved ahead of the hull, to cancel the lag of the parts behind a moving ship. 0 for none
 ShowCarriers = false              -- true shows the small red balls that carry each moving part, for checking they are in the right places
 BaseSolid = false                 -- true makes the base plate under the ship solid again, so it bumps into things
 SeatPos = Vector(8, 0, 7.6)       -- the driver's seat, meters: forward, left, up. It sits on the deck in front of the turret
@@ -66,6 +68,7 @@ BarrelOffset = 2.8                -- meters either side of the gun hinge, the tw
 TurretSpeed = 60                  -- degrees per second
 GunUp = 12                        -- highest the gun points, degrees
 GunDown = 6                       -- lowest the gun points, degrees
+TurretArc = 150                   -- degrees either side of straight ahead the turret can aim, 180 is all the way round. The cannon only fires inside it
 AimDistance = 40000               -- units the aim trace reaches
 FireKey = IN_KEY.ATTACK
 ReloadTime = 2                  -- seconds between shots
@@ -93,12 +96,16 @@ SmallDamage = 40
 SmallSpeed = 120                  -- degrees per second the wing guns turn
 SmallUp = 45
 SmallDown = 10
+SmallArc = 110                    -- degrees either side of straight ahead the wing guns can aim. They only fire inside it
 SmallColor = Color(255, 240, 160)
 SmallVolume = 0.7
 
 -- ============================================================
 -- 6. MISSILES (right click, four per volley, they fly straight)
 -- ============================================================
+MissileArc = 90                   -- degrees either side of straight ahead a missile volley can be aimed. Outside this, right click does nothing
+MissileUp = 70                    -- highest the missiles can be aimed, degrees above the ship
+MissileDown = 30                  -- lowest, degrees below the ship
 MissileGap = 0.25                 -- seconds between the four
 MissileStart = 12                 -- missiles it carries at the start
 MissileMax = 12 
