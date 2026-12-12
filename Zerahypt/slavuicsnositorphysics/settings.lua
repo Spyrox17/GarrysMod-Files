@@ -15,12 +15,14 @@
 Scale = 28                        -- units per game meter. Changes the size of the body only, speed does not depend on it
 SendRate = 30                     -- times per second the server tells the clients where the vehicle is and the pilot tells the server where they aim. Higher is smoother, lower is lighter on the server
 ModelOffset = Vector(0, 0, 0)     -- moves the body on the baseplate, in meters: forward, left, up
+SpawnYaw = 90                     -- the compass way the nose points when it spawns, whichever way the chip or you face. 90 is north, 0 east, 180 south, 270 west
 FrontYaw = 0                      -- turn this by 90 or 180 if the nose points the wrong way on your baseplate
 SeatPos = Vector(-0.15, 0.65, 0.55) -- the driver's seat, meters: forward, left, up. Raise or lower it to fit your playermodel
 GunnerPos = Vector(-0.15, -0.65, 0.55) -- the passenger seat beside the driver
 SeatWait = 5                      -- seats appear once everyone has the model, or this many seconds after you do. Short for testing, others may not have the model yet
-LoadSpeed = 0.6                   -- share of the processing limit used to build the model, lower is slower and safer. High for testing
-PartPause = 0.05                  -- seconds of rest after each model part
+LoadSlice = 6                     -- milliseconds of work the model build does each tick, raise it to load faster. Capped at half the processing limit
+LoadSpeed = 1.0                   -- share of the processing limit used to build the model, lower is slower and safer. The code never goes above 0.85 so the chip can't be killed by the limit
+PartPause = 0                  -- seconds of rest after each model part
 GlassAlpha = 120                   -- how dark the windows are, 0 clear to 255 solid
 
 -- ============================================================
