@@ -21,6 +21,7 @@ FrontYaw = 0                      -- turn this by 90 or 180 if the nose points t
 -- 2. HOVER AND FLIGHT
 -- ============================================================
 HoverHeight = 4                   -- meters from the ground to the middle of the body (the game rides at about 4)
+PlateCollision = false            -- false: the invisible plate and seat do not collide with the world or props. true: they collide normally
 LowKey = KEY.I                    -- switches between the normal hover height and the low one, for going under things
 LowHeight = 1                     -- meters from the ground to the middle of the body in low mode
 LowCamHeight = 60                 -- units above the vehicle that the camera sits in low mode, just above the turret
