@@ -1,13 +1,7 @@
---@name ZerahyptLoader
---@author Zeke
---@shared
--- TLF ER-BHc1 "Bothunter" from Zerahypt. Place the chip and it builds its own base and seat in front of you.
--- Controls: press E on the seat in the middle of the body. W/S drive, A/D turn, mouse aims the turret, hold left click to fire.
-
 -- ============================================================
 -- SETTINGS INDEX (search for the number to jump to a section)
 --  1. GENERAL
---  2. HOVER
+--  2. HOVER AND FLIGHT
 --  3. DRIVING
 --  4. TURRET AND GUN
 --  5. SOUND
@@ -24,7 +18,7 @@ ModelOffset = Vector(0, 0, 0)     -- moves the body on the baseplate, in meters:
 FrontYaw = 0                      -- turn this by 90 or 180 if the nose points the wrong way on your baseplate
 
 -- ============================================================
--- 2. HOVER
+-- 2. HOVER AND FLIGHT
 -- ============================================================
 HoverHeight = 4                   -- meters from the ground to the middle of the body (the game rides at about 4)
 ParkHeight = 1                  -- height it settles to when nobody is in it, low enough to reach the seat
@@ -38,6 +32,17 @@ HoverOverWater = true
 GroundTilt = true                 -- the body follows slopes
 MaxTilt = 25                      -- degrees
 Uprighting = 3                    -- how quickly it levels itself
+
+-- flight (press the flight key to switch between hover and flight while driving)
+FlightKey = KEY.O                 -- switches between hover and flight. In flight it holds the height it is at, with or without ground under it, and the hover only keeps it from sinking into the ground
+StartFlying = false               -- true: it starts in flight every time someone sits down
+ClimbSpeed = 15                   -- meters per second straight up or down at full climb
+ClimbKeyUp = IN_KEY.SPEED         -- hold to climb (Shift)
+ClimbKeyDown = IN_KEY.DUCK        -- hold to sink (Ctrl)
+LookClimb = true                  -- in flight, while you hold W, aiming up climbs and aiming down dives. false for the climb keys only
+LookClimbAngle = 25               -- degrees of aiming up or down that give the full climb speed
+LookDeadzone = 6                  -- degrees above or below level that do nothing, so aiming about does not move it
+LandSpeed = 10                    -- meters per second it sinks at when nobody is in it and the ground is out of reach, until it is in hover range
 
 -- ============================================================
 -- 3. DRIVING
