@@ -21,6 +21,9 @@ FrontYaw = 0                      -- turn this by 90 or 180 if the nose points t
 -- 2. HOVER AND FLIGHT
 -- ============================================================
 HoverHeight = 4                   -- meters from the ground to the middle of the body (the game rides at about 4)
+LowKey = KEY.I                    -- switches between the normal hover height and the low one, for going under things
+LowHeight = 1                     -- meters from the ground to the middle of the body in low mode
+LowCamHeight = 60                 -- units above the vehicle that the camera sits in low mode, just above the turret
 ParkHeight = 1                  -- height it settles to when nobody is in it, low enough to reach the seat
 HoverStrength = 8                -- how hard it springs back to that height
 HoverDamp = 4                     -- how much it resists bouncing, bigger is stiffer
@@ -103,7 +106,7 @@ CamStep = 50                      -- units per wheel notch
 EngineVolume = 0.7
 EnginePitchMin = 0.5              -- pitch standing still (game value)
 EnginePitchMax = 1.0              -- pitch at top speed (game value)
-WarningSound = true               -- the game's alarm when it spots a player or NPC
+WarningSound = false              -- the game's alarm when it spots a player or NPC
 WarningVolume = 1.0
 SpotRange = 80                    -- meters it can spot from, it needs a clear line of sight
 SpotForget = 20                   -- seconds out of sight before the same one sets it off again
