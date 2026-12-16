@@ -1,0 +1,2 @@
+# Which track each instrument plays, per song. Made by the ASSIGN TRACKS button in the player.
+# file.mid|marimba=2,bells=3,vibraphone=4,bass=5,banjo=6
