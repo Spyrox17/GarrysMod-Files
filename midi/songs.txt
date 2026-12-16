@@ -1,2 +1,7 @@
 # title|file (a file name is read from this same folder, or give a full link)
 Ode to Joy (test)|test_ode_to_joy.mid
+Five Nights at Freddy's - Freddy Fazbear's Theme (Carmen)|fnaf_freddy_fazbears_theme.mid
+The Mansion (Boss Remix)|the_mansion_boss_remix.mid
+Ievan Polkka (Woodwind Quintet)|ievan_polkka_woodwind_quintet.mid
+Native Faith|native_faith.mid
+Pokemon RGBY Theme|pokemon_rgby_theme.mid
