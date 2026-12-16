@@ -8,3 +8,5 @@ Pokemon RGBY Theme|pokemon_rgby_theme.mid
 The Living Tombstone - Spooky's Jump Scare Mansion (1000 Doors)|spookys_jump_scare_mansion_1000_doors.mid
 Black MIDI Team - Black MIDI|black_midi_team_black_midi.mid
 Clarinet Polka|clarinet_polka.mid
+Pipedream|pipedream.mid
+Pipedream 2|pipedream_2.mid
