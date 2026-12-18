@@ -5,3 +5,13 @@
 3. Update rate: SendRate (default 30) sets how often the server sends vehicle state and the pilot sends aim. Use `nextSend = math.max(nextSend + 1 / SendRate, t)`.
 4. Weapon limits: every weapon has an arc (yaw either side of the front, pitch up and down) and only fires when the aim is inside it and the weapon has reached the aim. Missiles are limited too.
 5. Reference implementation: Zerahypt/daziscruiser2 body. `targeting_port.py` here patches the older vehicles.
+
+## Debug (every project, same as the Bothunter)
+
+All debug goes to the owner's console only, never to chat. Use the Bothunter's system, not a one-off. The AgrianHelirotor (`Zerahypt/agrianhelirotor/code`, search `dbgWant`, `dbgDraw`, `hr_dbg`) is a clean copy to start from.
+
+- Settings: `Debug = true`, `DebugType = "all"` (or a list like `"nav aim"`), `AIDebugDraw = "screen"` ("hologram" as the fallback), `AIDebugThroughWalls = true`. Debug starts on.
+- Topics: `nav` (where it is flying to, blocked routes, stuck and giving up), `aim` (target, distance, what it aims at, turret error, **line of sight** clear or blocked, firing yes or no), `state` (mode changes, commands, why it finished), `range` (roam range), plus one topic for whatever the vehicle is about (`rotor` for the helirotor, `trail` for trail followers).
+- Console lines look like `Vehicle debug [topic]: message`, rate limited with a key and a gap in seconds so they do not flood. Text goes server to owner by net and is printed with `printConsole` on the client.
+- Drawing, from the owner's client: a blue sphere and line at the nav point, a red sphere and line at the aim point (dark red line when there is no line of sight). Drawn with `render.draw3DSphere` and `draw3DBox` in `postdrawopaquerenderables`, falling back to holograms if the screen draw fails.
+- Chat command `!Debug [topic]`: a topic word turns that debug ON (it never toggles, so the first use does not switch it off), `<topic> off` turns one off, `all` turns everything on, `off` turns everything off. Nothing about debug is ever posted to chat.
