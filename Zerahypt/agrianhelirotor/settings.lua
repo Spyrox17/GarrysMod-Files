@@ -16,7 +16,7 @@
 Scale = 20                        -- units per game meter. Changes the size of the whole vehicle, its speeds and its heights together. The model is about 22 meters tall with its legs down
 ModelOffset = Vector(0, 0, 2.9)   -- moves the model on the baseplate, in meters: forward, left, up. 2.9 up puts the bottom of the rotor on the baseplate, so it rests on the ground when landed
 FrontYaw = 0                      -- turn this by 90 or 180 if the nose points the wrong way on your baseplate
-ArmShift = 1.2                     -- meters the arms are moved in towards the body. The arms start 1.19 m off the side of the body, so 1.2 makes them touch. Raise it to push them in further, 0 for the original gap
+ArmShift = 1.6                     -- meters the arms are moved in towards the body. The arms start 1.19 m off the side of the body, so 1.6 pushes them in slightly. 0 for the original gap
 SpawnYaw = 90                     -- the compass way the nose points when it spawns, whichever way the chip or you face. 90 is north, 0 east, 180 south, 270 west
 SpawnInAir = true                 -- true: it spawns already hovering at FlyMinHeight above the chip, rotor at hover speed. It stays up until you tell it !Down
 VehicleMass = 3000                -- kg of the whole vehicle. The rotor's lift is worked out from this, so it always holds this weight up at HoverRPM
