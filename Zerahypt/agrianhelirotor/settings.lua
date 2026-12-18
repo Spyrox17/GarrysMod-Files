@@ -144,17 +144,17 @@ AIHullHalf = 7                    -- meters of clearance either side of the body
 AIGiveUpTime = 8                  -- seconds without getting closer before it replans, drops a roam waypoint, or after three tries gives up on a target
 AICruiseKph = 70
 AIChaseTime = 30                  -- seconds !Chase follows for
-AIChaseDist = 40                  -- meters behind the target it follows at
-AIInvestDist = 30                 -- meters from the target it hovers at when investigating
-AIWatchDist = 90                  -- meters from the target it hovers at for !InvestL
-AIAttackDist = 70                 -- meters from the target it circles at while attacking
-AIFireRange = 200                 -- meters the eye fires from
+AIChaseDist = 25                  -- meters behind the target it follows at
+AIInvestDist = 25                 -- meters from the target it hovers at when investigating
+AIWatchDist = 75                  -- meters from the target it hovers at for !InvestL
+AIAttackDist = 66                 -- meters from the target it circles at while attacking
+AIFireRange = 94                 -- meters the eye fires from
 AILowTime = 60                    -- seconds !Low stays low and away
 AILowHeight = 15.5                 -- meters above the ground that !Low hovers at
 AISounds = true                   -- it plays its voice lines when it changes what it is doing
 AISearchRadius = 600              -- units around the pointer that !Attack looks for something to attack
 AIAutoInvest = true               -- while roaming it flies over to look at a player it sees
-AIScanRange = 120                 -- meters it can spot a player from while roaming
+AIScanRange = 125                 -- meters it can spot a player from while roaming
 AIIgnoreProps = true              -- !Attack on a prop only attacks players and NPCs, a prop is flown to instead
 
 -- ============================================================
