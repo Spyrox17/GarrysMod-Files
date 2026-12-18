@@ -28,7 +28,7 @@ SeatAlpha = 64                    -- how visible the empty seat is, 0 to 255 (64
 -- ============================================================
 -- The two legs hang off the rotor underneath. Each is a chain of segments (the game's three leg parts: a root piece, middle pieces and a tip).
 -- They are simulated for real: the spinning flings them outward, gravity and the stance spring pull them down, and the air lift on them is what lifts the vehicle.
-HoverRPM = 70                     -- rotor speed in revolutions per minute at which the lift equals the weight with the legs flared out
+HoverRPM = 35                     -- rotor speed in revolutions per minute at which the lift equals the weight with the legs flared out
 MaxRPMFrac = 1.5                  -- top rotor speed as a share of HoverRPM
 LegMid = 5                        -- number of middle leg pieces between the root piece and the tip. The game's pictures show 5
 LegRoot = 2.629                   -- meters from the root hinge to the next hinge
@@ -40,10 +40,11 @@ HubDrop = -1.0                    -- meters of the root hinges below the rotor's
 RotorPoint = Vector(0, 0, -1.536) -- where the rotor's middle is, meters from the middle of the body (the rotor is where the model's rotor sits)
 LegStance = 35.6                  -- degrees from straight down that the legs are held at while the rotor is still (the game's standing pose)
 LegMaxUpDeg = 25                 -- the most a leg can lift above level, so it can never fold up over the hub
+LegDrag = 0.003                   -- how hard the still air drags on every joint. More makes the legs trail further behind the spin, like a streamer on a fan
 LegSpring = 8                     -- how strongly the root hinge holds the legs near the stance while spinning. Lower flares them out sooner
 LegLock = 120                     -- extra hold at standstill that lets go as the rotor speeds up (a centrifugal latch)
 LegLockRPM = 0.35                 -- share of HoverRPM at which the latch is fully open
-LegStiff = 0.35                   -- how stiff each leg joint is, 0 floppy to 1 rigid
+LegStiff = 0.08                  -- how stiff each leg joint is, 0 floppy to 1 rigid
 LegDamp = 0.6                     -- how much the air and the joints slow the legs' movement, per second
 LegGroundDrag = 4                 -- how much a leg lying on the ground resists sliding, per second
 LiftToDrag = 6                    -- how much of the legs' lift is lost as drag on the rotor. Lower makes the rotor harder to spin
@@ -62,7 +63,7 @@ JamLoss = 0.5                     -- share of the rotor speed lost when a leg sl
 -- ============================================================
 -- 3. FLIGHT
 -- ============================================================
-FlyMinHeight = 9                  -- meters the middle of the body stays above the ground while flying. Keep it above the legs so they do not scrape
+FlyMinHeight = 30                 -- meters the middle of the body stays above the ground while flying. Keep it above the legs so they do not scrape
 ClimbSpeed = 12                   -- meters per second straight up or down at full climb
 ClimbKeyUp = IN_KEY.SPEED         -- hold to climb (Shift)
 ClimbKeyDown = IN_KEY.DUCK        -- hold to sink (Ctrl)
@@ -124,7 +125,7 @@ ImpactSize = 300                  -- units
 AIOwnerOnly = true                -- only you can give it commands. false lets anyone
 HideCommands = true               -- the chat line of a command is not shown to everyone
 AIDefaultRoam = 6000              -- units from where it was told to roam that !Roam goes, when no number is given
-AICruiseHeight = 14               -- meters above the ground it flies at
+AICruiseHeight = 35              -- meters above the ground it flies at
 AICruiseKph = 70
 AIChaseTime = 30                  -- seconds !Chase follows for
 AIChaseDist = 40                  -- meters behind the target it follows at
@@ -133,7 +134,7 @@ AIWatchDist = 90                  -- meters from the target it hovers at for !In
 AIAttackDist = 70                 -- meters from the target it circles at while attacking
 AIFireRange = 200                 -- meters the eye fires from
 AILowTime = 60                    -- seconds !Low stays low and away
-AILowHeight = 5                   -- meters above the ground that !Low hovers at
+AILowHeight = 14                  -- meters above the ground that !Low hovers at
 AISounds = true                   -- it plays its voice lines when it changes what it is doing
 AISearchRadius = 600              -- units around the pointer that !Attack looks for something to attack
 AIAutoInvest = true               -- while roaming it flies over to look at a player it sees
