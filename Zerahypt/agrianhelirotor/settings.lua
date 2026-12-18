@@ -76,7 +76,7 @@ JamLoss = 0.5                     -- share of the rotor speed lost when a leg sl
 -- ============================================================
 -- 3. FLIGHT
 -- ============================================================
-FlyMinHeight = 30                 -- meters the middle of the body stays above the ground while flying. Keep it above the legs so they do not scrape
+FlyMinHeight = 15.5                -- meters the middle of the body stays above the ground while flying. Keep it above the legs so they do not scrape
 ClimbSpeed = 12                   -- meters per second straight up or down at full climb
 ClimbKeyUp = IN_KEY.SPEED         -- hold to climb (Shift)
 ClimbKeyDown = IN_KEY.DUCK        -- hold to sink (Ctrl)
@@ -147,7 +147,7 @@ AIWatchDist = 90                  -- meters from the target it hovers at for !In
 AIAttackDist = 70                 -- meters from the target it circles at while attacking
 AIFireRange = 200                 -- meters the eye fires from
 AILowTime = 60                    -- seconds !Low stays low and away
-AILowHeight = 14                  -- meters above the ground that !Low hovers at
+AILowHeight = 15.5                 -- meters above the ground that !Low hovers at
 AISounds = true                   -- it plays its voice lines when it changes what it is doing
 AISearchRadius = 600              -- units around the pointer that !Attack looks for something to attack
 AIAutoInvest = true               -- while roaming it flies over to look at a player it sees
