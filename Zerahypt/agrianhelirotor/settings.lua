@@ -182,7 +182,7 @@ CycleNPCs = false                 -- true makes the cycle key include NPCs
 AimAssist = 3                     -- degrees: clicking within this angle of a player (or an NPC if CycleNPCs is on) locks onto them, so you do not have to hit them exactly. 0 turns it off
 MarkAssist = 30                   -- units, a box this size round the middle-click line, so a small or fast prop is easier to catch. 0 for a thin line
 LeadTarget = true                 -- the eye aims ahead of a locked prop that moves
-ShowKeys = true                   -- the list of controls at the top left while driving
+ShowKeys = true                   -- the list of controls at the top left while driving, and the chat command list there for you when you are not in the seat
 
 -- ============================================================
 -- 7. CAMERA AND HUD
